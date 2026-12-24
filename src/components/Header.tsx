@@ -1,5 +1,6 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import { navItems } from '@/content/site'
 import { formatIndex } from '@/lib/format-index'
@@ -82,39 +83,42 @@ function MobileMenu() {
         <span>{open ? 'Close' : 'Menu'}</span>
       </button>
 
-      {open ? (
-        <div
-          ref={panelRef}
-          id="mobile-menu"
-          tabIndex={-1}
-          onKeyDown={handleKeyDown}
-          className="fixed inset-x-0 top-16 bottom-0 z-30 overflow-y-auto border-t border-border bg-bg outline-none md:hidden"
-        >
-          <nav aria-label="Mobile" className="mx-auto w-full max-w-site px-5 py-4 sm:px-8">
-            <ul className="flex flex-col">
-              {navItems.map((item, index) => (
-                <li key={item.href}>
-                  <Link
-                    to={item.href}
-                    activeOptions={{ exact: item.href === '/' }}
-                    onClick={() => setOpen(false)}
-                    className="group flex min-h-14 items-center justify-between gap-4 border-b border-border font-serif text-[2rem] leading-none text-text transition-colors duration-150 ease-out-soft hover:text-accent-text data-[status=active]:text-accent-text"
-                  >
-                    <span>{item.label}</span>
-                    <span className="flex items-center gap-3 font-mono text-mono font-semibold text-muted uppercase tabular-nums">
-                      {navIndex(index)}
-                      <ArrowRightIcon className="arrow-nudge text-sm" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="pt-6 font-mono text-mono font-semibold text-muted uppercase">
-              Full Stack AI Engineer · Malaysia
-            </p>
-          </nav>
-        </div>
-      ) : null}
+      {open
+        ? createPortal(
+            <div
+              ref={panelRef}
+              id="mobile-menu"
+              tabIndex={-1}
+              onKeyDown={handleKeyDown}
+              className="fixed inset-x-0 top-16 bottom-0 z-30 overflow-y-auto border-t border-border bg-bg outline-none md:hidden"
+            >
+              <nav aria-label="Mobile" className="mx-auto w-full max-w-site px-5 py-4 sm:px-8">
+                <ul className="flex flex-col">
+                  {navItems.map((item, index) => (
+                    <li key={item.href}>
+                      <Link
+                        to={item.href}
+                        activeOptions={{ exact: item.href === '/' }}
+                        onClick={() => setOpen(false)}
+                        className="group flex min-h-14 items-center justify-between gap-4 border-b border-border font-serif text-[2rem] leading-none text-text transition-colors duration-150 ease-out-soft hover:text-accent-text data-[status=active]:text-accent-text"
+                      >
+                        <span>{item.label}</span>
+                        <span className="flex items-center gap-3 font-mono text-mono font-semibold text-muted uppercase tabular-nums">
+                          {navIndex(index)}
+                          <ArrowRightIcon className="arrow-nudge text-sm" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="pt-6 font-mono text-mono font-semibold text-muted uppercase">
+                  Full Stack AI Engineer · Malaysia
+                </p>
+              </nav>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   )
 }

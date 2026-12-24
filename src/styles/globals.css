@@ -74,8 +74,7 @@
  *  - accent-text: AA-safe accent for small text links and active nav labels
  *  - accent-strong: hover/pressed accent fill
  *  - accent-contrast: text/icon colour on top of accent fills
- *  - danger*/
-success*: inline form feedback (border, surface, text) with AA contrast
+ *  - danger / success: inline form feedback (border, surface, text) with AA contrast
  *  - border: hairlines and control borders (≥ 3:1 on bg and surface)
  */
 :root {
