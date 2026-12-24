@@ -10,7 +10,14 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Env
+.env
+.env.*
+!.env.example
 *.local
+
+# TanStack Router generated route tree
+src/routeTree.gen.ts
 
 # Cloudflare
 .wrangler
