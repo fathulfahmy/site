@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FF">
+  <!-- TODO(placeholder): "FF" monogram favicon in the Index system (ink tile, Latte letters, Blue accent). -->
+  <rect width="64" height="64" rx="12" fill="#1e1e2e"/>
+  <rect x="8" y="50" width="48" height="4" rx="2" fill="#1e66f5"/>
+  <path d="M13 14h17v6h-11v7h9v6h-9v13h-6z" fill="#eff1f5"/>
+  <path d="M34 14h17v6h-11v7h9v6h-9v13h-6z" fill="#eff1f5"/>
+</svg>
