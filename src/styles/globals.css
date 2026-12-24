@@ -1,1 +1,404 @@
+/* Self-hosted fonts only — three families, bundled by Vite from Fontsource. */
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Theme is driven by the `dark` class on <html> (set before paint). */
+@custom-variant dark (&:where(.dark, .dark *));
+/* `js` is added to <html> by the inline bootstrap script; used only to swap
+   the no-JS mobile nav fallback for the Menu disclosure button. */
+@custom-variant js (&:where(.js, .js *));
+
+@theme {
+  /* Exactly three families. */
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* 4px spacing base (Tailwind's default numeric scale: 1 = 4px). */
+  --spacing: 0.25rem;
+
+  /* Fluid type scale (spec §5.1 / §5.2). */
+  --text-display: clamp(4.5rem, 13vw, 11rem); /* 72 → 176px */
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-h1: clamp(3rem, 7vw, 5.5rem); /* 48 → 88px */
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: clamp(2rem, 4vw, 3rem); /* 32 → 48px */
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: clamp(1.375rem, 1.2vw + 1rem, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-lede: clamp(1.25rem, 1vw + 0.9rem, 1.5rem); /* 20 → 24px */
+  --text-lede--line-height: 1.5;
+
+  --text-body: clamp(1.0625rem, 0.35vw + 1rem, 1.125rem); /* 17 → 18px */
+  --text-body--line-height: 1.6;
+
+  --text-mono: clamp(0.75rem, 0.2vw + 0.72rem, 0.8125rem); /* 12 → 13px */
+  --text-mono--line-height: 1.5;
+  --text-mono--letter-spacing: 0.08em;
+
+  /* Radii: 12px cards, full pills. */
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  /* ~72rem content column. */
+  --container-site: 72rem;
+
+  /* Section rhythm: 72px mobile / 104px tablet / 144px desktop. */
+  --spacing-section: 4.5rem;
+  --spacing-section-md: 6.5rem;
+  --spacing-section-lg: 9rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Semantic colour tokens (spec §5.3). Latte for light (default), Mocha for
+ * dark. Raw values live on :root / .dark so one class swaps every utility.
+ *  - bg / surface / surface-2: page, card and well backgrounds
+ *  - text / muted: primary and secondary copy (≥ 4.5:1 on bg and surface)
+ *  - accent: Catppuccin Blue (#1e66f5 light / #89b4fa dark) for fills, focus, marks
+ *  - accent-text: AA-safe accent for small text links and active nav labels
+ *  - accent-strong: hover/pressed accent fill
+ *  - accent-contrast: text/icon colour on top of accent fills
+ *  - border: hairlines and control borders (≥ 3:1 on bg and surface)
+ */
+:root {
+  color-scheme: light;
+  --bg: #eff1f5;
+  --surface: #f9fafc;
+  --surface-2: #e6e9ef;
+  --text: #4c4f69;
+  --muted: #5c5f77;
+  --border: #7c7f93;
+  --accent: #1e66f5;
+  --accent-strong: #1553cc;
+  --accent-text: #1a5be0;
+  --accent-contrast: #ffffff;
+  --ring: #1e66f5;
+  --glow: rgb(30 102 245 / 0.14);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #1e1e2e;
+  --surface: #262637;
+  --surface-2: #313244;
+  --text: #cdd6f4;
+  --muted: #a6adc8;
+  --border: #6c7086;
+  --accent: #89b4fa;
+  --accent-strong: #a8c8fb;
+  --accent-text: #89b4fa;
+  --accent-contrast: #11111b;
+  --ring: #89b4fa;
+  --glow: rgb(137 180 250 / 0.16);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-text: var(--accent-text);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  /* Visible 2px accent focus ring with 2px offset on every interactive control. */
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* Skip link target: programmatic focus only, no giant ring around <main>. */
+  #main:focus,
+  #main:focus-visible {
+    outline: none;
+  }
+
+  /* Native controls follow the theme. */
+  input,
+  textarea,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+}
+
+@layer components {
+  /*
+   * Motion effect 5 (link-arrow-micro): underline slides in on hover/focus.
+   * Motion-safe only for the transition; the underline state change is instant
+   * under prefers-reduced-motion.
+   */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-bottom: 0.125rem;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-underline {
+      transition:
+        background-size 150ms var(--ease-out-soft),
+        color 150ms var(--ease-out-soft);
+    }
+
+    .arrow-nudge {
+      transition: transform 150ms var(--ease-out-soft);
+    }
+
+    a:hover > .arrow-nudge,
+    a:focus-visible > .arrow-nudge,
+    button:hover > .arrow-nudge,
+    button:focus-visible > .arrow-nudge,
+    a:hover .arrow-nudge,
+    a:focus-visible .arrow-nudge,
+    button:hover .arrow-nudge,
+    button:focus-visible .arrow-nudge,
+    .group:hover .arrow-nudge,
+    .group:focus-within .arrow-nudge {
+      transform: translateX(3px);
+    }
+
+    .arrow-nudge-external {
+      transition: transform 150ms var(--ease-out-soft);
+    }
+
+    a:hover > .arrow-nudge-external,
+    a:focus-visible > .arrow-nudge-external,
+    button:hover > .arrow-nudge-external,
+    button:focus-visible > .arrow-nudge-external,
+    .group:hover .arrow-nudge-external,
+    .group:focus-within .arrow-nudge-external {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  /*
+   * Work card: the title link is stretched over the whole card (::after
+   * inset-0). When that overlay link receives keyboard focus, ring the card
+   * itself so the focus indicator matches the clickable area.
+   */
+  .work-card:has(.work-card-link:focus-visible) {
+    border-color: var(--color-accent);
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .work-card-link:focus-visible {
+    outline: none;
+  }
+
+  /* Motion effect 7 (copy-label-morph): e.g. "Copy" → "Copied" in Contact. */
+  .label-morph {
+    animation: label-morph-in var(--motion-copy-ms, 200ms) var(--ease-out-soft);
+  }
+
+  @keyframes label-morph-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .label-morph {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Tailwind Typography (`prose`) wired to semantic tokens so dark mode and
+ * contrast work automatically. Body column stays ≤ 65ch (spec §5.1 #8).
+ * Deliberately unlayered so it wins over the plugin's `utilities`-layer
+ * defaults (same specificity, later cascade).
+ */
+.prose {
+  --tw-prose-body: var(--color-text);
+  --tw-prose-headings: var(--color-text);
+  --tw-prose-lead: var(--color-muted);
+  --tw-prose-links: var(--color-accent-text);
+  --tw-prose-bold: var(--color-text);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-accent);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-text);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-text);
+  --tw-prose-pre-code: var(--color-text);
+  --tw-prose-pre-bg: var(--color-surface-2);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+  max-width: 65ch;
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.prose :where(h2, h3, h4) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.prose :where(h2) {
+  font-size: var(--text-h2);
+  line-height: 1.05;
+}
+
+.prose :where(h3) {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+}
+
+.prose :where(a) {
+  font-weight: 500;
+  color: var(--color-accent-text);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.prose :where(a):hover {
+  color: var(--color-accent-strong);
+}
+
+.prose :where(code):not(:where(pre code)) {
+  border-radius: 4px;
+  background-color: var(--color-surface-2);
+  padding: 0.15em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none;
+}
+
+.prose :where(pre) {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose :where(blockquote) {
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: 1.35em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.prose :where(blockquote p):first-of-type::before,
+.prose :where(blockquote p):last-of-type::after {
+  content: none;
+}
+
+.prose :where(table) {
+  font-size: 0.9375rem;
+}
+
+.prose :where(th) {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose :where(hr) {
+  border-color: var(--color-border);
+}
+
+.prose :where(img) {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+}
