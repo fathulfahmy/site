@@ -1,42 +1,106 @@
 # Site
 
-Personal website built with Vite, React, TanStack Router, and Tailwind CSS.
+Personal portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia. Built with TanStack Start (React 19), Tailwind CSS v4 and the "Index" editorial design system, statically prerendered and deployed to Cloudflare Workers.
 
-## Quick Start
+## Requirements
+
+- Node 26 (the build scripts run TypeScript directly via Node's native type stripping)
+- pnpm 12
+
+## Quick start
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:5173` to view the site.
+The dev server runs at `http://localhost:3000` (or the next free port Vite prints).
+
+Copy `.env.example` to `.env.local` if you want to override the site origin or supply EmailJS credentials locally. `.env.local` and other `.env*` files are git-ignored.
 
 ## Scripts
 
-- `pnpm dev` - start the development server
-- `pnpm build` - type-check and build for production
-- `pnpm preview` - preview the production build
-- `pnpm lint` - run ESLint
-- `pnpm lint:fix` - run ESLint and fix issues
-- `pnpm format` - format with Prettier
-- `pnpm format:check` - check formatting with Prettier
+| Script                              | What it does                                                                                                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | Start the Vite/TanStack Start dev server.                                                                                                                         |
+| `pnpm og`                           | Generate every visual asset: Open Graph share plates, work covers and the placeholder portrait (see below). `pnpm og -- --force` rewrites hand-placed assets too. |
+| `pnpm build`                        | `pnpm og && vite build && tsc -b` — generate images, build and prerender the site into `dist/client`, then type-check.                                            |
+| `pnpm preview`                      | Serve the production build locally to check the prerendered HTML.                                                                                                 |
+| `pnpm lint` / `pnpm lint:fix`       | Run ESLint (scripts and Vite config included).                                                                                                                    |
+| `pnpm format` / `pnpm format:check` | Format or check with Prettier.                                                                                                                                    |
+| `pnpm deploy`                       | `pnpm build && wrangler deploy` — build and deploy to Cloudflare Workers.                                                                                         |
 
-## Structure
+## Environment variables
+
+| Variable                   | Where                                                            | Purpose                                                                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SITE_URL`                 | Build time (local shell/`.env.local`, Cloudflare Workers Builds) | The public origin of the deployment, e.g. `https://your-worker.your-subdomain.workers.dev` or a custom domain. Defaults to `http://localhost:3000` for local development only. |
+| `VITE_EMAILJS_SERVICE_ID`  | Build time                                                       | EmailJS service ID for the contact form. Optional.                                                                                                                             |
+| `VITE_EMAILJS_TEMPLATE_ID` | Build time                                                       | EmailJS template ID. Optional.                                                                                                                                                 |
+| `VITE_EMAILJS_PUBLIC_KEY`  | Build time                                                       | EmailJS public key. Optional.                                                                                                                                                  |
+
+`SITE_URL` is the only source of the site origin. It is injected into app code as `import.meta.env.SITE_URL` (canonical URLs, absolute OG image URLs, JSON-LD) and used as the TanStack Start sitemap host. No production host is hardcoded in the repository.
+
+The contact form always keeps its fallback path: the plaintext email address and a prefilled `mailto:` link remain visible even when EmailJS variables are missing, left as placeholders, or the SDK/network fails.
+
+## Build, prerender and discovery files
+
+- **Static prerender**: TanStack Start prerenders `/`, `/work`, `/about`, `/contact` from the file routes, plus every work detail page. The 25 `/work/<slug>` entries are listed explicitly in `vite.config.ts` from `workEntries` (`src/content/work.ts`) and written to `dist/client/work/<slug>/index.html`. Prerendering fails the build on error.
+- **Sitemap**: generated by TanStack Start's built-in sitemap support with `host` set from `SITE_URL`, and emitted to `dist/client/sitemap.xml` (with `pages.json` beside it). It lists all prerendered static routes and work detail pages.
+- **Robots**: `public/robots.txt` allows all crawlers and points at `Sitemap: /sitemap.xml`; it is copied to `dist/client/robots.txt`.
+- **Outputs**: prerendered HTML and static assets live in `dist/client/`; the generated Cloudflare Worker config lives in `dist/` and is consumed by `wrangler deploy`.
+
+To verify the origin is wired correctly, build with a test value and inspect the sitemap host:
+
+```bash
+SITE_URL=https://your-origin.example pnpm build
+grep -o '<loc>[^<]*</loc>' dist/client/sitemap.xml | head -n 3
+```
+
+Rebuild without `SITE_URL` (or with the real origin) before deploying; `dist/` is git-ignored.
+
+## Build-time images (`scripts/generate-og.ts`)
+
+All share images, covers and the portrait are rendered deterministically from one "Index" plate system — Latte field, Instrument Serif display type, JetBrains Mono labels, Geist body text, one Blue accent, hairline frame and corner ticks — using `satori` → `@resvg/resvg-js` → PNG. Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
+
+| Output                                                       | Size             | Notes                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/og/home.png`, `work.png`, `about.png`, `contact.png` | 1200×630         | Share cards for the static pages.                                                                                                                                                                                                               |
+| `public/og/work-<slug>.png`                                  | 1200×630         | Share card per work entry (25), with kind, catalogue number and path-only URL line.                                                                                                                                                             |
+| `public/images/work/<slug>.png`                              | 1200×750 (16:10) | Typographic placeholder covers: title, kind + language, geometric mark by action kind (website = circle, npm = stacked bars, marketplace = diamond, source = grid), catalogue number `NN / 25` from `workEntries` order and path-only URL line. |
+| `public/images/me.jpg`                                       | 800×1000 (4:5)   | Art-directed "FF" monogram portrait placeholder.                                                                                                                                                                                                |
+| `public/favicon.svg`                                         | SVG              | Hand-written "FF" monogram tile, committed.                                                                                                                                                                                                     |
+
+There is no deployment host in any generated image: OG and cover footers use path-only lines such as `/work/kintool`.
+
+### Placeholder and swap policy
+
+- `public/og/` and `public/images/work/` are git-ignored and regenerated by `pnpm og` / `pnpm build`; a fresh checkout always gets all 29 OG plates and 25 covers.
+- `public/images/me.jpg` and `public/favicon.svg` are committed placeholders. The portrait is regenerated only when missing or when it still matches the last file the script generated.
+- To swap in a real portrait or cover, overwrite the file at the same path. A hand-placed file is preserved by later builds. For covers, run `pnpm og -- --force` whenever you want to recreate the generated placeholders (this overwrites hand-placed covers too).
+- Placeholder code paths are marked `TODO(placeholder)` in `scripts/generate-og.ts` (covers and portrait) and `public/favicon.svg`.
+
+## Project structure
 
 ```text
+public/
+  favicon.svg          # placeholder "FF" monogram tile
+  robots.txt           # allows all crawlers, points at /sitemap.xml
+  images/me.jpg        # placeholder portrait (committed; swap by replacing the file)
+  og/                  # generated OG plates (git-ignored)
+  images/work/         # generated work covers (git-ignored)
+scripts/
+  generate-og.ts       # satori + resvg + sharp asset pipeline
 src/
-  main.tsx          # app entry, router setup
-  routes/           # TanStack Router file-based routes
-  components/       # shared components
-  styles/           # shared styles
-  hooks/            # shared hooks
-  constants/        # shared constants
-  modules/          # feature modules
-    home/
-      components/
-      styles/
-      hooks/
-      constants/
+  routes/              # TanStack Start file routes (thin: head, loader, component)
+  components/          # shared UI
+  content/             # site.ts, experience.ts, work.ts, work/*.md
+  styles/globals.css   # Tailwind import, @theme tokens, base styles
+  modules/             # feature modules (home, work, about, contact, not-found)
+  lib/                 # helpers (site URL, OG paths, mailto, ...)
+  router.tsx           # router setup
+vite.config.ts         # Cloudflare + TanStack Start prerender, sitemap, SITE_URL define
+wrangler.jsonc         # Worker name, entry point, compatibility flags; no routes
 ```
 
 Each module mirrors the top-level structure but is scoped to that module only. Shared code lives at the top level of `src/`. The `@/` alias points to `src/`.
@@ -47,9 +111,10 @@ Deployed with Cloudflare Workers Builds (Git integration). No GitHub Actions wor
 
 1. In the Cloudflare dashboard, go to **Workers & Pages → Create application → GitHub** and select this repository.
 2. Use Worker name `site` (must match `name` in `wrangler.jsonc`), production branch `master`, build command `pnpm build`, and deploy command `npx wrangler deploy`.
-3. Cloudflare automatically builds and deploys on every push to `master`. The custom domain `fathulfahmy.com` is declared in `wrangler.jsonc` and attaches on deploy.
+3. Add `SITE_URL` to the build environment variables with the deployment's public origin, along with the optional `VITE_EMAILJS_*` variables. Without `SITE_URL`, canonical URLs and the sitemap fall back to `http://localhost:3000`.
+4. Cloudflare builds and deploys on every push to `master`. `wrangler.jsonc` declares no custom-domain routes; a custom domain is attached separately in Cloudflare if one is available.
 
-The site is served at [fathulfahmy.com](https://fathulfahmy.com).
+Local verification of the prerendered output: `pnpm build && pnpm preview`, then check that every route (including all `/work/<slug>` pages) returns 200, an unknown slug shows the 404 page, and the HTML source contains the expected title, description, canonical, Open Graph and Twitter tags.
 
 ## License
 

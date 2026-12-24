@@ -270,6 +270,9 @@ importers:
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
         version: 0.8.1(@trivago/prettier-plugin-sort-imports@7.0.0(prettier@3.10.3))(prettier@3.10.3)
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@26.6.12)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
