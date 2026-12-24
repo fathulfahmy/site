@@ -74,6 +74,8 @@
  *  - accent-text: AA-safe accent for small text links and active nav labels
  *  - accent-strong: hover/pressed accent fill
  *  - accent-contrast: text/icon colour on top of accent fills
+ *  - danger*/
+success*: inline form feedback (border, surface, text) with AA contrast
  *  - border: hairlines and control borders (≥ 3:1 on bg and surface)
  */
 :root {
@@ -88,6 +90,12 @@
   --accent-strong: #1553cc;
   --accent-text: #1a5be0;
   --accent-contrast: #ffffff;
+  --danger-border: #c0392b;
+  --danger-surface: #fdecea;
+  --danger-text: #7a1616;
+  --success-border: #2f7d32;
+  --success-surface: #edf7ed;
+  --success-text: #1b4d1e;
   --ring: #1e66f5;
   --glow: rgb(30 102 245 / 0.14);
 }
@@ -104,6 +112,12 @@
   --accent-strong: #a8c8fb;
   --accent-text: #89b4fa;
   --accent-contrast: #11111b;
+  --danger-border: #ff9b91;
+  --danger-surface: #3b1d1d;
+  --danger-text: #ffd9d4;
+  --success-border: #86c98a;
+  --success-surface: #1b2f1d;
+  --success-text: #d3ecd4;
   --ring: #89b4fa;
   --glow: rgb(137 180 250 / 0.16);
 }
@@ -119,6 +133,12 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-text: var(--accent-text);
   --color-accent-contrast: var(--accent-contrast);
+  --color-danger-border: var(--danger-border);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-text: var(--danger-text);
+  --color-success-border: var(--success-border);
+  --color-success-surface: var(--success-surface);
+  --color-success-text: var(--success-text);
   --color-ring: var(--ring);
 }
 

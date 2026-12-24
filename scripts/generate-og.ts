@@ -35,7 +35,7 @@ import { fileURLToPath } from 'node:url'
 import satori, { type Font } from 'satori'
 import sharp from 'sharp'
 
-import { contactIntro, site, workIntro } from '../src/content/site.ts'
+import { site, staticOgCopy } from '../src/content/site.ts'
 import { type ActionKind, type Work, formatWorkNumber, workEntries } from '../src/content/work.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -289,22 +289,34 @@ function geometricMark(kind: ActionKind, size: number): El {
 // Type fitting
 // ---------------------------------------------------------------------------
 
-function ogTitleSize(title: string): number {
-  const length = title.length
-  if (length <= 10) return 124
-  if (length <= 16) return 108
-  if (length <= 22) return 92
-  if (length <= 30) return 78
-  return 66
+interface TitleTier {
+  /** Titles up to this many characters (inclusive) use this size. Omit for the fallback tier. */
+  maxLength?: number
+  size: number
 }
 
-function coverTitleSize(title: string): number {
+const OG_TITLE_TIERS: readonly TitleTier[] = [
+  { maxLength: 10, size: 124 },
+  { maxLength: 16, size: 108 },
+  { maxLength: 22, size: 92 },
+  { maxLength: 30, size: 78 },
+  { size: 66 },
+]
+
+const COVER_TITLE_TIERS: readonly TitleTier[] = [
+  { maxLength: 8, size: 124 },
+  { maxLength: 12, size: 112 },
+  { maxLength: 18, size: 98 },
+  { maxLength: 24, size: 84 },
+  { size: 72 },
+]
+
+/** Picks the first title tier whose length limit fits, or the tier marked as fallback. */
+function titleSize(title: string, tiers: readonly TitleTier[]): number {
   const length = title.length
-  if (length <= 8) return 124
-  if (length <= 12) return 112
-  if (length <= 18) return 98
-  if (length <= 24) return 84
-  return 72
+  const tier = tiers.find((item) => item.maxLength === undefined || length <= item.maxLength)
+  if (!tier) throw new Error('Title tiers must include a fallback entry without maxLength')
+  return tier.size
 }
 
 // ---------------------------------------------------------------------------
@@ -319,6 +331,141 @@ const KIND_LABEL: Record<ActionKind, string> = {
 }
 
 const TOTAL_LABEL = formatWorkNumber(workEntries.length)
+
+// ---------------------------------------------------------------------------
+// Shared plate scaffold / header / footer helpers (OG, covers, portrait)
+// ---------------------------------------------------------------------------
+
+const PLATE_FRAME_TICK = 8
+
+interface PlateScaffoldOptions {
+  width: number
+  height: number
+  padding: string
+  frameInset: number
+}
+
+/** Root plate: Latte/Mocha field, flat ink, hairline frame + four accent corner ticks. */
+function plateScaffold(
+  { width, height, padding, frameInset }: PlateScaffoldOptions,
+  ...children: El[]
+): El {
+  return h(
+    'div',
+    {
+      position: 'relative',
+      width,
+      height,
+      display: 'flex',
+      flexDirection: 'column',
+      backgroundColor: C.base,
+      color: C.ink,
+      fontFamily: FONT.sans,
+      padding,
+      boxSizing: 'border-box',
+    },
+    ...frame(frameInset, PLATE_FRAME_TICK),
+    ...children,
+  )
+}
+
+interface MonoTextOptions {
+  fontSize: number
+  letterSpacing?: number
+  color?: string
+  lineHeight?: number
+}
+
+/** One line of mono metadata type. */
+function monoText(
+  text: string,
+  { fontSize, letterSpacing = 3, color = C.subtext, lineHeight }: MonoTextOptions,
+): El {
+  const style: StyleMap = {
+    display: 'flex',
+    fontFamily: FONT.mono,
+    fontSize,
+    letterSpacing,
+    color,
+  }
+  if (lineHeight !== undefined) style.lineHeight = lineHeight
+  return h('div', style, text)
+}
+
+interface PlateHeaderOptions {
+  left: El
+  right: El
+  paddingBottom?: number
+  /** Hairline below the header row. Defaults to true; the portrait header has none. */
+  border?: boolean
+}
+
+/** Top row: left identity block, right running head / catalogue number. */
+function plateHeader({ left, right, paddingBottom, border = true }: PlateHeaderOptions): El {
+  const style: StyleMap = {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  }
+  if (paddingBottom !== undefined) style.paddingBottom = paddingBottom
+  if (border) style.borderBottom = `1px solid ${C.surface1}`
+  return h('div', style, left, right)
+}
+
+interface PlateFooterOptions {
+  left: El
+  right: El
+  paddingTop?: number
+}
+
+/** Bottom row: identity line on the left, path-only URL line on the right. */
+function plateFooter({ left, right, paddingTop = 16 }: PlateFooterOptions): El {
+  return h(
+    'div',
+    {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingTop,
+      borderTop: `1px solid ${C.surface1}`,
+    },
+    left,
+    right,
+  )
+}
+
+/** Middle row of OG/covers: left content column beside the accent geometric mark. */
+function plateBody(content: El, mark: El, gap: number): El {
+  return h(
+    'div',
+    {
+      display: 'flex',
+      flexGrow: 1,
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap,
+    },
+    content,
+    mark,
+  )
+}
+
+function plateEyebrow(
+  label: string,
+  { marginBottom, lineWidth = 34 }: { marginBottom: number; lineWidth?: number },
+): El {
+  return h(
+    'div',
+    { display: 'flex', alignItems: 'center', gap: 14, marginBottom },
+    line(lineWidth, 4, C.accent),
+    monoText(label.toUpperCase(), {
+      fontSize: 20,
+      letterSpacing: 3,
+      lineHeight: 1.2,
+      color: C.accent,
+    }),
+  )
+}
 
 // ---------------------------------------------------------------------------
 // OG plate (1200x630)
@@ -336,90 +483,31 @@ interface OgSpec {
 }
 
 function buildOgPlate(spec: OgSpec): El {
-  return h(
-    'div',
-    {
-      position: 'relative',
-      width: OG_WIDTH,
-      height: OG_HEIGHT,
-      display: 'flex',
-      flexDirection: 'column',
-      backgroundColor: C.base,
-      color: C.ink,
-      fontFamily: FONT.sans,
-      padding: '50px 64px 44px',
-      boxSizing: 'border-box',
-    },
-    ...frame(22, 8),
+  return plateScaffold(
+    { width: OG_WIDTH, height: OG_HEIGHT, padding: '50px 64px 44px', frameInset: 22 },
     // Header: wordmark + running head
-    h(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingBottom: 20,
-        borderBottom: `1px solid ${C.surface1}`,
-      },
-      h(
+    plateHeader({
+      paddingBottom: 20,
+      left: h(
         'div',
         { display: 'flex', alignItems: 'center', gap: 16 },
         h('div', { width: 12, height: 12, backgroundColor: C.accent }),
         wordmark(42),
       ),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 18,
-          letterSpacing: 3,
-          color: C.subtext,
-        },
-        'PORTFOLIO — INDEX',
-      ),
-    ),
+      right: monoText('PORTFOLIO — INDEX', { fontSize: 18, letterSpacing: 3 }),
+    }),
     // Body: eyebrow + display title + subtitle on the left, accent mark on the right
-    h(
-      'div',
-      {
-        display: 'flex',
-        flexGrow: 1,
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 40,
-      },
+    plateBody(
       h(
         'div',
         { display: 'flex', flexDirection: 'column', maxWidth: 780 },
-        h(
-          'div',
-          {
-            display: 'flex',
-            alignItems: 'center',
-            gap: 14,
-            marginBottom: 20,
-          },
-          line(34, 4, C.accent),
-          h(
-            'div',
-            {
-              display: 'flex',
-              fontFamily: FONT.mono,
-              fontSize: 20,
-              letterSpacing: 3,
-              lineHeight: 1.2,
-              color: C.accent,
-            },
-            spec.eyebrow.toUpperCase(),
-          ),
-        ),
+        plateEyebrow(spec.eyebrow, { marginBottom: 20 }),
         h(
           'div',
           {
             display: 'flex',
             fontFamily: FONT.serif,
-            fontSize: ogTitleSize(spec.title),
+            fontSize: titleSize(spec.title, OG_TITLE_TIERS),
             lineHeight: 0.98,
             color: C.ink,
           },
@@ -440,40 +528,17 @@ function buildOgPlate(spec: OgSpec): El {
         ),
       ),
       geometricMark(spec.mark, 190),
+      40,
     ),
-    // Footer: wordmark line + path-only URL line
-    h(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingTop: 18,
-        borderTop: `1px solid ${C.surface1}`,
-      },
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 17,
-          letterSpacing: 2.5,
-          color: C.subtext,
-        },
-        `${site.name.toUpperCase()} — ${site.role.toUpperCase()}`,
-      ),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 17,
-          letterSpacing: 1.5,
-          color: C.ink,
-        },
-        spec.url,
-      ),
-    ),
+    // Footer: identity line + path-only URL line
+    plateFooter({
+      paddingTop: 18,
+      left: monoText(`${site.name.toUpperCase()} — ${site.role.toUpperCase()}`, {
+        fontSize: 17,
+        letterSpacing: 2.5,
+      }),
+      right: monoText(spec.url, { fontSize: 17, letterSpacing: 1.5, color: C.ink }),
+    }),
   )
 }
 
@@ -481,33 +546,33 @@ function ogSpecs(): OgSpec[] {
   const staticPages: OgSpec[] = [
     {
       file: 'home.png',
-      eyebrow: `${site.role} — ${site.location}`,
-      title: site.name,
-      subtitle: site.positioningLine,
+      eyebrow: staticOgCopy.home.eyebrow,
+      title: staticOgCopy.home.title,
+      subtitle: staticOgCopy.home.subtitle,
       url: '/',
       mark: 'website',
     },
     {
       file: 'work.png',
-      eyebrow: `Selected work — ${TOTAL_LABEL} entries`,
-      title: 'Selected work',
-      subtitle: workIntro,
+      eyebrow: `${staticOgCopy.work.title} — ${TOTAL_LABEL} entries`,
+      title: staticOgCopy.work.title,
+      subtitle: staticOgCopy.work.subtitle,
       url: '/work',
       mark: 'source',
     },
     {
       file: 'about.png',
-      eyebrow: 'Profile — About',
-      title: 'About',
-      subtitle: `${site.role} in ${site.location}, building and sharing practical tools across the stack.`,
+      eyebrow: staticOgCopy.about.eyebrow,
+      title: staticOgCopy.about.title,
+      subtitle: staticOgCopy.about.subtitle,
       url: '/about',
       mark: 'marketplace',
     },
     {
       file: 'contact.png',
-      eyebrow: 'Contact — Get in touch',
-      title: 'Contact',
-      subtitle: contactIntro,
+      eyebrow: staticOgCopy.contact.eyebrow,
+      title: staticOgCopy.contact.title,
+      subtitle: staticOgCopy.contact.subtitle,
       url: '/contact',
       mark: 'npm',
     },
@@ -535,43 +600,13 @@ function buildCoverPlate(entry: Work, index: number): El {
   const position = formatWorkNumber(index + 1)
   const kind = KIND_LABEL[entry.action.kind]
   const meta = entry.language ? `${kind} · ${entry.language}` : kind
-  return h(
-    'div',
-    {
-      position: 'relative',
-      width: COVER_WIDTH,
-      height: COVER_HEIGHT,
-      display: 'flex',
-      flexDirection: 'column',
-      backgroundColor: C.base,
-      color: C.ink,
-      fontFamily: FONT.sans,
-      padding: '44px 60px 38px',
-      boxSizing: 'border-box',
-    },
-    ...frame(24, 8),
+  return plateScaffold(
+    { width: COVER_WIDTH, height: COVER_HEIGHT, padding: '44px 60px 38px', frameInset: 24 },
     // Header: running head + catalogue number from workEntries order
-    h(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingBottom: 18,
-        borderBottom: `1px solid ${C.surface1}`,
-      },
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 19,
-          letterSpacing: 3,
-          color: C.subtext,
-        },
-        'SELECTED WORK — INDEX',
-      ),
-      h(
+    plateHeader({
+      paddingBottom: 18,
+      left: monoText('SELECTED WORK — INDEX', { fontSize: 19, letterSpacing: 3 }),
+      right: h(
         'div',
         {
           display: 'flex',
@@ -583,43 +618,19 @@ function buildCoverPlate(entry: Work, index: number): El {
         h('span', { color: C.ink }, position),
         ` / ${TOTAL_LABEL}`,
       ),
-    ),
+    }),
     // Body: kind + language, serif title, accent rule on the left; kind mark on the right
-    h(
-      'div',
-      {
-        display: 'flex',
-        flexGrow: 1,
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 44,
-      },
+    plateBody(
       h(
         'div',
         { display: 'flex', flexDirection: 'column', maxWidth: 752 },
-        h(
-          'div',
-          { display: 'flex', alignItems: 'center', gap: 14, marginBottom: 22 },
-          line(30, 4, C.accent),
-          h(
-            'div',
-            {
-              display: 'flex',
-              fontFamily: FONT.mono,
-              fontSize: 20,
-              letterSpacing: 3,
-              lineHeight: 1.2,
-              color: C.accent,
-            },
-            meta.toUpperCase(),
-          ),
-        ),
+        plateEyebrow(meta, { marginBottom: 22, lineWidth: 30 }),
         h(
           'div',
           {
             display: 'flex',
             fontFamily: FONT.serif,
-            fontSize: coverTitleSize(entry.title),
+            fontSize: titleSize(entry.title, COVER_TITLE_TIERS),
             lineHeight: 0.98,
             color: C.ink,
           },
@@ -628,40 +639,17 @@ function buildCoverPlate(entry: Work, index: number): El {
         line(92, 8, C.accent, { marginTop: 30 }),
       ),
       geometricMark(entry.action.kind, 244),
+      44,
     ),
     // Footer: identity + path-only URL line
-    h(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingTop: 16,
-        borderTop: `1px solid ${C.surface1}`,
-      },
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 15,
-          letterSpacing: 2.5,
-          color: C.subtext,
-        },
-        `${site.name.toUpperCase()} — PORTFOLIO`,
-      ),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 15,
-          letterSpacing: 1.5,
-          color: C.subtext,
-        },
-        `/work/${entry.slug}`,
-      ),
-    ),
+    plateFooter({
+      paddingTop: 16,
+      left: monoText(`${site.name.toUpperCase()} — PORTFOLIO`, {
+        fontSize: 15,
+        letterSpacing: 2.5,
+      }),
+      right: monoText(`/work/${entry.slug}`, { fontSize: 15, letterSpacing: 1.5 }),
+    }),
   )
 }
 
@@ -673,52 +661,14 @@ function buildCoverPlate(entry: Work, index: number): El {
 
 function buildPortraitPlate(): El {
   const ring = 452
-  return h(
-    'div',
-    {
-      position: 'relative',
-      width: PORTRAIT_WIDTH,
-      height: PORTRAIT_HEIGHT,
-      display: 'flex',
-      flexDirection: 'column',
-      backgroundColor: C.base,
-      color: C.ink,
-      fontFamily: FONT.sans,
-      padding: '50px 56px 44px',
-      boxSizing: 'border-box',
-    },
-    ...frame(24, 8),
-    // Header
-    h(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      },
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 17,
-          letterSpacing: 3,
-          color: C.subtext,
-        },
-        'PORTRAIT — INDEX',
-      ),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 17,
-          letterSpacing: 3,
-          color: C.subtext,
-        },
-        'FF / 01',
-      ),
-    ),
+  return plateScaffold(
+    { width: PORTRAIT_WIDTH, height: PORTRAIT_HEIGHT, padding: '50px 56px 44px', frameInset: 24 },
+    // Header (no hairline rule on the portrait plate)
+    plateHeader({
+      border: false,
+      left: monoText('PORTRAIT — INDEX', { fontSize: 17, letterSpacing: 3 }),
+      right: monoText('FF / 01', { fontSize: 17, letterSpacing: 3 }),
+    }),
     // Center: orbit ring + FF monogram + name/role
     h(
       'div',
@@ -800,38 +750,15 @@ function buildPortraitPlate(): El {
       ),
     ),
     // Footer: explicit placeholder label
-    h(
-      'div',
-      {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingTop: 16,
-        borderTop: `1px solid ${C.surface1}`,
-      },
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 14,
-          letterSpacing: 2.5,
-          color: C.accent,
-        },
-        'PORTRAIT PLACEHOLDER',
-      ),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 14,
-          letterSpacing: 1.5,
-          color: C.subtext,
-        },
-        'REPLACE /images/me.jpg',
-      ),
-    ),
+    plateFooter({
+      paddingTop: 16,
+      left: monoText('PORTRAIT PLACEHOLDER', {
+        fontSize: 14,
+        letterSpacing: 2.5,
+        color: C.accent,
+      }),
+      right: monoText('REPLACE /images/me.jpg', { fontSize: 14, letterSpacing: 1.5 }),
+    }),
   )
 }
 

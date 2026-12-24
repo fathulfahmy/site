@@ -55,4 +55,9 @@ describe('about page content contract', () => {
     assert.ok(portrait.alt.length > 0)
     assert.match(portrait.alt, /Fathul Fahmy/)
   })
+
+  it('models the accented About title as explicit parts', () => {
+    assert.deepEqual(aboutCopy.title, { lead: 'Ab', accent: 'out' })
+    assert.equal(`${aboutCopy.title.lead}${aboutCopy.title.accent}`, 'About')
+  })
 })

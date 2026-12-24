@@ -25,8 +25,8 @@ export function AboutPage() {
         }
         title={
           <>
-            {title.slice(0, 2)}
-            <em className="text-accent-text italic">{title.slice(2)}</em>
+            {title.lead}
+            <em className="text-accent-text italic">{title.accent}</em>
           </>
         }
         lede={lede}

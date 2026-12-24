@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Catppuccin palettes are published in several formats, but a plain CSS project wants ready-to-link stylesheets with variables it can use immediately, without a build step or a theme generator.

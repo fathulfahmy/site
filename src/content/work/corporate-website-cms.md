@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 A research organisation's website needs more than pages: blog posts, projects, workshops, researchers, collaborators and sponsors all change regularly, and contact enquiries need somewhere to land. Editing templates for every update does not scale.

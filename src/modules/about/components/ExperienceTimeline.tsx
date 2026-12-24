@@ -2,14 +2,10 @@ import { SectionLabel } from '@/components/SectionLabel'
 import { Container, EditorialGrid, Section } from '@/components/layout'
 import { Reveal } from '@/components/motion'
 import { experienceEntries } from '@/content/experience'
+import { formatIndex } from '@/lib/format-index'
 import { MOTION } from '@/lib/motion'
 
 import { aboutCopy } from '../constants/content'
-
-/** Two-digit catalogue numeral for a timeline row, e.g. "01". */
-function entryIndex(index: number): string {
-  return String(index + 1).padStart(2, '0')
-}
 
 /**
  * Section 02 — Experience. An ordered list of the real roles from
@@ -41,7 +37,7 @@ export function ExperienceTimeline() {
                         aria-hidden="true"
                         className="col-start-1 row-span-2 row-start-1 font-mono text-mono font-semibold text-accent-text tabular-nums md:row-span-1"
                       >
-                        {entryIndex(index)}
+                        {formatIndex(index)}
                       </span>
 
                       <p className="col-start-2 row-start-1 font-mono text-mono font-semibold text-muted uppercase tabular-nums">

@@ -3,7 +3,8 @@ import { useEffect } from 'react'
 
 import { ArrowRightIcon } from '@/components/icons'
 import { Container } from '@/components/layout'
-import { navItems } from '@/content/site'
+import { navItems, notFoundMeta } from '@/content/site'
+import { formatIndex } from '@/lib/format-index'
 import { buttonStyles } from '@/lib/styles'
 
 /**
@@ -17,7 +18,7 @@ import { buttonStyles } from '@/lib/styles'
  */
 export function NotFound() {
   useEffect(() => {
-    document.title = 'Page not found — Fathul Fahmy'
+    document.title = notFoundMeta.title
   }, [])
 
   return (
@@ -72,7 +73,7 @@ export function NotFound() {
                 >
                   <span className="flex items-baseline gap-3">
                     <span className="font-mono text-mono font-semibold text-muted tabular-nums">
-                      {String(index + 1).padStart(2, '0')}
+                      {formatIndex(index)}
                     </span>
                     {item.label}
                   </span>

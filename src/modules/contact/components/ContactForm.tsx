@@ -1,7 +1,7 @@
 import { type FormEvent, useRef, useState } from 'react'
 
 import { Button } from '@/components/Button'
-import { ArrowRightIcon, CheckIcon } from '@/components/icons'
+import { AlertIcon, ArrowRightIcon, CheckIcon } from '@/components/icons'
 import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
 
@@ -13,7 +13,7 @@ import {
   describeRateLimitMessage,
   readEmailJsConfig,
   sendContactEmail,
-} from '../emailjs'
+} from '../lib/emailjs'
 import {
   CONTACT_FIELDS,
   CONTACT_FIELD_IDS,
@@ -31,8 +31,7 @@ import {
   toContactPayload,
   validateContactField,
   validateContactForm,
-} from '../validation.ts'
-import { AlertIcon } from './icons'
+} from '../lib/validation.ts'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -43,19 +42,58 @@ export interface ContactFormProps {
 
 const ALERT_BASE =
   'flex items-start gap-3 rounded-[10px] border px-4 py-3.5 text-[0.9375rem] leading-relaxed'
-const ALERT_ERROR =
-  'border-[#c0392b] bg-[#fdecea] text-[#6e1414] dark:border-[#ff9b91] dark:bg-[#3b1d1d] dark:text-[#ffd9d4]'
-const ALERT_SUCCESS =
-  'border-[#2f7d32] bg-[#edf7ed] text-[#1b4d1e] dark:border-[#86c98a] dark:bg-[#1b2f1d] dark:text-[#d3ecd4]'
+const ALERT_ERROR = 'border-danger-border bg-danger-surface text-danger-text'
+const ALERT_SUCCESS = 'border-success-border bg-success-surface text-success-text'
 
 const INPUT_BASE = 'block w-full min-h-11 rounded-[10px] border bg-bg px-4 py-3 text-base text-text'
 const INPUT_VALID = 'border-border hover:border-accent'
-const INPUT_INVALID = 'border-[#c0392b] dark:border-[#ff9b91]'
+const INPUT_INVALID = 'border-danger-border'
 const LABEL_CLASS = 'text-[0.95rem] font-medium text-text'
 const REQUIRED_MARK = 'font-normal text-muted'
 const HINT_CLASS = 'mt-2 text-[0.875rem] leading-snug text-muted'
-const ERROR_CLASS = 'mt-2 text-[0.9rem] leading-snug font-medium text-[#a61b1b] dark:text-[#ffb4ab]'
+const ERROR_CLASS = 'mt-2 text-[0.9rem] leading-snug font-medium text-danger-text'
 const COUNTER_CLASS = 'font-mono text-[0.75rem] leading-none text-muted tabular-nums'
+
+interface FieldConfig {
+  label: string
+  hint: string
+  /** Present on fields with a visible character counter. */
+  maxLength?: number
+  control: 'input' | 'textarea'
+  type?: 'email' | 'text'
+  autoComplete: string
+  inputMode?: 'email'
+  autoCapitalize?: 'off'
+  spellCheck?: boolean
+}
+
+const FIELD_CONFIG: Record<ContactField, FieldConfig> = {
+  email: {
+    label: CONTACT_FIELD_LABELS.email,
+    hint: 'Only used to reply to you.',
+    control: 'input',
+    type: 'email',
+    autoComplete: 'email',
+    inputMode: 'email',
+    autoCapitalize: 'off',
+    spellCheck: false,
+  },
+  subject: {
+    label: CONTACT_FIELD_LABELS.subject,
+    hint: `${CONTACT_LIMITS.subjectMin}–${CONTACT_LIMITS.subjectMax} characters.`,
+    maxLength: CONTACT_LIMITS.subjectMax,
+    control: 'input',
+    type: 'text',
+    autoComplete: 'off',
+  },
+  message: {
+    label: CONTACT_FIELD_LABELS.message,
+    hint: `${CONTACT_LIMITS.messageMin}–${CONTACT_LIMITS.messageMax} characters.`,
+    maxLength: CONTACT_LIMITS.messageMax,
+    control: 'textarea',
+    autoComplete: 'off',
+  },
+}
 
 function FieldError({ field, message }: { field: ContactField; message: string | undefined }) {
   if (!message) return null
@@ -71,6 +109,10 @@ function FieldError({ field, message }: { field: ContactField; message: string |
  * honeypot, custom validation on submit (inline errors + role="alert" summary
  * + focus to first invalid field), idle → sending → success → error states,
  * and a dynamic-import-only EmailJS send.
+ *
+ * The three visible fields share one config map + render loop so labels,
+ * hints, counters, error wiring and attributes stay consistent. Feedback
+ * panels use the semantic danger/success tokens in both themes.
  *
  * No motion is applied to the fields, errors or status panels. Values live in
  * the parent so the always-visible mailto fallback updates live as you type.
@@ -93,14 +135,20 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
   })
   const showSummary = summaryVisible && errorEntries.length > 0
   const isSending = status === 'sending'
-  const emailError = errors.email
-  const subjectError = errors.subject
-  const messageError = errors.message
 
   function focusField(field: ContactField | undefined) {
     if (field === 'email') emailRef.current?.focus()
     else if (field === 'subject') subjectRef.current?.focus()
     else if (field === 'message') messageRef.current?.focus()
+  }
+
+  function assignFieldRef(
+    field: ContactField,
+    node: HTMLInputElement | HTMLTextAreaElement | null,
+  ) {
+    if (field === 'email') emailRef.current = node as HTMLInputElement | null
+    else if (field === 'subject') subjectRef.current = node as HTMLInputElement | null
+    else messageRef.current = node as HTMLTextAreaElement | null
   }
 
   /** Replaces one field's error using the current error map (one event at a time). */
@@ -194,9 +242,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
     }
   }
 
-  const subjectCount = contactCharCount(values.subject)
-  const messageCount = contactCharCount(values.message)
-
   return (
     <form
       noValidate
@@ -252,104 +297,76 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
       ) : null}
 
       <div className="space-y-6">
-        <div>
-          <label htmlFor={CONTACT_FIELD_IDS.email} className={LABEL_CLASS}>
-            Your email <span className={REQUIRED_MARK}>(required)</span>
-          </label>
-          <input
-            ref={emailRef}
-            id={CONTACT_FIELD_IDS.email}
-            name="email"
-            type="email"
-            value={values.email}
-            onChange={(event) => updateField('email', event.target.value)}
-            onBlur={() => handleBlur('email')}
-            required
-            autoComplete="email"
-            inputMode="email"
-            autoCapitalize="off"
-            spellCheck={false}
-            aria-invalid={emailError ? true : undefined}
-            aria-describedby={cn(
-              `${CONTACT_FIELD_IDS.email}-hint`,
-              emailError && `${CONTACT_FIELD_IDS.email}-error`,
-            )}
-            className={cn(INPUT_BASE, emailError ? INPUT_INVALID : INPUT_VALID, 'mt-2')}
-          />
-          <p id={`${CONTACT_FIELD_IDS.email}-hint`} className={HINT_CLASS}>
-            Only used to reply to you.
-          </p>
-          <FieldError field="email" message={emailError} />
-        </div>
+        {CONTACT_FIELDS.map((field) => {
+          const config = FIELD_CONFIG[field]
+          const error = errors[field]
+          const id = CONTACT_FIELD_IDS[field]
+          const hintId = `${id}-hint`
+          const errorId = `${id}-error`
+          const describedBy = cn(hintId, error && errorId)
+          const count = config.maxLength === undefined ? undefined : contactCharCount(values[field])
+          const controlClassName = cn(
+            INPUT_BASE,
+            field === 'message' && 'min-h-[11rem] resize-y',
+            error ? INPUT_INVALID : INPUT_VALID,
+            'mt-2',
+          )
 
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <label htmlFor={CONTACT_FIELD_IDS.subject} className={LABEL_CLASS}>
-              Subject <span className={REQUIRED_MARK}>(required)</span>
-            </label>
-            <span className={COUNTER_CLASS}>
-              {subjectCount} / {CONTACT_LIMITS.subjectMax}
-            </span>
-          </div>
-          <input
-            ref={subjectRef}
-            id={CONTACT_FIELD_IDS.subject}
-            name="subject"
-            type="text"
-            value={values.subject}
-            onChange={(event) => updateField('subject', event.target.value)}
-            onBlur={() => handleBlur('subject')}
-            required
-            autoComplete="off"
-            aria-invalid={subjectError ? true : undefined}
-            aria-describedby={cn(
-              `${CONTACT_FIELD_IDS.subject}-hint`,
-              subjectError && `${CONTACT_FIELD_IDS.subject}-error`,
-            )}
-            className={cn(INPUT_BASE, subjectError ? INPUT_INVALID : INPUT_VALID, 'mt-2')}
-          />
-          <p id={`${CONTACT_FIELD_IDS.subject}-hint`} className={HINT_CLASS}>
-            {CONTACT_LIMITS.subjectMin}–{CONTACT_LIMITS.subjectMax} characters.
-          </p>
-          <FieldError field="subject" message={subjectError} />
-        </div>
+          return (
+            <div key={field}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <label htmlFor={id} className={LABEL_CLASS}>
+                  {config.label} <span className={REQUIRED_MARK}>(required)</span>
+                </label>
+                {config.maxLength !== undefined ? (
+                  <span className={COUNTER_CLASS}>
+                    {count} / {config.maxLength}
+                  </span>
+                ) : null}
+              </div>
 
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <label htmlFor={CONTACT_FIELD_IDS.message} className={LABEL_CLASS}>
-              Message <span className={REQUIRED_MARK}>(required)</span>
-            </label>
-            <span className={COUNTER_CLASS}>
-              {messageCount} / {CONTACT_LIMITS.messageMax}
-            </span>
-          </div>
-          <textarea
-            ref={messageRef}
-            id={CONTACT_FIELD_IDS.message}
-            name="message"
-            rows={7}
-            value={values.message}
-            onChange={(event) => updateField('message', event.target.value)}
-            onBlur={() => handleBlur('message')}
-            required
-            autoComplete="off"
-            aria-invalid={messageError ? true : undefined}
-            aria-describedby={cn(
-              `${CONTACT_FIELD_IDS.message}-hint`,
-              messageError && `${CONTACT_FIELD_IDS.message}-error`,
-            )}
-            className={cn(
-              INPUT_BASE,
-              'min-h-[11rem] resize-y',
-              messageError ? INPUT_INVALID : INPUT_VALID,
-              'mt-2',
-            )}
-          />
-          <p id={`${CONTACT_FIELD_IDS.message}-hint`} className={HINT_CLASS}>
-            {CONTACT_LIMITS.messageMin}–{CONTACT_LIMITS.messageMax} characters.
-          </p>
-          <FieldError field="message" message={messageError} />
-        </div>
+              {config.control === 'textarea' ? (
+                <textarea
+                  ref={(node) => assignFieldRef(field, node)}
+                  id={id}
+                  name={field}
+                  rows={7}
+                  value={values[field]}
+                  onChange={(event) => updateField(field, event.target.value)}
+                  onBlur={() => handleBlur(field)}
+                  required
+                  autoComplete={config.autoComplete}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={describedBy}
+                  className={controlClassName}
+                />
+              ) : (
+                <input
+                  ref={(node) => assignFieldRef(field, node)}
+                  id={id}
+                  name={field}
+                  type={config.type}
+                  value={values[field]}
+                  onChange={(event) => updateField(field, event.target.value)}
+                  onBlur={() => handleBlur(field)}
+                  required
+                  autoComplete={config.autoComplete}
+                  inputMode={config.inputMode}
+                  autoCapitalize={config.autoCapitalize}
+                  spellCheck={config.spellCheck}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={describedBy}
+                  className={controlClassName}
+                />
+              )}
+
+              <p id={hintId} className={HINT_CLASS}>
+                {config.hint}
+              </p>
+              <FieldError field={field} message={error} />
+            </div>
+          )
+        })}
       </div>
 
       {status === 'error' ? (

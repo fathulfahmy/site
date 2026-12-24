@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Kintone customization scripts often end up repeating the same boilerplate: wrapping REST calls, building DOM widgets by hand, and wiring event handlers. Sharing that code across apps is awkward when customization is uploaded as a single JavaScript file.

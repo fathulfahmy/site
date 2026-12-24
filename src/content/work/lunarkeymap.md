@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 VS Code is not Vim, but many developers want a LunarVim-style, keyboard-driven workflow inside it without rebuilding their keybindings from scratch. Remembering which command sits behind each shortcut is half the battle.

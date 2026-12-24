@@ -4,6 +4,7 @@ import { Grain } from '@/components/Grain'
 import { ArrowRightIcon } from '@/components/icons'
 import { Container } from '@/components/layout'
 import { LineMaskReveal, Reveal } from '@/components/motion'
+import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
 import { MOTION } from '@/lib/motion'
 import { buttonStyles } from '@/lib/styles'
@@ -51,7 +52,7 @@ export function HomeSplash() {
       <Grain />
 
       <Container className="relative flex min-h-[85svh] flex-col pt-6 pb-6 sm:pt-9 sm:pb-8 lg:pt-11 lg:pb-10">
-        <Reveal>
+        <Reveal y={MOTION.hero.revealY}>
           <p className="flex items-center gap-2.5 font-mono text-mono font-semibold text-muted uppercase">
             <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
             <span>{homeSplash.eyebrow}</span>
@@ -61,6 +62,7 @@ export function HomeSplash() {
         <div className="flex flex-1 flex-col justify-center py-7 sm:py-9 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:py-8">
           <LineMaskReveal
             as="h1"
+            ariaLabel={site.name}
             lines={lines}
             delay={MOTION.hero.stagger}
             stagger={MOTION.hero.stagger}
@@ -70,13 +72,17 @@ export function HomeSplash() {
           />
 
           <div className="mt-6 sm:mt-8 lg:col-span-5 lg:mt-0 lg:pb-2">
-            <Reveal delay={0.24}>
+            <Reveal y={MOTION.hero.revealY} delay={MOTION.hero.stagger * 2}>
               <p className="max-w-[36ch] text-lede text-muted lg:max-w-[34ch]">
                 {homeSplash.positioning}
               </p>
             </Reveal>
 
-            <Reveal delay={0.32} className="mt-6 sm:mt-7">
+            <Reveal
+              y={MOTION.hero.revealY}
+              delay={MOTION.hero.stagger * 3}
+              className="mt-6 sm:mt-7"
+            >
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 {homeSplash.ctas.map((cta) => (
                   <Link

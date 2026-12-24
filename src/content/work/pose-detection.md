@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Testing a pose or movement idea usually means wiring up a model download, a webcam loop and overlay drawing before you can see anything useful. That setup is repeated for every prototype.

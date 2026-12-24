@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { seoDescriptions } from '@/content/site'
+import { seoDescriptions, siteTitles } from '@/content/site'
 import { buildPageMeta } from '@/lib/seo'
 import { WorkList } from '@/modules/work/list'
 
@@ -11,7 +11,7 @@ import { WorkList } from '@/modules/work/list'
 export const Route = createFileRoute('/work/')({
   head: () => ({
     ...buildPageMeta({
-      title: 'Work — Fathul Fahmy',
+      title: siteTitles.page('Work'),
       description: seoDescriptions.work,
       path: '/work',
       image: '/og/work.png',

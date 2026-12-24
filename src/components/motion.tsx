@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { type ReactNode, useRef } from 'react'
+import { Fragment, type ReactNode, useRef } from 'react'
 
 import { cn } from '@/lib/cn'
 import { useHydrated, useMediaQuery } from '@/lib/hooks'
@@ -19,6 +19,8 @@ export interface RevealProps {
   delay?: number
   /** Fraction of the element visible before revealing (default 0.15). */
   amount?: number
+  /** Vertical rise in px. Defaults to the 24px section reveal; hero blocks pass 16px. */
+  y?: number
 }
 
 /**
@@ -31,6 +33,7 @@ export function Reveal({
   className,
   delay = 0,
   amount = MOTION.reveal.viewportAmount,
+  y = MOTION.reveal.y,
 }: RevealProps) {
   const hydrated = useHydrated()
   const reduceMotion = useReducedMotion()
@@ -39,7 +42,7 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={animate ? { opacity: 0, y: MOTION.reveal.y } : false}
+      initial={animate ? { opacity: 0, y } : false}
       whileInView={animate ? { opacity: 1, y: 0 } : undefined}
       viewport={animate ? { once: true, amount } : undefined}
       transition={{ duration: MOTION.reveal.duration, ease: MOTION.easeOut, delay }}
@@ -63,6 +66,8 @@ export interface LineMaskRevealProps {
   delay?: number
   /** Delay between lines in seconds (default 80ms). */
   stagger?: number
+  /** Optional accessible name for the wrapper (e.g. the unsplit site name). */
+  ariaLabel?: string
 }
 
 /**
@@ -79,32 +84,36 @@ export function LineMaskReveal({
   maskClassName,
   delay = 0,
   stagger = MOTION.hero.stagger,
+  ariaLabel,
 }: LineMaskRevealProps) {
   const hydrated = useHydrated()
   const reduceMotion = useReducedMotion()
   const animate = hydrated && reduceMotion === false
 
   return (
-    <Tag className={className}>
+    <Tag className={className} aria-label={ariaLabel}>
       {lines.map((line, index) => (
-        <span
-          // Static list of lines; order never changes at runtime.
-          key={index}
-          className={cn('block overflow-hidden pr-[0.08em]', maskClassName)}
-        >
-          <motion.span
-            className={cn('block', lineClassName)}
-            initial={animate ? { y: MOTION.hero.rise } : false}
-            animate={animate ? { y: MOTION.hero.rest } : undefined}
-            transition={{
-              duration: MOTION.hero.duration,
-              ease: MOTION.easeOut,
-              delay: delay + index * stagger,
-            }}
+        <Fragment key={index}>
+          {/* Text-node space keeps the raw H1 readable as "Fathul Fahmy". */}
+          {index > 0 ? ' ' : null}
+          <span
+            // Static list of lines; order never changes at runtime.
+            className={cn('block overflow-hidden pr-[0.08em]', maskClassName)}
           >
-            {line}
-          </motion.span>
-        </span>
+            <motion.span
+              className={cn('block', lineClassName)}
+              initial={animate ? { y: MOTION.hero.rise } : false}
+              animate={animate ? { y: MOTION.hero.rest } : undefined}
+              transition={{
+                duration: MOTION.hero.duration,
+                ease: MOTION.easeOut,
+                delay: delay + index * stagger,
+              }}
+            >
+              {line}
+            </motion.span>
+          </span>
+        </Fragment>
       ))}
     </Tag>
   )

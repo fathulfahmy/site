@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Coursework gets scattered across lab machines and folders by the time a semester ends. Keeping exercises and cheatsheets together makes revision and reference much easier.

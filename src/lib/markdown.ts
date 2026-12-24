@@ -73,6 +73,10 @@ const markdown = new Marked({
       return `<a href="${escapeHtml(href)}"${title}>${text}</a>`
     },
     html({ text }) {
+      // Repo-local editorial notes (e.g. the REVIEW(copy) flag at the top of
+      // each case study) are HTML comments: strip them instead of showing
+      // escaped comment text. Any real raw HTML is still escaped.
+      if (text.replace(/<!--[\s\S]*?-->/g, '').trim() === '') return ''
       return escapeHtml(text)
     },
   },

@@ -5,7 +5,7 @@ import { SectionLabel } from '@/components/SectionLabel'
 import { Container, EditorialGrid, Section } from '@/components/layout'
 import { contactIntro } from '@/content/site'
 
-import { type ContactFormValues, EMPTY_CONTACT_FORM } from '../validation.ts'
+import { type ContactFormValues, EMPTY_CONTACT_FORM } from '../lib/validation.ts'
 import { ContactForm } from './ContactForm'
 import { DirectEmail } from './DirectEmail'
 

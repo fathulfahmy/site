@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Face recognition demos often rely on a single model and a fixed setup. In practice you want to detect people in the frame first, crop each face, then choose the recognition engine that fits your data.

@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 GlazeWM handles tiling on Windows, but its default Zebar setup is not a slim top bar. Building and packaging a small widget pack from scratch means learning the zpack format first.

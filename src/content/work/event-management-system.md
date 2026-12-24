@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Running an esports tournament means publishing events, collecting registrations and keeping track of participants. Doing that through forms and spreadsheets quickly gets messy.

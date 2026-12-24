@@ -28,7 +28,7 @@ describe('home splash model', () => {
 })
 
 describe('home selected work', () => {
-  it('returns the three featured entries in registry order with catalogue numbers from the full index', () => {
+  it('returns the three featured entries in registry order', () => {
     const featured = getFeaturedHomeWork()
 
     assert.equal(featured.length, 3)
@@ -36,10 +36,7 @@ describe('home selected work', () => {
       featured.map((item) => item.work.slug),
       ['aio-usb-drive', 'lunarkeymap', 'kintool'],
     )
-    assert.deepEqual(
-      featured.map((item) => item.number),
-      ['01', '02', '03'],
-    )
+    assert.deepEqual(Object.keys(featured[0] ?? {}), ['work'])
     assert.equal(homeEntryCount, 25)
   })
 
