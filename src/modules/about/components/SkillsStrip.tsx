@@ -8,7 +8,8 @@ import { aboutCopy } from '../constants/content'
 /**
  * Section 03 — Skills. A compact specification-sheet strip: one hairline row
  * per group from `skillGroups` (all seven), with a mono numeral + group label
- * on the left and the group's tools as quiet pills on the right.
+ * on the left and the group's tools as small mono catalogue tags on the right
+ * (the same pill species as Work topics and catalogue numbers).
  *
  * Markup is a description list (group label → list of tools), so screen
  * readers hear each tool in the context of its group. Pills wrap freely and
@@ -48,7 +49,7 @@ export function SkillsStrip() {
                         {group.items.map((item) => (
                           <li
                             key={item}
-                            className="inline-flex max-w-full items-center rounded-pill bg-surface-2 px-2.5 py-1 text-[0.8125rem] leading-5 font-medium text-text"
+                            className="inline-flex max-w-full items-center rounded-pill border border-border bg-surface px-2.5 py-1 font-mono text-mono text-muted uppercase"
                           >
                             {item}
                           </li>
