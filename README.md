@@ -43,12 +43,13 @@ Each module mirrors the top-level structure but is scoped to that module only. S
 
 ## Deployment
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which lints, builds, and deploys `dist/` to Cloudflare Workers via Wrangler. The site is served at [fathulfahmy.com](https://fathulfahmy.com).
+Deployed with Cloudflare Workers Builds (Git integration). No GitHub Actions workflow or repository secrets are needed.
 
-Required GitHub repository secrets:
+1. In the Cloudflare dashboard, go to **Workers & Pages → Create application → GitHub** and select this repository.
+2. Use Worker name `site` (must match `name` in `wrangler.jsonc`), production branch `master`, build command `pnpm build`, and deploy command `npx wrangler deploy`.
+3. Cloudflare automatically builds and deploys on every push to `master`. The custom domain `fathulfahmy.com` is declared in `wrangler.jsonc` and attaches on deploy.
 
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
+The site is served at [fathulfahmy.com](https://fathulfahmy.com).
 
 ## License
 
