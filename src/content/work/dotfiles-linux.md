@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 A productive Linux desktop is a pile of small configs — window manager, terminal, shell, status bar, compositor, launcher, notifications — and keeping them consistent across machines takes effort.

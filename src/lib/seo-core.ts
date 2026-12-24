@@ -83,6 +83,7 @@ export function buildPersonJsonLd(origin: string): Record<string, unknown> {
     jobTitle: site.role,
     url: joinOrigin(origin, '/'),
     sameAs: [site.github, site.linkedin],
-    email: `mailto:${site.email}`,
+    // Schema.org `email` is the plain address, not a mailto: URL.
+    email: site.email,
   }
 }

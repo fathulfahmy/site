@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Mosque administrators often track donations, spending, supplies and appliances in spreadsheets or paper records. That makes it hard to see a financial overview or hand over accurate reports.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { copyText } from '../src/modules/contact/clipboard.ts'
+import { copyText } from '../src/modules/contact/lib/clipboard.ts'
 import {
   EMAILJS_RATE_LIMIT_MS,
   type EmailJsSdk,
@@ -13,13 +13,13 @@ import {
   isPlaceholderEmailJsValue,
   readEmailJsConfig,
   sendContactEmail,
-} from '../src/modules/contact/emailjs.ts'
+} from '../src/modules/contact/lib/emailjs.ts'
 import {
   DEFAULT_MAIL_BODY,
   DEFAULT_MAIL_SUBJECT,
   buildMailtoHref,
   normalizeMailLines,
-} from '../src/modules/contact/mailto.ts'
+} from '../src/modules/contact/lib/mailto.ts'
 import {
   CONTACT_FIELDS,
   CONTACT_LIMITS,
@@ -32,7 +32,7 @@ import {
   toContactPayload,
   validateContactField,
   validateContactForm,
-} from '../src/modules/contact/validation.ts'
+} from '../src/modules/contact/lib/validation.ts'
 
 const CONTACT_EMAIL = 'contact@fathulfahmy.com'
 

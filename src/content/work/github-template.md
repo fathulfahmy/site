@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Starting a new repository with issue templates, a pull request template, contributing guide, security policy and code of conduct means copying the same files every time — or forgetting half of them.

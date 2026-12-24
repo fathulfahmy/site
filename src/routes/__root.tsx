@@ -8,15 +8,12 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { SkipLink } from '@/components/SkipLink'
-import { seoDescriptions } from '@/content/site'
+import { notFoundMeta, seoDescriptions, siteTitles } from '@/content/site'
 import { THEME_BOOTSTRAP_SCRIPT, THEME_COLORS } from '@/lib/theme'
 import { NotFound } from '@/modules/not-found'
 import appCss from '@/styles/globals.css?url'
 
-const DEFAULT_TITLE = 'Fathul Fahmy — Full Stack AI Engineer'
-const NOT_FOUND_TITLE = 'Page not found — Fathul Fahmy'
-const NOT_FOUND_DESCRIPTION =
-  "The page you were looking for isn't in the index. Browse Fathul Fahmy's work or head back home."
+const DEFAULT_TITLE = siteTitles.home
 
 export const Route = createRootRoute({
   head: ({ matches }) => {
@@ -32,8 +29,11 @@ export const Route = createRootRoute({
         // Updated before paint by the bootstrap script and by ThemeToggle.
         { name: 'theme-color', content: THEME_COLORS.light },
         // Fallbacks only; matched page routes provide their own title/description.
-        { title: isNotFound ? NOT_FOUND_TITLE : DEFAULT_TITLE },
-        { name: 'description', content: isNotFound ? NOT_FOUND_DESCRIPTION : seoDescriptions.home },
+        { title: isNotFound ? notFoundMeta.title : DEFAULT_TITLE },
+        {
+          name: 'description',
+          content: isNotFound ? notFoundMeta.description : seoDescriptions.home,
+        },
       ],
       links: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },

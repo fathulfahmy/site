@@ -48,6 +48,17 @@ describe('renderMarkdown', () => {
     assert.equal(html.includes('opens in new tab'), false)
   })
 
+  it('hides HTML-comment review flags while still rendering the body', () => {
+    const html = renderMarkdown(
+      '<!-- REVIEW(copy): drafted from repository README; review before publishing. -->\n\n## The problem\n\nBody copy.\n',
+    )
+
+    assert.equal(html.includes('REVIEW(copy)'), false)
+    assert.equal(html.includes('&lt;!--'), false)
+    assert.match(html, /<h2>The problem<\/h2>/)
+    assert.match(html, /<p>Body copy\.<\/p>/)
+  })
+
   it('escapes raw HTML instead of passing it through', () => {
     const html = renderMarkdown(
       '<script>alert(1)</script>\n\nInline <span onclick="evil()">text</span> here.\n',

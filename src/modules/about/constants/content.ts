@@ -1,8 +1,9 @@
-// About page copy and route metadata. Everything marked REVIEW(copy) is a first
-// draft that Fathul can edit freely without touching component code.
+// About page copy and route metadata. Everything marked REVIEW(copy) is a
+// first draft that Fathul can edit freely without touching component code.
+import { siteTitles } from '../../../content/site.ts'
 
 export const aboutMeta = {
-  title: 'About — Fathul Fahmy',
+  title: siteTitles.page('About'),
   path: '/about',
   image: '/og/about.png',
   type: 'website',
@@ -10,8 +11,9 @@ export const aboutMeta = {
 
 export const aboutCopy = {
   eyebrow: { lead: 'Profile', trail: 'Index' },
-  title: 'About',
-  // REVIEW(copy): one-line lede under the H1.
+  // H1 rendered as roman "Ab" + italic blue accent "out" (see AboutPage).
+  title: { lead: 'Ab', accent: 'out' },
+  // REVIEW(copy) TODO(placeholder): one-line lede under the H1.
   lede: 'The longer version of the short story — where I’ve worked, what I build, and the tools I reach for.',
   sections: {
     profile: 'Profile',
@@ -20,7 +22,7 @@ export const aboutCopy = {
   },
   figure: {
     index: 'Fig. 01',
-    // REVIEW(copy): caption under the portrait plate.
+    // REVIEW(copy) TODO(placeholder): caption under the portrait plate.
     caption: 'Fathul Fahmy, Malaysia',
   },
   // TODO(placeholder): /images/me.jpg is an art-directed "FF" monogram plate

@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Not everyone has cash to hire help, and not everyone has the right skill to offer in return. A barter marketplace lets people trade services directly, but it still needs the trust features of a normal marketplace: profiles, chat, payments, reviews and records.

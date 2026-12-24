@@ -2,6 +2,7 @@ import { Link, useRouterState } from '@tanstack/react-router'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 
 import { navItems } from '@/content/site'
+import { formatIndex } from '@/lib/format-index'
 
 import { ThemeToggle } from './ThemeToggle'
 import { ArrowRightIcon, CloseIcon, MenuIcon } from './icons'
@@ -9,9 +10,7 @@ import { Container } from './layout'
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled])'
 
-function navIndex(index: number): string {
-  return String(index + 1).padStart(2, '0')
-}
+const navIndex = formatIndex
 
 const navLinkClass =
   'relative inline-flex min-h-11 items-center rounded-full px-3 text-[0.95rem] font-medium text-muted transition-colors duration-150 ease-out-soft after:absolute after:bottom-1.5 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-accent after:opacity-0 after:transition-opacity after:duration-150 hover:text-text data-[status=active]:text-accent-text data-[status=active]:after:opacity-100 lg:px-4'

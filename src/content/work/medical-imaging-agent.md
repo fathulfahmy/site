@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Sending medical images to a cloud model raises privacy questions and requires an API budget. For a prototype, it is useful to run a small analysis service entirely against a local model.

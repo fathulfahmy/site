@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Learning UI patterns is easier when you can read a small, complete example instead of a framework's abstraction. Most component libraries are too large to see the whole picture at once.

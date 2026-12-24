@@ -1,6 +1,7 @@
 // Work registry: the single source of truth for the 25 public projects.
 // Markdown case studies live at src/content/work/<slug>.md.
 // Order here defines the curated list order and catalogue numbering (01 / 25).
+import { formatNumber } from '../lib/format-index.ts'
 
 export type ActionKind = 'website' | 'npm' | 'marketplace' | 'source'
 
@@ -44,10 +45,6 @@ const GITHUB = 'https://github.com/fathulfahmy'
 
 function repoSource(slug: string): string {
   return `${GITHUB}/${slug}`
-}
-
-function githubPages(slug: string): string {
-  return `https://fathulfahmy.github.io/${slug}/`
 }
 
 // Drafted taglines, summaries and topics are derived from each repository's
@@ -527,7 +524,7 @@ export function getWorkNumber(slug: string): number | undefined {
 
 /** Formats a 1-based catalogue number as the two-digit "NN" used in "NN / 25". */
 export function formatWorkNumber(position: number): string {
-  return String(position).padStart(2, '0')
+  return formatNumber(position)
 }
 
 /** All work page paths, e.g. "/work/kintool". */
@@ -535,6 +532,5 @@ export function workPath(slug: string): string {
   return `/work/${slug}`
 }
 
-// Re-exported for convenience so callers can build GitHub links if needed.
+/** Total number of work entries in the curated registry. */
 export const workCount = workEntries.length
-export { GITHUB as githubProfileUrl, githubPages, repoSource }

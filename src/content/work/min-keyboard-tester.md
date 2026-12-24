@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 When a key stops responding, or you are testing a new or compact keyboard, it helps to see exactly which keys the browser registers. Full diagnostic suites are overkill for a quick check.

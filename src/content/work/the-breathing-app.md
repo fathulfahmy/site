@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Breathing exercises are a common way to wind down or refocus, but following a timer in your head is distracting. A simple guide on whatever device you already own is more useful.

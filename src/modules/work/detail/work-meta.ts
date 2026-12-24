@@ -1,3 +1,4 @@
+import { siteTitles } from '../../../content/site.ts'
 import { type Work, resolveActionLabel } from '../../../content/work.ts'
 
 /**
@@ -7,7 +8,7 @@ import { type Work, resolveActionLabel } from '../../../content/work.ts'
 
 /** Document title for a work detail page: "<Project title> — Fathul Fahmy". */
 export function workDetailTitle(work: Pick<Work, 'title'>): string {
-  return `${work.title} \u2014 Fathul Fahmy`
+  return siteTitles.workDetail(work.title)
 }
 
 /** App-relative path of the build-time generated OG card for a work entry. */

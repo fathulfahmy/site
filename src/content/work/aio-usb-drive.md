@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 A failing PC usually needs more than one tool: a rescue environment, a disk-imaging utility, a network installer, and clean OS installers. Carrying a stack of USB drives for each of them is slow and easy to get wrong.

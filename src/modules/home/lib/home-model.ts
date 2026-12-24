@@ -1,11 +1,5 @@
 import { site } from '../../../content/site.ts'
-import {
-  type Work,
-  formatWorkNumber,
-  getFeaturedWork,
-  getWorkNumber,
-  workCount,
-} from '../../../content/work.ts'
+import { type Work, getFeaturedWork, workCount } from '../../../content/work.ts'
 
 // Pure Home-page model (no React, no DOM). Kept free of `@/` aliases so
 // `node --test` can import it directly, like src/lib/seo-core.ts.
@@ -54,16 +48,11 @@ export const homeSplash: HomeSplashModel = {
 
 export interface FeaturedHomeWork {
   work: Work
-  /** Two-digit catalogue number derived from position in the full workEntries registry. */
-  number: string
 }
 
-/** The three `featured: true` entries in registry order, numbered against all entries. */
+/** The three `featured: true` entries in registry order. */
 export function getFeaturedHomeWork(): FeaturedHomeWork[] {
-  return getFeaturedWork().map((work) => ({
-    work,
-    number: formatWorkNumber(getWorkNumber(work.slug) ?? 0),
-  }))
+  return getFeaturedWork().map((work) => ({ work }))
 }
 
 /** Total catalogue size, e.g. 25 — used in the "browse all" rail copy. */

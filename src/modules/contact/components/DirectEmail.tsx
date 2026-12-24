@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/Button'
 import { ExternalLink } from '@/components/ExternalLink'
-import { CheckIcon, CopyIcon } from '@/components/icons'
+import { CheckIcon, CopyIcon, MailIcon } from '@/components/icons'
 import { site, socialLinks } from '@/content/site'
 import { buttonStyles } from '@/lib/styles'
 
-import { copyText } from '../clipboard'
-import { buildMailtoHref } from '../mailto'
-import type { ContactFormValues } from '../validation.ts'
-import { MailIcon } from './icons'
+import { copyText } from '../lib/clipboard'
+import { buildMailtoHref } from '../lib/mailto'
+import type { ContactFormValues } from '../lib/validation.ts'
 
 type CopyState = 'idle' | 'copied' | 'manual'
 

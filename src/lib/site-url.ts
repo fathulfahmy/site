@@ -1,13 +1,14 @@
-import { joinOrigin } from './absolute-url.ts'
+import { joinOrigin, normalizeOrigin } from './absolute-url.ts'
 
 /**
  * Build-time site origin (no trailing slash).
  *
- * Ticket 04 configures Vite's `define` so the `SITE_URL` env var reaches both
- * prerender and client builds. Local builds fall back to localhost only.
- * Never hardcode the production domain or the workers.dev verification host.
+ * Vite's `define` replaces `import.meta.env.SITE_URL` from the env-driven
+ * `SITE_URL` value (shell or `.env.local`; see vite.config.ts). Local builds
+ * fall back to localhost only. Never hardcode the production domain or the
+ * workers.dev verification host.
  */
-export const SITE_URL = (import.meta.env.SITE_URL ?? 'http://localhost:3000').replace(/\/+$/, '')
+export const SITE_URL = normalizeOrigin(import.meta.env.SITE_URL)
 
 /**
  * Resolves an app-relative path (e.g. `/og/home.png` or `/`) against SITE_URL.

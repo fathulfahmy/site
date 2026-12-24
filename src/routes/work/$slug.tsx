@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
+import { siteTitles } from '@/content/site'
 import { getWorkBySlug, workPath } from '@/content/work'
 import { buildPageMeta, jsonLdScript } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site-url'
@@ -35,7 +36,7 @@ export const Route = createFileRoute('/work/$slug')({
         description: work.summary,
         path,
         image: workOgImagePath(work.slug),
-        imageAlt: `${work.title} — Fathul Fahmy`,
+        imageAlt: siteTitles.workDetail(work.title),
         type: 'article',
       }),
       scripts: [jsonLdScript(buildWorkJsonLd(work, absoluteUrl(path)))],

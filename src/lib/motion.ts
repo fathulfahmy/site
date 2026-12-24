@@ -22,6 +22,8 @@ export const MOTION = {
     /** Lines start one full mask-height below and rise to 0. */
     rise: '100%',
     rest: '0%',
+    /** Splash text blocks (eyebrow, positioning line, CTAs) rise 16px, not 24px. */
+    revealY: 16,
   },
   reveal: {
     duration: 0.5,

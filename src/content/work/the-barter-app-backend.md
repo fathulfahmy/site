@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 A barter marketplace needs more than a mobile front end: accounts, service listings, transactions, invoices, reviews and safety reports all need a trustworthy backend and a way for moderators to manage them.

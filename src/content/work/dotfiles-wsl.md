@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Windows and WSL setups tend to sprawl: a tiling window manager here, a terminal profile there, editor configs in two places. Copying them between machines by hand is tedious and easy to get partially wrong.

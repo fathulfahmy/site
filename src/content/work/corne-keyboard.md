@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Building firmware for a split keyboard normally means setting up the QMK toolchain and compiling per half. Not everyone wants to maintain a full build environment just to get a working Corne.

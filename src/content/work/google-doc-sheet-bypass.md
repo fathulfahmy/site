@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Public Google Docs and Sheets do not offer a plain "download all as files" option: Docs export to one format, Sheets export per sheet, and getting both into a tidy archive takes several manual steps.

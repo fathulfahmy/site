@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 Full-stack roadmaps list a lot of topics, but reading a list is not the same as writing the code. It helps to keep small, runnable exercises for each stage in one place.

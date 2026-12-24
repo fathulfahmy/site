@@ -1,3 +1,5 @@
+<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
+
 ## The problem
 
 When friends owe you money, the details live in chat threads and memory. A simple ledger on your phone keeps track of what is still outstanding and what has been settled.

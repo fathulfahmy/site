@@ -2,6 +2,7 @@ import { SectionLabel } from '@/components/SectionLabel'
 import { Container, EditorialGrid, Section } from '@/components/layout'
 import { Reveal } from '@/components/motion'
 import { skillGroups } from '@/content/experience'
+import { formatIndex } from '@/lib/format-index'
 
 import { aboutCopy } from '../constants/content'
 
@@ -39,7 +40,7 @@ export function SkillsStrip() {
                         aria-hidden="true"
                         className="w-9 shrink-0 text-accent-text tabular-nums md:w-10"
                       >
-                        {String(index + 1).padStart(2, '0')}
+                        {formatIndex(index)}
                       </span>
                       <span>{group.label}</span>
                     </dt>

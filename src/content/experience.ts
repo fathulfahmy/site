@@ -38,9 +38,6 @@ export const experienceEntries: ExperienceEntry[] = [
   },
 ]
 
-// Alias kept for consumers that prefer the shorter name.
-export const experience: ExperienceEntry[] = experienceEntries
-
 // Exact technology lists from the profile README "Tech Stack" table.
 export const skillGroups: SkillGroup[] = [
   {
@@ -89,6 +86,3 @@ export const skillGroups: SkillGroup[] = [
     items: ['Visual Studio Code', 'Opencode', 'Postman', 'Figma', 'Windows', 'WSL', 'Linux'],
   },
 ]
-
-// Alias for consumers expecting "skills".
-export const skills: SkillGroup[] = skillGroups
