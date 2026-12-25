@@ -224,7 +224,7 @@ export function describeMissingConfigMessage(contactEmail: string): string {
 }
 
 export function describeRateLimitMessage(contactEmail: string): string {
-  return `You're sending messages a little too quickly — the email service allows one per second. Wait a moment and try again, or email ${contactEmail} directly using the options below.`
+  return `You're sending messages a little too quickly. The email service allows one per second. Wait a moment and try again, or email ${contactEmail} directly using the options below.`
 }
 
 function isNamedError(error: unknown, name: string): boolean {
@@ -289,7 +289,7 @@ export function describeContactSendError(error: unknown, contactEmail: string): 
       text,
     )
   ) {
-    return `Couldn't reach the email service — check your connection and try again, or${fallback}`
+    return `Couldn't reach the email service. Check your connection and try again, or${fallback}`
   }
 
   if (status !== undefined && status >= 500) {

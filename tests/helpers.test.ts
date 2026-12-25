@@ -127,14 +127,14 @@ describe('discovery files', () => {
 
 describe('site title helpers', () => {
   it('composes the document titles from the shared site name with the em dash separator', () => {
-    assert.equal(siteTitles.home, 'Fathul Fahmy — Full Stack AI Engineer')
-    assert.equal(siteTitles.page('Work'), 'Work — Fathul Fahmy')
-    assert.equal(siteTitles.page('Contact'), 'Contact — Fathul Fahmy')
-    assert.equal(siteTitles.workDetail('Kintool'), 'Kintool — Fathul Fahmy')
+    assert.equal(siteTitles.home, 'Fathul Fahmy | Full Stack AI Engineer')
+    assert.equal(siteTitles.page('Work'), 'Work | Fathul Fahmy')
+    assert.equal(siteTitles.page('Contact'), 'Contact | Fathul Fahmy')
+    assert.equal(siteTitles.workDetail('Kintool'), 'Kintool | Fathul Fahmy')
   })
 
   it('shares one 404 title between the root head and the not-found component', () => {
-    assert.equal(notFoundMeta.title, 'Page not found — Fathul Fahmy')
+    assert.equal(notFoundMeta.title, 'Page not found | Fathul Fahmy')
     assert.match(notFoundMeta.description, /couldn't find/i)
   })
 })
@@ -172,7 +172,7 @@ describe('catalogue numbering', () => {
 
 describe('buildPageMetaForOrigin', () => {
   const options = {
-    title: 'Work — Fathul Fahmy',
+    title: 'Work | Fathul Fahmy',
     description: 'All projects by Fathul Fahmy.',
     path: '/work',
     image: '/og/work.png',
@@ -183,19 +183,19 @@ describe('buildPageMetaForOrigin', () => {
 
     assert.deepEqual(links, [{ rel: 'canonical', href: 'https://example.test/work' }])
     assert.deepEqual(meta, [
-      { title: 'Work — Fathul Fahmy' },
+      { title: 'Work | Fathul Fahmy' },
       { name: 'description', content: 'All projects by Fathul Fahmy.' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'Fathul Fahmy' },
-      { property: 'og:title', content: 'Work — Fathul Fahmy' },
+      { property: 'og:title', content: 'Work | Fathul Fahmy' },
       { property: 'og:description', content: 'All projects by Fathul Fahmy.' },
       { property: 'og:url', content: 'https://example.test/work' },
       { property: 'og:image', content: 'https://example.test/og/work.png' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'Work — Fathul Fahmy' },
+      { property: 'og:image:alt', content: 'Work | Fathul Fahmy' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Work — Fathul Fahmy' },
+      { name: 'twitter:title', content: 'Work | Fathul Fahmy' },
       { name: 'twitter:description', content: 'All projects by Fathul Fahmy.' },
       { name: 'twitter:image', content: 'https://example.test/og/work.png' },
     ])

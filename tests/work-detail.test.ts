@@ -121,8 +121,8 @@ describe('isExternalHref', () => {
 })
 
 describe('work detail metadata helpers', () => {
-  it('builds the exact "<Project title> — Fathul Fahmy" document title', () => {
-    assert.equal(workDetailTitle({ title: 'Kintool' }), 'Kintool \u2014 Fathul Fahmy')
+  it('builds the exact "<Project title> | Fathul Fahmy" document title', () => {
+    assert.equal(workDetailTitle({ title: 'Kintool' }), 'Kintool | Fathul Fahmy')
   })
 
   it('maps a slug to its generated OG card path', () => {

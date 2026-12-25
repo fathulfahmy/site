@@ -7,7 +7,7 @@ import { aboutCopy, aboutMeta } from '../src/modules/about/constants/content.ts'
 
 describe('about page content contract', () => {
   it('uses the spec metadata for the /about route', () => {
-    assert.equal(aboutMeta.title, 'About — Fathul Fahmy')
+    assert.equal(aboutMeta.title, 'About | Fathul Fahmy')
     assert.equal(aboutMeta.path, '/about')
     assert.equal(aboutMeta.image, '/og/about.png')
     assert.equal(aboutMeta.type, 'website')

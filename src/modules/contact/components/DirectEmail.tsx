@@ -27,7 +27,7 @@ const COPY_MESSAGES: Record<CopyState, string> = {
 const COPY_ARIA_LABELS: Record<CopyState, string> = {
   idle: `Copy email address ${site.email} to clipboard`,
   copied: 'Email address copied to clipboard',
-  manual: 'Email address selected — press Ctrl+C or Command+C to copy it',
+  manual: 'Email address selected. Press Ctrl+C or Command+C to copy it',
 }
 
 const COPY_FEEDBACK_MS = 3000
@@ -129,8 +129,8 @@ export function DirectEmail({ values }: DirectEmailProps) {
 
       <p className="mt-3 max-w-prose border-t border-border pt-5 text-[0.9rem] leading-relaxed text-muted">
         This opens your email app with the subject and message from the form above already filled
-        in, or starts a fresh email if they&rsquo;re empty. Some apps cut off long links — if that
-        happens, copy the address above and paste it into a new message.
+        in, or starts a fresh email if they&rsquo;re empty. If an app cuts off a long link, copy the
+        address above and paste it into a new message.
       </p>
 
       <div className="mt-8 border-t border-border pt-6">

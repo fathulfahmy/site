@@ -14,7 +14,7 @@ export const aboutCopy = {
   // H1 rendered from explicit parts (see AboutPage).
   title: { lead: 'Ab', accent: 'out' },
   // REVIEW(copy) TODO(placeholder): one-line lede under the H1.
-  lede: 'A little more about me — where I’ve worked, what I build, and the tools I reach for every day.',
+  lede: 'A little more about me. Where I’ve worked, what I build, and the tools I reach for every day.',
   sections: {
     profile: 'A little about me',
     experience: "Where I've worked",

@@ -393,8 +393,8 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
             <div>
               <p className="font-semibold">Message sent</p>
               <p className="mt-1">
-                Thanks for reaching out — I&rsquo;ll reply to the email address you gave as soon as
-                I can.
+                Thanks for reaching out. I&rsquo;ll reply to the email address you gave as soon as I
+                can.
               </p>
             </div>
           </>

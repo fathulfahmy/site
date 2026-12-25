@@ -49,7 +49,7 @@ export function SelectedWork() {
         </div>
 
         <p className="mt-8 border-t border-border pt-5 text-sm text-muted">
-          A few projects I&rsquo;m proud of — see all {homeEntryCount} on the Work page.
+          A few projects I&rsquo;m proud of. See all {homeEntryCount} on the Work page.
         </p>
       </Container>
     </Section>
