@@ -10,7 +10,19 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Env
+.env
+.env.*
+!.env.example
 *.local
+
+# TanStack Router generated route tree
+src/routeTree.gen.ts
+
+# Generated visual assets (rebuilt by `pnpm og`, which `pnpm build` runs first).
+# public/images/me.jpg and public/favicon.svg are committed placeholders.
+public/og/
+public/images/work/
 
 # Cloudflare
 .wrangler

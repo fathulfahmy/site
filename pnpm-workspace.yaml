@@ -1,3 +1,21 @@
 allowBuilds:
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@tanstack/history@1.162.6'
+  - '@tanstack/react-router@1.172.1'
+  - '@tanstack/react-start-client@1.168.48'
+  - '@tanstack/react-start-rsc@0.1.72'
+  - '@tanstack/react-start-server@1.167.55'
+  - '@tanstack/react-start@1.170.3'
+  - '@tanstack/router-core@1.173.1'
+  - '@tanstack/router-generator@1.169.3'
+  - '@tanstack/router-plugin@1.170.3'
+  - '@tanstack/router-utils@1.163.1'
+  - '@tanstack/start-client-core@1.170.42'
+  - '@tanstack/start-fn-stubs@1.162.1'
+  - '@tanstack/start-plugin-core@1.173.3'
+  - '@tanstack/start-server-core@1.170.1'
+  - '@tanstack/start-storage-context@1.167.44'
+  - '@tanstack/virtual-file-routes@1.162.1'
+  - '@cloudflare/vite-plugin@1.72.4'
