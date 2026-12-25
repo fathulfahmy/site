@@ -58,7 +58,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('aio-usb-drive'),
-    cover: '/images/work/aio-usb-drive.png',
+    cover: '/images/work/aio-usb-drive.jpg',
   },
   {
     slug: 'lunarkeymap',
@@ -75,7 +75,7 @@ export const workEntries: Work[] = [
       kind: 'marketplace',
     },
     sourceUrl: repoSource('lunarkeymap'),
-    cover: '/images/work/lunarkeymap.png',
+    cover: '/images/work/lunarkeymap.jpg',
   },
   {
     slug: 'kintool',
@@ -93,7 +93,7 @@ export const workEntries: Work[] = [
       kind: 'npm',
     },
     sourceUrl: repoSource('kintool'),
-    cover: '/images/work/kintool.png',
+    cover: '/images/work/kintool.jpg',
   },
   {
     slug: 'min-keyboard-tester',
@@ -111,7 +111,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('min-keyboard-tester'),
-    cover: '/images/work/min-keyboard-tester.png',
+    cover: '/images/work/min-keyboard-tester.jpg',
   },
   {
     slug: 'corne-keyboard',
@@ -128,7 +128,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('corne-keyboard'),
-    cover: '/images/work/corne-keyboard.png',
+    cover: '/images/work/corne-keyboard.jpg',
   },
   {
     slug: 'dotfiles-wsl',
@@ -146,7 +146,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('dotfiles-wsl'),
-    cover: '/images/work/dotfiles-wsl.png',
+    cover: '/images/work/dotfiles-wsl.jpg',
   },
   {
     slug: 'dotfiles-linux',
@@ -164,7 +164,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('dotfiles-linux'),
-    cover: '/images/work/dotfiles-linux.png',
+    cover: '/images/work/dotfiles-linux.jpg',
   },
   {
     slug: 'js-mini-projects',
@@ -182,7 +182,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('js-mini-projects'),
-    cover: '/images/work/js-mini-projects.png',
+    cover: '/images/work/js-mini-projects.jpg',
   },
   {
     slug: 'roadmapsh-fullstack',
@@ -200,7 +200,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('roadmapsh-fullstack'),
-    cover: '/images/work/roadmapsh-fullstack.png',
+    cover: '/images/work/roadmapsh-fullstack.jpg',
   },
   {
     slug: 'university-courses',
@@ -218,7 +218,7 @@ export const workEntries: Work[] = [
       kind: 'website',
     },
     sourceUrl: repoSource('university-courses'),
-    cover: '/images/work/university-courses.png',
+    cover: '/images/work/university-courses.jpg',
   },
   {
     slug: 'github-template',
@@ -243,7 +243,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('github-template'),
-    cover: '/images/work/github-template.png',
+    cover: '/images/work/github-template.jpg',
   },
   {
     slug: 'pose-detection',
@@ -261,7 +261,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('pose-detection'),
-    cover: '/images/work/pose-detection.png',
+    cover: '/images/work/pose-detection.jpg',
   },
   {
     slug: 'yaml',
@@ -279,7 +279,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('yaml'),
-    cover: '/images/work/yaml.png',
+    cover: '/images/work/yaml.jpg',
   },
   {
     slug: 'urusmasjid',
@@ -297,7 +297,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('urusmasjid'),
-    cover: '/images/work/urusmasjid.png',
+    cover: '/images/work/urusmasjid.jpg',
   },
   {
     slug: 'the-breathing-app',
@@ -315,7 +315,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('the-breathing-app'),
-    cover: '/images/work/the-breathing-app.png',
+    cover: '/images/work/the-breathing-app.jpg',
   },
   {
     slug: 'the-barter-app',
@@ -333,7 +333,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('the-barter-app'),
-    cover: '/images/work/the-barter-app.png',
+    cover: '/images/work/the-barter-app.jpg',
   },
   {
     slug: 'the-barter-app-backend',
@@ -351,7 +351,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('the-barter-app-backend'),
-    cover: '/images/work/the-barter-app-backend.png',
+    cover: '/images/work/the-barter-app-backend.jpg',
   },
   {
     slug: 'minbar',
@@ -368,7 +368,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('minbar'),
-    cover: '/images/work/minbar.png',
+    cover: '/images/work/minbar.jpg',
   },
   {
     slug: 'medical-imaging-agent',
@@ -386,7 +386,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('medical-imaging-agent'),
-    cover: '/images/work/medical-imaging-agent.png',
+    cover: '/images/work/medical-imaging-agent.jpg',
   },
   {
     slug: 'google-doc-sheet-bypass',
@@ -404,7 +404,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('google-doc-sheet-bypass'),
-    cover: '/images/work/google-doc-sheet-bypass.png',
+    cover: '/images/work/google-doc-sheet-bypass.jpg',
   },
   {
     slug: 'face-recognition',
@@ -422,7 +422,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('face-recognition'),
-    cover: '/images/work/face-recognition.png',
+    cover: '/images/work/face-recognition.jpg',
   },
   {
     slug: 'event-management-system',
@@ -440,7 +440,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('event-management-system'),
-    cover: '/images/work/event-management-system.png',
+    cover: '/images/work/event-management-system.jpg',
   },
   {
     slug: 'debt-collector',
@@ -458,7 +458,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('debt-collector'),
-    cover: '/images/work/debt-collector.png',
+    cover: '/images/work/debt-collector.jpg',
   },
   {
     slug: 'css',
@@ -476,7 +476,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('css'),
-    cover: '/images/work/css.png',
+    cover: '/images/work/css.jpg',
   },
   {
     slug: 'corporate-website-cms',
@@ -494,7 +494,7 @@ export const workEntries: Work[] = [
       kind: 'source',
     },
     sourceUrl: repoSource('corporate-website-cms'),
-    cover: '/images/work/corporate-website-cms.png',
+    cover: '/images/work/corporate-website-cms.jpg',
   },
 ]
 
