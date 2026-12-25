@@ -583,11 +583,6 @@ async function main(): Promise<void> {
   mkdirSync(OG_DIR, { recursive: true })
   mkdirSync(COVERS_DIR, { recursive: true })
 
-  const expectedCovers = new Set(workEntries.map((entry) => `${entry.slug}.jpg`))
-  for (const file of readdirSync(COVERS_DIR)) {
-    if (file.endsWith('.png') && !expectedCovers.has(file)) unlinkSync(path.join(COVERS_DIR, file))
-  }
-
   const og = ogSpecs()
   const expectedOgFiles = new Set(og.map((spec) => spec.file))
   for (const file of readdirSync(OG_DIR)) {
@@ -600,13 +595,8 @@ async function main(): Promise<void> {
 
   const swappable: SwappableAsset[] = [
     ...workEntries.map((entry) => ({
-      filePath: path.join(COVERS_DIR, `${entry.slug}.jpg`),
-      render: async () => {
-        const png = await toPng(buildCoverPlate(entry), COVER_WIDTH, COVER_HEIGHT, fonts)
-        return sharp(png)
-          .jpeg({ quality: 84, chromaSubsampling: '4:4:4', mozjpeg: true })
-          .toBuffer()
-      },
+      filePath: path.join(COVERS_DIR, `${entry.slug}.png`),
+      render: () => toPng(buildCoverPlate(entry), COVER_WIDTH, COVER_HEIGHT, fonts),
     })),
     {
       filePath: PORTRAIT_PATH,
@@ -654,7 +644,7 @@ async function main(): Promise<void> {
     ],
     [
       '25 covers on disk',
-      readdirSync(COVERS_DIR).filter((file) => file.endsWith('.jpg')).length === workEntries.length,
+      readdirSync(COVERS_DIR).filter((file) => file.endsWith('.png')).length === workEntries.length,
     ],
     [
       'portrait is a JPEG',

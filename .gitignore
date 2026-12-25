@@ -17,6 +17,7 @@ dist-ssr
 src/routeTree.gen.ts
 
 public/og/
+public/images/work/
 
 .wrangler
 .dev.vars

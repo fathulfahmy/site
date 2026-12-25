@@ -62,25 +62,23 @@ Rebuild without `SITE_URL` (or with the real origin) before deploying; `dist/` i
 
 ## Build-time images (`scripts/generate-og.ts`)
 
-All share images, fallback covers and the portrait are rendered deterministically from one Airbnb-inspired design system — white and warm grey surfaces, near-black ink, blue accents, Figtree sans typography and simple familiar action icons in soft blue tiles — using `satori` → `@resvg/resvg-js` → PNG, then JPEG for cover/portrait outputs with `sharp` (a devDependency used only by this build script). The committed work covers are stock photos from Wikimedia Commons (see `public/images/work/CREDITS.md`). Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
+All share images, covers and the portrait are rendered deterministically from one Airbnb-inspired design system — white and warm grey surfaces, near-black ink, blue accents, Figtree sans typography and simple familiar action icons in soft blue tiles — using `satori` → `@resvg/resvg-js` → PNG. The portrait PNG is converted to JPEG with `sharp` (a devDependency used only by this build script). Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
 
-| Output                                                       | Size           | Notes                                                                                                                                                                                             |
-| ------------------------------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/og/home.png`, `work.png`, `about.png`, `contact.png` | 1200×630       | Share cards for the static pages.                                                                                                                                                                 |
-| `public/og/work-<slug>.png`                                  | 1200×630       | Share card per work entry (25), with kind and path-only URL line.                                                                                                                                 |
-| `public/images/work/<slug>.jpg`                              | 1200×800 (3:2) | Committed stock photo covers (attribution in `public/images/work/CREDITS.md`). If a file is missing, `pnpm og` renders a typographic placeholder: title, kind + language and action icon by kind. |
-| `public/images/work/CREDITS.md`                              | Markdown       | Source, author and license for each stock cover photo.                                                                                                                                            |
-| `public/images/me.jpg`                                       | 800×1000 (4:5) | Committed portrait photo (hand-placed; falls back to the "FF" monogram placeholder when missing).                                                                                                 |
-| `public/favicon.svg`                                         | SVG            | Hand-written "FF" monogram tile, committed.                                                                                                                                                       |
+| Output                                                       | Size           | Notes                                                                                                                                                                                         |
+| ------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/og/home.png`, `work.png`, `about.png`, `contact.png` | 1200×630       | Share cards for the static pages.                                                                                                                                                             |
+| `public/og/work-<slug>.png`                                  | 1200×630       | Share card per work entry (25), with kind and path-only URL line.                                                                                                                             |
+| `public/images/work/<slug>.png`                              | 1200×800 (3:2) | Typographic placeholder covers: title, kind + language and action icon by kind (website = globe, npm = package, marketplace = code window, source = GitHub mark); no header or footer chrome. |
+| `public/images/me.jpg`                                       | 800×1000 (4:5) | Committed portrait photo (hand-placed; falls back to the "FF" monogram placeholder when missing).                                                                                             |
+| `public/favicon.svg`                                         | SVG            | Hand-written "FF" monogram tile, committed.                                                                                                                                                   |
 
 There is no deployment host in any generated image: OG and cover footers use path-only lines such as `/work/kintool`.
 
 ### Placeholder and swap policy
 
-- `public/og/` is git-ignored and regenerated by `pnpm og` / `pnpm build`; a fresh checkout always gets all 29 OG plates.
-- `public/images/work/<slug>.jpg` are committed stock photo covers (credits in `public/images/work/CREDITS.md`). They are preserved by later builds. If a cover file is missing, `pnpm og` renders a typographic placeholder for that slug; `pnpm og -- --force` replaces every cover and the portrait with generated placeholders.
+- `public/og/` and `public/images/work/` are git-ignored and regenerated by `pnpm og` / `pnpm build`; a fresh checkout always gets all 29 OG plates and 25 covers.
 - `public/images/me.jpg` is the committed portrait photo (a real photo hand-placed over the generated monogram placeholder); `public/favicon.svg` is a committed placeholder. The portrait is only regenerated by `pnpm og` when missing or when it still matches the last placeholder the script generated. A real photo is preserved by later builds.
-- To swap in a different portrait or cover, overwrite the file at the same path and update `CREDITS.md` if needed.
+- To swap in a real portrait or cover, overwrite the file at the same path. A hand-placed file is preserved by later builds. For covers, run `pnpm og -- --force` whenever you want to recreate the generated placeholders (this overwrites hand-placed covers too).
 - Placeholder and drafted-copy code paths are marked `TODO(placeholder)` in `scripts/generate-og.ts` (covers and portrait), `public/favicon.svg`, `src/content/site.ts` (positioning line, footer line, bio, descriptions/intros), `src/modules/about/constants/content.ts` (drafted About copy) and `.env.example` (EmailJS IDs). Each `src/content/work/*.md` body also starts with a `REVIEW(copy)` comment flag for Fathul's review; the markdown renderer strips pure HTML comments.
 
 ## Project structure
@@ -91,7 +89,7 @@ public/
   robots.txt           # static crawl rules (dist copy gets the absolute Sitemap URL at build time)
   images/me.jpg        # portrait photo (committed, 800×1000 4:5)
   og/                  # generated OG plates (git-ignored)
-  images/work/         # committed stock covers (JPG) + CREDITS.md; placeholder fallback if missing
+  images/work/         # generated work covers (git-ignored)
 scripts/
   generate-og.ts       # satori + resvg + sharp asset pipeline
 src/
