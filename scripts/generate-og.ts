@@ -27,7 +27,7 @@ const MANIFEST_PATH = path.join(ROOT, 'node_modules', '.cache', 'portfolio-og', 
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
 const COVER_WIDTH = 1200
-const COVER_HEIGHT = 750
+const COVER_HEIGHT = 800
 const PORTRAIT_WIDTH = 800
 const PORTRAIT_HEIGHT = 1000
 
@@ -99,7 +99,7 @@ function line(width: number | string, height: number, color: string, style: Styl
   return h('div', { width, height, backgroundColor: color, ...style })
 }
 
-function wordmark(size: number, color: string = C.accent): El {
+function wordmark(size: number, color: string = C.ink): El {
   return h(
     'div',
     {
@@ -433,8 +433,6 @@ function buildCoverPlate(entry: Work): El {
       height: COVER_HEIGHT,
       padding: '64px 68px',
       background: C.surface,
-
-      backgroundImage: 'linear-gradient(135deg, #eef5ff 0%, #f7f7f7 52%, #ffffff 100%)',
     },
     plateBody(
       h(

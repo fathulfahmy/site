@@ -9,20 +9,17 @@ export function WorkList() {
   return (
     <>
       <PageHeader title="Work" lede={workIntro}>
-        <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted">
-          <span className="rounded-full border border-border bg-bg px-3.5 py-1.5 text-text">
-            {workCount} projects
-          </span>
-          <span className="rounded-full border border-border bg-bg px-3.5 py-1.5 text-text">
-            {getFeaturedWork().length} featured
-          </span>
+        <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-muted">
+          <span>{workCount} projects</span>
+          <span aria-hidden="true">·</span>
+          <span>{getFeaturedWork().length} featured</span>
         </p>
       </PageHeader>
 
       <Section aria-labelledby="work-index-heading" className="pt-10 md:pt-12 lg:pt-14">
         <Container>
-          <h2 id="work-index-heading" className="text-h2 font-bold text-text">
-            Explore all projects
+          <h2 id="work-index-heading" className="text-h2 font-semibold text-text">
+            Explore all work
           </h2>
 
           <WorkGrid entries={workEntries} />

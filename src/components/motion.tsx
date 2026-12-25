@@ -1,8 +1,8 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { Fragment, type ReactNode, useRef } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import { Fragment, type ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
-import { useHydrated, useMediaQuery } from '@/lib/hooks'
+import { useHydrated } from '@/lib/hooks'
 import { MOTION } from '@/lib/motion'
 
 export interface RevealProps {
@@ -93,42 +93,5 @@ export function LineMaskReveal({
         </Fragment>
       ))}
     </Tag>
-  )
-}
-
-export interface ParallaxCoverProps {
-  children: ReactNode
-
-  className?: string
-
-  range?: number
-}
-
-export function ParallaxCover({
-  children,
-  className,
-  range = MOTION.parallax.range,
-}: ParallaxCoverProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const hydrated = useHydrated()
-  const reduceMotion = useReducedMotion()
-  const desktop = useMediaQuery(`(min-width: ${MOTION.parallax.minWidth}px)`)
-  const enabled = hydrated && reduceMotion === false && desktop
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  })
-  const y = useTransform(scrollYProgress, [0, 1], [`-${range}%`, `${range}%`])
-
-  return (
-    <div ref={ref} className={cn('overflow-hidden', className)}>
-      <motion.div
-        className="h-full w-full"
-        style={enabled ? { y, scale: MOTION.parallax.overscanScale } : undefined}
-      >
-        {children}
-      </motion.div>
-    </div>
   )
 }

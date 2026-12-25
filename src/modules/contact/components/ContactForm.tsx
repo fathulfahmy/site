@@ -46,10 +46,10 @@ const ALERT_ERROR = 'border-danger-border bg-danger-surface text-danger-text'
 const ALERT_SUCCESS = 'border-success-border bg-success-surface text-success-text'
 
 const INPUT_BASE =
-  'block w-full min-h-12 rounded-lg border bg-bg px-4 py-3 text-base text-text transition-[border-color,box-shadow] duration-150 hover:border-text'
+  'block w-full min-h-12 rounded-xl border bg-bg px-4 py-3 text-base text-text transition-[border-color,box-shadow] duration-150 hover:border-text'
 const INPUT_VALID = 'border-border-strong'
 const INPUT_INVALID = 'border-danger-border shadow-[0_0_0_1px_var(--color-danger-border)]'
-const LABEL_CLASS = 'text-sm font-semibold text-text'
+const LABEL_CLASS = 'text-sm font-medium text-text'
 const REQUIRED_MARK = 'font-normal text-muted'
 const HINT_CLASS = 'mt-2 text-[0.875rem] leading-snug text-muted'
 const ERROR_CLASS = 'mt-2 text-[0.875rem] leading-snug font-medium text-danger-text'
@@ -225,7 +225,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
       noValidate
       onSubmit={handleSubmit}
       aria-busy={isSending || undefined}
-      className="relative rounded-2xl border border-border bg-bg p-5 shadow-[0_6px_20px_rgb(0_0_0/0.06)] sm:p-8 md:p-10"
+      className="relative rounded-2xl border border-border bg-bg p-5 sm:p-8 md:p-10"
     >
       <div
         aria-hidden="true"
@@ -366,10 +366,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
             <CheckIcon className="mt-0.5 shrink-0 text-[1.2em]" />
             <div>
               <p className="font-semibold">Message sent</p>
-              <p className="mt-1">
-                Thanks for reaching out. I&rsquo;ll reply to the email address you gave as soon as I
-                can.
-              </p>
+              <p className="mt-1">I&rsquo;ll reply to the email address you provided.</p>
             </div>
           </>
         ) : status === 'sending' ? (
@@ -377,7 +374,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
         ) : null}
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6">
         <Button
           type="submit"
           size="lg"
@@ -388,9 +385,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
           {isSending ? 'Sending…' : 'Send message'}
           {isSending ? null : <ArrowRightIcon className="arrow-nudge text-[1.05em]" />}
         </Button>
-        <p className="text-sm leading-relaxed text-muted sm:max-w-[19rem] sm:text-right">
-          Prefer your own email app? The direct email options are below the form.
-        </p>
       </div>
     </form>
   )

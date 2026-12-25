@@ -17,17 +17,17 @@ export const site = {
   linkedin: 'https://linkedin.com/in/fathulfahmy',
 
   positioningLine:
-    'I build useful web, mobile and AI tools, and share them openly on GitHub for anyone to use.',
+    'I build web, mobile and AI tools, and share them openly on GitHub for anyone to use.',
 
   footerLine:
-    "I'm Fathul, a Full Stack AI Engineer in Malaysia building open, useful tools for the web.",
+    "I'm Fathul, a Full Stack AI Engineer in Malaysia building practical tools for the web.",
 
   hiringAsk: 'Want to work together?',
 
   bio: [
-    "Hi, I'm Fathul Fahmy, a Full Stack AI Engineer based in Malaysia. I like working across the whole stack. I build interfaces with TypeScript and JavaScript, and backends with Java, Spring Boot, Laravel and PHP. For data and AI I work with Python and FastAPI, and for mobile I build with React Native, Android and .NET MAUI.",
-    "I'm currently an AI Engineer at DHL IT Services, after working as a Full Stack AI Engineer at AsiaQuest. Alongside that, I've been freelancing and building open-source software since 2023, and most of the projects you'll find here started there.",
-    'I enjoy building small, useful tools that solve a real problem, like a VS Code extension for keyboard-driven editing, an npm toolkit for Kintone customization, firmware for split keyboards, and a growing set of local-first AI experiments. This site is where I share them.',
+    "I'm Fathul Fahmy, a Full Stack AI Engineer based in Malaysia. I work across the whole stack. On the front end I build with TypeScript and JavaScript. On the back end I use Java, Spring Boot, Laravel and PHP. For data and AI I work with Python and FastAPI, and for mobile I build with React Native, Android and .NET MAUI.",
+    "I'm currently an AI Engineer at DHL IT Services, after working as a Full Stack AI Engineer at AsiaQuest. Alongside that, I've been freelancing and building open-source software since 2023. Most of the projects here started during that time.",
+    'I like building small tools that solve a real problem: a VS Code extension for keyboard-driven editing, an npm toolkit for Kintone customization, firmware for split keyboards, and a growing set of local-first AI experiments. This site is where I share them.',
   ],
 
   nav: [
@@ -49,7 +49,7 @@ export const socialLinks: SocialLink[] = site.socials.map((item) => ({ ...item }
 
 export const seoDescriptions = {
   home: 'Portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia building web, mobile and AI tools including VS Code extensions, npm packages and open-source projects.',
-  work: 'Browse all 25 projects by Fathul Fahmy, including web tools, a VS Code extension, an npm package, AI services, mobile apps and open-source starter kits.',
+  work: 'Browse all projects by Fathul Fahmy, including web tools, a VS Code extension, an npm package, AI services, mobile apps and open-source starter kits.',
   about:
     'About Fathul Fahmy, a Full Stack AI Engineer in Malaysia with experience at DHL IT Services, AsiaQuest and Webby, plus the tools and technologies he works with.',
   contact:
@@ -60,7 +60,7 @@ export const workIntro =
   "Here's what I've built and shared, from a rescue USB builder and a VS Code extension to an npm toolkit and full-stack web apps."
 
 export const contactIntro =
-  "Have a project, a role or just a question? Send me a note below, or email me directly. I'd love to hear from you."
+  'Have a project, a role or a question? Send a message below or email me directly.'
 
 export const siteTitles = {
   home: `${site.name} | ${site.role}`,
@@ -72,7 +72,8 @@ export const siteTitles = {
 
 export const notFoundMeta = {
   title: siteTitles.page('Page not found'),
-  description: "We couldn't find that page. Explore Fathul Fahmy's projects or head back home.",
+  description:
+    "The page may have moved or no longer exists. Go back home or explore Fathul Fahmy's work.",
 } as const
 
 export const staticOgCopy = {
@@ -82,11 +83,11 @@ export const staticOgCopy = {
     subtitle: site.positioningLine,
   },
   work: {
-    title: 'Projects',
+    title: 'Work',
     subtitle: workIntro,
   },
   about: {
-    eyebrow: 'About · A little about me',
+    eyebrow: 'About · Profile',
     title: 'About',
     subtitle: `${site.role} in ${site.location}, building and sharing practical tools across the stack.`,
   },

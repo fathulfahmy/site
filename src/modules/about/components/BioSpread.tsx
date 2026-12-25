@@ -15,10 +15,10 @@ export function BioSpread() {
           </Reveal>
 
           <Reveal className="lg:col-span-7" delay={0.08}>
-            <h2 id="about-profile" className="text-h2 font-bold text-text">
+            <h2 id="about-profile" className="text-h2 font-semibold text-text">
               {aboutCopy.sections.profile}
             </h2>
-            <div className="mt-5 max-w-[58ch] space-y-4 text-body leading-relaxed text-text">
+            <div className="mt-5 max-w-[58ch] space-y-4 text-[1.0625rem] leading-[1.6] text-text md:text-[1.125rem] md:leading-[1.6]">
               {site.bio.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}

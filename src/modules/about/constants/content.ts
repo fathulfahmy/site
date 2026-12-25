@@ -10,11 +10,11 @@ export const aboutMeta = {
 export const aboutCopy = {
   title: { lead: 'Ab', accent: 'out' },
 
-  lede: "A little more about me, where I've worked, what I build, and the tools I reach for every day.",
+  lede: 'My background, experience and the tools I work with.',
   sections: {
-    profile: 'A little about me',
-    experience: "Where I've worked",
-    skills: 'What I work with',
+    profile: 'Profile',
+    experience: 'Experience',
+    skills: 'Skills',
   },
   figure: {
     index: 'Fig. 01',

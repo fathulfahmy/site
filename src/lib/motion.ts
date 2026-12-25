@@ -22,11 +22,6 @@ export const MOTION = {
     durationMs: 300,
     imageScale: 1.04,
   },
-  parallax: {
-    range: 6,
-    minWidth: 1024,
-    overscanScale: 1.14,
-  },
   micro: {
     durationMs: 150,
   },
@@ -41,8 +36,6 @@ export const MOTION = {
 export const MOTION_EFFECTS = [
   'hero-line-mask',
   'scroll-reveal',
-  'cover-hover',
-  'featured-parallax',
   'link-arrow-micro',
   'theme-knob',
   'copy-label-morph',

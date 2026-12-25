@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { ExternalLink } from '@/components/ExternalLink'
 import { Reveal } from '@/components/motion'
-import { type Work, resolveActionLabel } from '@/content/work'
+import { type Work, resolveActionLabel, workLastUpdated } from '@/content/work'
 
 import { getWorkBodyHtml } from '../work-body'
 import { secondarySourceLink } from '../work-meta'
@@ -25,23 +25,24 @@ export function WorkDetail({ work }: WorkDetailProps) {
         <Link
           to="/work"
           activeOptions={{ exact: true }}
-          className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-text transition-colors duration-150 ease-out-soft hover:bg-surface"
+          className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium text-text transition-colors duration-150 ease-out-soft hover:bg-subtle"
         >
           <span aria-hidden="true">←</span>
-          All projects
+          All work
         </Link>
       </div>
 
       <header className="col-span-full row-start-2 flex flex-col gap-3 pt-2 pb-7 lg:pb-9">
-        <h1 id="work-title" className="max-w-[18ch] text-h1 font-bold text-text">
+        <h1 id="work-title" className="max-w-[18ch] text-h1 font-medium text-text">
           {work.title}
         </h1>
         <p className="max-w-[48ch] text-lede text-muted">{work.tagline}</p>
+        <p className="text-sm font-medium text-muted">Last updated {workLastUpdated}</p>
       </header>
 
       <aside
         aria-label="Project details and actions"
-        className="col-span-full row-start-3 mb-8 flex flex-col gap-6 rounded-2xl border border-border bg-bg p-5 shadow-[0_6px_20px_rgb(0_0_0/0.06)] sm:p-6 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-1 lg:row-start-4 lg:mb-0 lg:self-start"
+        className="col-span-full row-start-3 mb-8 flex flex-col gap-6 rounded-2xl bg-subtle p-5 sm:p-6 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:mb-0 lg:self-start"
       >
         <div className="flex flex-col items-stretch gap-3">
           <ExternalLink
@@ -68,50 +69,35 @@ export function WorkDetail({ work }: WorkDetailProps) {
           {work.language ? (
             <div className="flex flex-col gap-1">
               <dt className="text-sm font-medium text-muted">Language</dt>
-              <dd className="text-sm font-semibold text-text">{work.language}</dd>
+              <dd className="text-sm font-medium text-text">{work.language}</dd>
             </div>
           ) : null}
 
           {work.topics.length > 0 ? (
-            <div>
+            <div className="flex flex-col gap-1">
               <dt className="text-sm font-medium text-muted">Topics</dt>
-              <dd className="mt-2.5">
-                <ul className="flex flex-wrap gap-2">
-                  {work.topics.map((topic) => (
-                    <li
-                      key={topic}
-                      className="rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold text-text"
-                    >
-                      {topic}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+              <dd className="text-sm leading-relaxed text-text">{work.topics.join(', ')}</dd>
             </div>
           ) : null}
         </dl>
       </aside>
 
-      <figure className="col-span-full row-start-4 mb-8 overflow-hidden rounded-2xl bg-surface-2 ring-1 ring-black/5 lg:row-start-3 lg:mb-10 dark:ring-white/10">
-        <img
-          src={work.cover}
-          alt={`${work.title} cover`}
-          width={1200}
-          height={750}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="block aspect-[16/10] h-auto w-full object-cover"
-        />
-      </figure>
-
-      <div className="col-span-full row-start-5 lg:col-span-8 lg:col-start-5 lg:row-start-4 lg:pt-1">
-        <Reveal>
-          <div
-            className="prose max-w-[65ch]"
-
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+      <div className="col-span-full row-start-4 lg:col-span-8 lg:col-start-5 lg:row-start-3">
+        <figure className="mb-8 overflow-hidden rounded-2xl bg-surface-2 lg:mb-10">
+          <img
+            src={work.cover}
+            alt={`${work.title} cover`}
+            width={1200}
+            height={800}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="block aspect-[3/2] h-auto w-full object-cover"
           />
+        </figure>
+
+        <Reveal>
+          <div className="prose max-w-[65ch]" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
         </Reveal>
       </div>
     </article>

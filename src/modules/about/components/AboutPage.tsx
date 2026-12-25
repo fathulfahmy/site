@@ -20,8 +20,7 @@ export function AboutPage() {
         }
         lede={lede}
       >
-        <p className="inline-flex items-center gap-2 text-sm font-medium text-muted">
-          <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+        <p className="text-sm font-medium text-muted">
           {site.role} · {site.location}
         </p>
       </PageHeader>

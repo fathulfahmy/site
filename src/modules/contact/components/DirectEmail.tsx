@@ -73,11 +73,11 @@ export function DirectEmail({ values }: DirectEmailProps) {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-bg p-5 shadow-[0_6px_20px_rgb(0_0_0/0.06)] sm:p-8 md:p-10">
-      <p className="text-sm font-semibold text-muted">Email address</p>
+    <div className="rounded-2xl border border-border bg-bg p-5 sm:p-8 md:p-10">
+      <p className="text-sm font-medium text-muted">Email address</p>
       <p
         ref={emailRef}
-        className="mt-2 text-[clamp(1.3rem,3.2vw,1.875rem)] leading-tight font-bold tracking-[-0.02em] break-words text-text select-all"
+        className="mt-2 text-[clamp(1.3rem,3.2vw,1.75rem)] leading-tight font-semibold tracking-[-0.01em] break-words text-text select-all"
       >
         {site.email}
       </p>
@@ -119,12 +119,12 @@ export function DirectEmail({ values }: DirectEmailProps) {
       </p>
 
       <p className="mt-3 max-w-prose border-t border-border pt-5 text-[0.9rem] leading-relaxed text-muted">
-        This opens your email app with the subject and message from the form above already filled
-        in. If an app cuts off a long link, copy the address and paste it into a new message.
+        Opens your email app with the subject and message from the form filled in. If the link is
+        cut off, copy the address into a new message.
       </p>
 
       <div className="mt-7 border-t border-border pt-6">
-        <h3 className="text-sm font-bold text-text">Find me online</h3>
+        <h3 className="text-sm font-semibold text-text">Find me online</h3>
         <ul className="mt-2 flex flex-wrap items-center gap-x-8">
           {socialLinks.map((link) => (
             <li key={link.href}>

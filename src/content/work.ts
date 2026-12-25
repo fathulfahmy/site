@@ -520,3 +520,5 @@ export function workPath(slug: string): string {
 }
 
 export const workCount = workEntries.length
+
+export const workLastUpdated = 'December 2026'

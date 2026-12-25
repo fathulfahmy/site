@@ -5,7 +5,7 @@ export function PortraitPlate() {
 
   return (
     <figure>
-      <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-surface-2 ring-1 ring-black/5 dark:ring-white/10">
+      <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-surface-2">
         <img
           src={portrait.src}
           alt={portrait.alt}

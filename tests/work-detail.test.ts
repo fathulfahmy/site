@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { getWorkBySlug, workEntries } from '../src/content/work.ts'
+import { getWorkBySlug, workEntries, workLastUpdated } from '../src/content/work.ts'
 import { isExternalHref, renderMarkdown } from '../src/lib/markdown.ts'
 import {
   buildWorkJsonLd,
@@ -128,6 +128,10 @@ describe('work detail metadata helpers', () => {
   it('maps a slug to its generated OG card path', () => {
     assert.equal(workOgImagePath('kintool'), '/og/work-kintool.png')
     assert.equal(workOgImagePath('corporate-website-cms'), '/og/work-corporate-website-cms.png')
+  })
+
+  it('exposes one shared last-updated date for work detail pages', () => {
+    assert.match(workLastUpdated, /^[A-Z][a-z]+ \d{4}$/)
   })
 
   it('adds a quieter "View source on GitHub" link when the repo differs from the primary action', () => {

@@ -20,7 +20,7 @@ export function SelectedWork() {
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <SectionLabel id="selected-work">Featured projects</SectionLabel>
+            <SectionLabel id="selected-work">Featured work</SectionLabel>
             <p className="mt-3 max-w-[48ch] text-lede text-muted">{workIntro}</p>
           </div>
           <Link
@@ -30,12 +30,12 @@ export function SelectedWork() {
               'group shrink-0 self-start sm:self-auto',
             )}
           >
-            See all projects
+            See all work
             <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8 lg:mt-10 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {featured.map((item, index) => (
             <Reveal key={item.work.slug} delay={index * MOTION.list.stagger} className="h-full">
               <WorkCard work={item.work} className="h-full" />

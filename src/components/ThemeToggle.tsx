@@ -20,11 +20,11 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       title={label}
       aria-pressed={isDark}
       className={cn(
-        'inline-flex size-11 items-center justify-center rounded-full border border-border bg-bg text-text transition-colors duration-150 ease-out-soft hover:border-text hover:bg-surface',
+        'inline-flex size-11 items-center justify-center rounded-xl text-text transition-[background-color,transform] duration-200 ease-out-soft hover:bg-subtle motion-safe:active:scale-[0.96]',
         className,
       )}
     >
-      {isDark ? <SunIcon className="text-[1.15rem]" /> : <MoonIcon className="text-[1.15rem]" />}
+      {isDark ? <SunIcon className="text-[1.05rem]" /> : <MoonIcon className="text-[1.05rem]" />}
     </button>
   )
 }

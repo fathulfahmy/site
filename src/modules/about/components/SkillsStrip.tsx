@@ -6,9 +6,9 @@ import { aboutCopy } from '../constants/content'
 
 export function SkillsStrip() {
   return (
-    <Section aria-labelledby="about-skills" className="border-t border-border bg-surface">
+    <Section aria-labelledby="about-skills" className="border-t-2 border-border bg-surface">
       <Container>
-        <h2 id="about-skills" className="text-h2 font-bold text-text">
+        <h2 id="about-skills" className="text-h2 font-semibold text-text">
           {aboutCopy.sections.skills}
         </h2>
 
@@ -19,7 +19,7 @@ export function SkillsStrip() {
                 key={group.id}
                 className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline md:py-6"
               >
-                <dt className="text-sm font-bold text-text">{group.label}</dt>
+                <dt className="text-sm font-medium text-text">{group.label}</dt>
 
                 <dd className="min-w-0">
                   <ul className="flex flex-wrap gap-2">

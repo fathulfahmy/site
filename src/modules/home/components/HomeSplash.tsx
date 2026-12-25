@@ -23,14 +23,10 @@ export function HomeSplash() {
   )
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-bg">
-      <div aria-hidden="true" className="hero-wash pointer-events-none absolute inset-0" />
+    <section className="relative overflow-hidden border-b-2 border-border bg-bg">
       <Container className="relative flex min-h-[68svh] flex-col pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-14">
         <Reveal y={MOTION.hero.revealY}>
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-bg px-3.5 py-1.5 text-sm font-medium text-text shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand" />
-            <span>{homeSplash.eyebrow}</span>
-          </p>
+          <p className="w-fit text-sm font-medium text-muted">{homeSplash.eyebrow}</p>
         </Reveal>
 
         <div className="flex flex-1 flex-col justify-center py-9 sm:py-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-8">
@@ -40,7 +36,7 @@ export function HomeSplash() {
             lines={lines}
             delay={MOTION.hero.stagger}
             stagger={MOTION.hero.stagger}
-            className="text-display font-bold text-text lg:col-span-8"
+            className="text-display font-semibold text-text lg:col-span-8"
             lineClassName={WORDMARK_LINE}
             maskClassName={WORDMARK_MASK}
           />

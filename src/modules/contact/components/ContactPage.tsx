@@ -19,12 +19,11 @@ export function ContactPage() {
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 id="contact-form-heading" className="text-h2 font-bold text-text">
+              <h2 id="contact-form-heading" className="text-h2 font-semibold text-text">
                 Send a message
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                Fill in the form and I&rsquo;ll get back to you by email. Prefer your own mail app?
-                The direct options are below.
+                Include a few details about the project, role or question.
               </p>
             </div>
             <div className="lg:col-span-8">
@@ -34,15 +33,18 @@ export function ContactPage() {
         </Container>
       </Section>
 
-      <Section aria-labelledby="direct-email-heading" className="border-t border-border bg-surface">
+      <Section
+        aria-labelledby="direct-email-heading"
+        className="border-t-2 border-border bg-surface"
+      >
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 id="direct-email-heading" className="text-h2 font-bold text-text">
+              <h2 id="direct-email-heading" className="text-h2 font-semibold text-text">
                 Email me directly
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                Always available, even if the form isn&rsquo;t working.
+                For direct inquiries, use the address below.
               </p>
             </div>
             <div className="lg:col-span-8">
