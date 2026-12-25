@@ -139,23 +139,16 @@ describe('work detail metadata helpers', () => {
     })
   })
 
-  it('uses clearer wording when the primary action already reads "View source on GitHub"', () => {
+  it('suppresses the secondary source link when it would duplicate the primary action', () => {
     const pose = getWorkBySlug('pose-detection')
     assert.ok(pose)
-    const secondary = secondarySourceLink(pose)
-    assert.ok(secondary)
-    assert.equal(secondary.href, pose.sourceUrl)
-    assert.notEqual(secondary.label, pose.action.label)
-    assert.match(secondary.label, /GitHub/)
+    assert.equal(secondarySourceLink(pose), null)
   })
 
-  it('keeps "View source on GitHub" for the template repo with a distinct primary label', () => {
+  it('suppresses the secondary source link for the template repo with the same destination', () => {
     const template = getWorkBySlug('github-template')
     assert.ok(template)
-    assert.deepEqual(secondarySourceLink(template), {
-      href: template.sourceUrl,
-      label: 'View source on GitHub',
-    })
+    assert.equal(secondarySourceLink(template), null)
   })
 
   it('returns null when an entry has no sourceUrl', () => {

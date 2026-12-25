@@ -29,9 +29,9 @@ export interface Work {
 
 /** Fallback action wording per spec section 3.2 when no label is authored. */
 export const FALLBACK_ACTION_LABELS: Record<ActionKind, string> = {
-  website: 'Visit website',
+  website: 'Open website',
   npm: 'Install from npm',
-  marketplace: 'Install in VS Code',
+  marketplace: 'Install VS Code extension',
   source: 'View source on GitHub',
 }
 
@@ -61,7 +61,7 @@ export const workEntries: Work[] = [
     topics: ['bootable-usb', 'debian', 'multiboot', 'rescue-tools', 'ventoy'],
     featured: true,
     action: {
-      label: 'Build your rescue USB',
+      label: 'Read article',
       href: 'https://fathulfahmy.github.io/aio-usb-drive/',
       kind: 'website',
     },
@@ -78,7 +78,7 @@ export const workEntries: Work[] = [
     topics: ['keybindings', 'keymap', 'lunarvim', 'vim', 'vscode-extension'],
     featured: true,
     action: {
-      label: 'Install in VS Code',
+      label: 'Install VS Code extension',
       href: 'https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap',
       kind: 'marketplace',
     },
@@ -114,7 +114,7 @@ export const workEntries: Work[] = [
     topics: ['css', 'html', 'javascript', 'jquery', 'keyboard', 'testing-tools'],
     featured: false,
     action: {
-      label: 'Test your keyboard',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/min-keyboard-tester/',
       kind: 'website',
     },
@@ -131,7 +131,7 @@ export const workEntries: Work[] = [
     topics: ['corne', 'crkbd', 'qmk', 'vial', 'split-keyboard'],
     featured: false,
     action: {
-      label: 'Flash your Corne keyboard',
+      label: 'Read article',
       href: 'https://fathulfahmy.github.io/corne-keyboard/',
       kind: 'website',
     },
@@ -149,7 +149,7 @@ export const workEntries: Work[] = [
     topics: ['dotfiles', 'glazewm', 'neovim', 'windows-terminal', 'wsl', 'zsh'],
     featured: false,
     action: {
-      label: 'Set up your WSL terminal',
+      label: 'Read article',
       href: 'https://fathulfahmy.github.io/dotfiles-wsl/',
       kind: 'website',
     },
@@ -167,7 +167,7 @@ export const workEntries: Work[] = [
     topics: ['alacritty', 'catppuccin', 'dotfiles', 'i3wm', 'neovim', 'zsh'],
     featured: false,
     action: {
-      label: 'Browse the Linux dotfiles',
+      label: 'Read article',
       href: 'https://fathulfahmy.github.io/dotfiles-linux/',
       kind: 'website',
     },
@@ -185,7 +185,7 @@ export const workEntries: Work[] = [
     topics: ['css', 'html', 'javascript', 'tailwindcss', 'ui-components'],
     featured: false,
     action: {
-      label: 'Browse the mini projects',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/js-mini-projects/',
       kind: 'website',
     },
@@ -203,7 +203,7 @@ export const workEntries: Work[] = [
     topics: ['aws', 'express', 'fullstack', 'javascript', 'nodejs', 'postgresql', 'roadmapsh'],
     featured: false,
     action: {
-      label: 'Follow the full-stack path',
+      label: 'Read article',
       href: 'https://fathulfahmy.github.io/roadmapsh-fullstack/',
       kind: 'website',
     },
@@ -221,7 +221,7 @@ export const workEntries: Work[] = [
     topics: ['assembly', 'computer-science', 'cpp', 'data-structures', 'java', 'web-programming'],
     featured: false,
     action: {
-      label: 'Browse the coursework',
+      label: 'Read article',
       href: 'https://fathulfahmy.github.io/university-courses/',
       kind: 'website',
     },
@@ -246,7 +246,7 @@ export const workEntries: Work[] = [
     ],
     featured: false,
     action: {
-      label: 'Use this template on GitHub',
+      label: 'Open on GitHub',
       href: 'https://github.com/fathulfahmy/github-template',
       kind: 'source',
     },

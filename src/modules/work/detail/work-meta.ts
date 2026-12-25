@@ -1,5 +1,5 @@
 import { siteTitles } from '../../../content/site.ts'
-import { type Work, resolveActionLabel } from '../../../content/work.ts'
+import type { Work } from '../../../content/work.ts'
 
 /**
  * Pure metadata helpers for the work detail route (no Vite or DOM imports so
@@ -22,21 +22,17 @@ export interface SecondarySourceLink {
 }
 
 /**
- * The quieter secondary repo link shown whenever an entry has a `sourceUrl`
- * (spec section 2.3 / 3.2). Normally "View source on GitHub". When the primary
- * action itself already reads "View source on GitHub" (source-kind entries),
- * use clearer wording so two adjacent links never carry the same accessible
- * name for the same destination.
+ * The quieter secondary repo link shown when the entry's primary action goes
+ * somewhere else (e.g. a live site, npm or marketplace listing). When the
+ * primary action already opens the same GitHub repo (source repos and the
+ * template), the secondary link is suppressed so the two buttons are never
+ * redundant.
  */
 export function secondarySourceLink(
   work: Pick<Work, 'action' | 'sourceUrl'>,
 ): SecondarySourceLink | null {
-  if (!work.sourceUrl) return null
-  const label =
-    resolveActionLabel(work.action) === 'View source on GitHub'
-      ? 'Browse the repository on GitHub'
-      : 'View source on GitHub'
-  return { href: work.sourceUrl, label }
+  if (!work.sourceUrl || work.sourceUrl === work.action.href) return null
+  return { href: work.sourceUrl, label: 'View source on GitHub' }
 }
 
 /**

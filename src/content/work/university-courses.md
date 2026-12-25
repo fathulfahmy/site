@@ -25,5 +25,5 @@ The repository is a straightforward archive of source files by course: C and C++
 
 ## Links
 
-- [Browse the coursework](https://fathulfahmy.github.io/university-courses/)
+- [Read article](https://fathulfahmy.github.io/university-courses/)
 - [Source on GitHub](https://github.com/fathulfahmy/university-courses)

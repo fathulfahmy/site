@@ -26,5 +26,5 @@ The repository is a single curated Markdown guide: `README.md` lists each open-s
 
 ## Links
 
-- [Showcase site](https://fathulfahmy.github.io/aio-usb-drive/)
+- [Read article](https://fathulfahmy.github.io/aio-usb-drive/)
 - [Source on GitHub](https://github.com/fathulfahmy/aio-usb-drive)

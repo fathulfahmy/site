@@ -20,5 +20,5 @@ It is a VS Code extension: the extension manifest and the full Which Key binding
 
 ## Links
 
-- [Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap)
+- [Install VS Code extension](https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap)
 - [Source on GitHub](https://github.com/fathulfahmy/lunarkeymap)

@@ -25,5 +25,5 @@ The configs are plain files in their native formats — YAML for GlazeWM, JSON f
 
 ## Links
 
-- [Setup guide](https://fathulfahmy.github.io/dotfiles-wsl/)
+- [Read article](https://fathulfahmy.github.io/dotfiles-wsl/)
 - [Source on GitHub](https://github.com/fathulfahmy/dotfiles-wsl)

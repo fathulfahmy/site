@@ -28,5 +28,5 @@ The output is QMK and Vial firmware built for the CRKBD rev1 board, with QMK Con
 
 ## Links
 
-- [Firmware guide and showcase](https://fathulfahmy.github.io/corne-keyboard/)
+- [Read article](https://fathulfahmy.github.io/corne-keyboard/)
 - [Source on GitHub](https://github.com/fathulfahmy/corne-keyboard)

@@ -26,5 +26,5 @@ The app is plain HTML, CSS and JavaScript with jQuery, shipped as a static site 
 
 ## Links
 
-- [Test your keyboard](https://fathulfahmy.github.io/min-keyboard-tester/)
+- [Open website](https://fathulfahmy.github.io/min-keyboard-tester/)
 - [Source on GitHub](https://github.com/fathulfahmy/min-keyboard-tester)

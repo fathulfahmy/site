@@ -26,5 +26,5 @@ Everything is plain configuration: Lua and Vim Script for Neovim/LunarVim, shell
 
 ## Links
 
-- [Browse the dotfiles](https://fathulfahmy.github.io/dotfiles-linux/)
+- [Read article](https://fathulfahmy.github.io/dotfiles-linux/)
 - [Source on GitHub](https://github.com/fathulfahmy/dotfiles-linux)
