@@ -479,30 +479,20 @@ function ogSpecs(): OgSpec[] {
 }
 
 // ---------------------------------------------------------------------------
-// Work cover plate (1200x750) — TODO(placeholder): typographic placeholders only.
+// Work cover plate (1200x750) — TODO(placeholder): clean typographic placeholders with no header/footer chrome.
 // Real screenshots replace public/images/work/<slug>.png at the same path; see the
 // placeholder policy at the top of this file.
 // ---------------------------------------------------------------------------
 
-function buildCoverPlate(entry: Work, index: number): El {
-  const position = formatWorkNumber(index + 1)
+function buildCoverPlate(entry: Work): El {
   const kind = KIND_LABEL[entry.action.kind]
   const meta = entry.language ? `${kind} · ${entry.language}` : kind
   return plateScaffold(
-    { width: COVER_WIDTH, height: COVER_HEIGHT, padding: '42px 58px 36px', background: C.surface },
-    plateHeader({
-      paddingBottom: 18,
-      left: labelText('Selected work', { fontSize: 18, weight: 600 }),
-      right: labelText(`${position} / ${TOTAL_LABEL}`, {
-        fontSize: 18,
-        weight: 600,
-        color: C.ink,
-      }),
-    }),
+    { width: COVER_WIDTH, height: COVER_HEIGHT, padding: '64px 68px', background: C.surface },
     plateBody(
       h(
         'div',
-        { display: 'flex', flexDirection: 'column', maxWidth: 780 },
+        { display: 'flex', flexDirection: 'column', maxWidth: 800 },
         plateEyebrow(meta, 20),
         h(
           'div',
@@ -528,20 +518,15 @@ function buildCoverPlate(entry: Work, index: number): El {
                 lineHeight: 1.4,
                 color: C.muted,
                 marginTop: 18,
-                maxWidth: 600,
+                maxWidth: 620,
               },
               entry.tagline,
             )
           : null,
       ),
-      actionIcon(entry.action.kind, 228),
-      44,
+      actionIcon(entry.action.kind, 240),
+      48,
     ),
-    plateFooter({
-      paddingTop: 16,
-      left: labelText(`${site.name} · Portfolio`, { fontSize: 15 }),
-      right: labelText(`/work/${entry.slug}`, { fontSize: 15 }),
-    }),
   )
 }
 
@@ -677,9 +662,9 @@ async function main(): Promise<void> {
   // 2. Swappable placeholders: covers + portrait. Regenerated when missing, when unchanged from
   // the last generated output, or when forced; a hand-replaced file is preserved.
   const swappable: SwappableAsset[] = [
-    ...workEntries.map((entry, index) => ({
+    ...workEntries.map((entry) => ({
       filePath: path.join(COVERS_DIR, `${entry.slug}.png`),
-      render: () => toPng(buildCoverPlate(entry, index), COVER_WIDTH, COVER_HEIGHT, fonts),
+      render: () => toPng(buildCoverPlate(entry), COVER_WIDTH, COVER_HEIGHT, fonts),
     })),
     {
       filePath: PORTRAIT_PATH,
