@@ -32,14 +32,14 @@ Copy `.env.example` to `.env.local` if you want to override the site origin or s
 
 ## Environment variables
 
-| Variable                   | Where                                                            | Purpose                                                                                                                                                                        |
-| -------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SITE_URL`                 | Build time (local shell/`.env.local`, Cloudflare Workers Builds) | The public origin of the deployment, e.g. `https://your-worker.your-subdomain.workers.dev` or a custom domain. Defaults to `http://localhost:3000` for local development only. |
-| `VITE_EMAILJS_SERVICE_ID`  | Build time                                                       | EmailJS service ID for the contact form. Optional.                                                                                                                             |
-| `VITE_EMAILJS_TEMPLATE_ID` | Build time                                                       | EmailJS template ID. Optional.                                                                                                                                                 |
-| `VITE_EMAILJS_PUBLIC_KEY`  | Build time                                                       | EmailJS public key. Optional.                                                                                                                                                  |
+| Variable                   | Where                                                            | Purpose                                                                                                                                                                                                                       |
+| -------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                 | Build time (local shell/`.env.local`, Cloudflare Workers Builds) | The public origin of the deployment. Local dev defaults to `http://localhost:3000`; production builds default to `https://fathulfahmy.com`. Set it explicitly to override (e.g. a workers.dev host or another custom domain). |
+| `VITE_EMAILJS_SERVICE_ID`  | Build time                                                       | EmailJS service ID for the contact form. Optional.                                                                                                                                                                            |
+| `VITE_EMAILJS_TEMPLATE_ID` | Build time                                                       | EmailJS template ID. Optional.                                                                                                                                                                                                |
+| `VITE_EMAILJS_PUBLIC_KEY`  | Build time                                                       | EmailJS public key. Optional.                                                                                                                                                                                                 |
 
-`SITE_URL` is the only source of the site origin. `vite.config.ts` reads it with Vite's `loadEnv(mode, process.cwd(), '')`, so shell env and `.env.local` both work (shell env wins), and normalises trailing slashes. It is injected into app code as `import.meta.env.SITE_URL` (canonical URLs, absolute OG image URLs, JSON-LD) and used as the sitemap/robots host. No production host is hardcoded in the repository.
+`SITE_URL` is the single origin override. `vite.config.ts` reads it with Vite's `loadEnv(mode, process.cwd(), '')`, so shell env and `.env.local` both work (shell env wins), and normalises trailing slashes. When unset, local dev falls back to `http://localhost:3000` and production builds fall back to `https://fathulfahmy.com`. It is injected into app code as `import.meta.env.SITE_URL` (canonical URLs, absolute OG image URLs, JSON-LD) and used as the sitemap/robots host.
 
 The contact form always keeps its fallback path: the plaintext email address and a prefilled `mailto:` link remain visible even when EmailJS variables are missing, left as placeholders, or the SDK/network fails.
 
@@ -116,7 +116,7 @@ Deployed with Cloudflare Workers Builds (Git integration). No GitHub Actions wor
 
 1. In the Cloudflare dashboard, go to **Workers & Pages → Create application → GitHub** and select this repository.
 2. Use Worker name `site` (must match `name` in `wrangler.jsonc`), production branch `master`, build command `pnpm build`, and deploy command `npx wrangler deploy`.
-3. Add `SITE_URL` to the build environment variables with the deployment's public origin, along with the optional `VITE_EMAILJS_*` variables. Without `SITE_URL`, canonical URLs and the sitemap fall back to `http://localhost:3000`.
+3. `SITE_URL` is optional: production builds (`pnpm build`) default to `https://fathulfahmy.com`. Add `SITE_URL` to the build environment variables only to deploy on a different origin, and add the optional `VITE_EMAILJS_*` variables for the contact form.
 4. Cloudflare builds and deploys on every push to `master`. `wrangler.jsonc` declares no custom-domain routes; a custom domain is attached separately in Cloudflare if one is available.
 
 Local verification of the prerendered output: `pnpm build && pnpm preview`, then check that every route (including all `/work/<slug>` pages) returns 200, an unknown slug shows the 404 page, and the HTML source contains the expected title, description, canonical, Open Graph and Twitter tags.

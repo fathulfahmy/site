@@ -43,14 +43,22 @@ function discoveryFilesPlugin(siteUrl: string): Plugin {
   }
 }
 
-export default defineConfig(({ mode }) => {
+const LOCAL_SITE_URL = 'http://localhost:3000'
+const PRODUCTION_SITE_URL = 'https://fathulfahmy.com'
+
+export default defineConfig(({ command, mode }) => {
   // `loadEnv(..., '')` reads shell env plus .env / .env.local (shell wins).
   // Build-time origin. It drives the sitemap/robots host and the client/SSR
   // value of `import.meta.env.SITE_URL` (canonical URLs, absolute OG image
-  // URLs, JSON-LD). `SITE_URL` is the only origin source; the default is for
-  // local development only.
+  // URLs, JSON-LD). An explicit `SITE_URL` (shell or `.env.local`) wins; when
+  // unset, local dev uses localhost and production builds use the live domain.
   const env = loadEnv(mode, process.cwd(), '')
-  const siteUrl = normalizeOrigin(process.env.SITE_URL ?? env.SITE_URL)
+  const configuredSiteUrl = (process.env.SITE_URL ?? env.SITE_URL)?.trim()
+  const siteUrl = configuredSiteUrl
+    ? normalizeOrigin(configuredSiteUrl)
+    : command === 'build'
+      ? PRODUCTION_SITE_URL
+      : LOCAL_SITE_URL
 
   return {
     define: {
