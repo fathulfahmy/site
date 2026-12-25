@@ -13,9 +13,9 @@ import { buttonStyles } from '@/lib/styles'
 import { getFeaturedHomeWork, homeEntryCount } from '../lib/home-model'
 
 /**
- * Selected work: a clean section heading with a short intro and a "View all
- * work" pill, followed by the three featured entries in a three-column card
- * grid. Cards share WorkCard and reveal with a subtle 40ms stagger.
+ * Featured projects: a clean section heading with a short intro and a "See
+ * all projects" pill, followed by the three featured entries in a three-column
+ * card grid. Cards share WorkCard and reveal with a subtle 40ms stagger.
  */
 export function SelectedWork() {
   const featured = getFeaturedHomeWork()
@@ -25,7 +25,7 @@ export function SelectedWork() {
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <SectionLabel id="selected-work">Selected work</SectionLabel>
+            <SectionLabel id="selected-work">Featured projects</SectionLabel>
             <p className="mt-3 max-w-[48ch] text-lede text-muted">{workIntro}</p>
           </div>
           <Link
@@ -35,7 +35,7 @@ export function SelectedWork() {
               'group shrink-0 self-start sm:self-auto',
             )}
           >
-            View all work
+            See all projects
             <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>
         </div>
@@ -49,8 +49,7 @@ export function SelectedWork() {
         </div>
 
         <p className="mt-8 border-t border-border pt-5 text-sm text-muted">
-          A curated selection from {homeEntryCount} projects — the full portfolio is on the Work
-          page.
+          A few projects I&rsquo;m proud of — see all {homeEntryCount} on the Work page.
         </p>
       </Container>
     </Section>

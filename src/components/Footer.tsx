@@ -44,7 +44,7 @@ export function Footer() {
 
         <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 border-t border-border py-10 sm:grid-cols-2 lg:grid-cols-12">
           <nav aria-label="Footer" className="lg:col-span-3">
-            <p className={footerHeadingClass}>Explore</p>
+            <p className={footerHeadingClass}>Explore the site</p>
             <ul className="mt-3 flex flex-col items-start">
               {navItems.map((item) => (
                 <li key={item.href}>
@@ -61,7 +61,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-4 lg:col-start-5">
-            <p className={footerHeadingClass}>Elsewhere</p>
+            <p className={footerHeadingClass}>Find me online</p>
             <ul className="mt-3 flex flex-col items-start">
               {socialLinks.map((link) => (
                 <li key={link.href}>
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3 lg:col-start-10">
-            <p className={footerHeadingClass}>Say hello</p>
+            <p className={footerHeadingClass}>Get in touch</p>
             <ul className="mt-3 flex flex-col items-start">
               <li>
                 <a href={`mailto:${site.email}`} className={footerLinkClass}>

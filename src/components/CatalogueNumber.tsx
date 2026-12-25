@@ -5,7 +5,7 @@ export interface CatalogueNumberProps {
   /** Work slug; the 1-based number is derived from its position in workEntries. */
   slug: string
   /**
-   * `index` → "04 / 25" (cards, lists). `entry` → "Project 04 of 25"
+   * `index` → "04 / 25" (cards, lists). `entry` → "04 of 25"
    * (work detail pages). Defaults to `index`.
    */
   variant?: 'index' | 'entry'
@@ -13,7 +13,7 @@ export interface CatalogueNumberProps {
 }
 
 /**
- * Subtle catalogue index derived from registry order — never stored on entries.
+ * Subtle project index derived from registry order — never stored on entries.
  * Renders nothing for an unknown slug.
  */
 export function CatalogueNumber({ slug, variant = 'index', className }: CatalogueNumberProps) {
@@ -27,7 +27,7 @@ export function CatalogueNumber({ slug, variant = 'index', className }: Catalogu
     <span className={cn('text-xs font-semibold text-muted tabular-nums', className)}>
       {variant === 'entry' ? (
         <>
-          Project {number} of {total}
+          {number} of {total}
         </>
       ) : (
         <>

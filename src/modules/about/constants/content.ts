@@ -10,15 +10,15 @@ export const aboutMeta = {
 } as const
 
 export const aboutCopy = {
-  eyebrow: { lead: 'Profile', trail: 'Index' },
+  eyebrow: { lead: 'A little about me', trail: 'About' },
   // H1 rendered from explicit parts (see AboutPage).
   title: { lead: 'Ab', accent: 'out' },
   // REVIEW(copy) TODO(placeholder): one-line lede under the H1.
-  lede: 'The longer version of the short story — where I’ve worked, what I build, and the tools I reach for.',
+  lede: 'A little more about me — where I’ve worked, what I build, and the tools I reach for every day.',
   sections: {
-    profile: 'Profile',
-    experience: 'Experience',
-    skills: 'Skills',
+    profile: 'A little about me',
+    experience: "Where I've worked",
+    skills: 'What I work with',
   },
   figure: {
     index: 'Fig. 01',

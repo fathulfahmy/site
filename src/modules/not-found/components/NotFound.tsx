@@ -20,14 +20,14 @@ export function NotFound() {
     <section aria-labelledby="not-found-title" className="relative">
       <Container>
         <div className="flex flex-col items-start gap-5 border-b border-border py-16 md:py-24">
-          <p className="text-sm font-semibold text-muted">404 · Not found</p>
+          <p className="text-sm font-semibold text-muted">404 · Page not found</p>
 
           <h1 id="not-found-title" className="max-w-[14ch] text-display font-semibold text-text">
-            This page isn&rsquo;t here.
+            We can&rsquo;t find that page.
           </h1>
 
           <p className="max-w-[52ch] text-lede text-muted">
-            The address may have changed or never existed. Head back home, or browse every project.
+            The link may be old, or the page may have moved. Head back home, or explore my projects.
           </p>
 
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -35,14 +35,14 @@ export function NotFound() {
               Back to home
             </Link>
             <Link to="/work" className={buttonStyles({ variant: 'secondary' })}>
-              Browse all work
+              See all projects
               <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
             </Link>
           </div>
         </div>
 
         <div className="py-10">
-          <p className="text-sm font-semibold text-muted">Explore</p>
+          <p className="text-sm font-semibold text-muted">Explore the site</p>
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {navItems.map((item) => (
               <li key={item.href}>

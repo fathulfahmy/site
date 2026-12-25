@@ -14,7 +14,7 @@ describe('home splash model', () => {
     assert.equal(homeSplash.eyebrow, 'Full Stack AI Engineer · Malaysia')
     assert.equal(homeSplash.positioning, site.positioningLine)
     assert.deepEqual(homeSplash.ctas, [
-      { label: 'Explore my work', to: '/work', variant: 'primary' },
+      { label: 'See my work', to: '/work', variant: 'primary' },
       { label: 'About me', to: '/about', variant: 'secondary' },
     ])
   })

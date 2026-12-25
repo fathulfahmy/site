@@ -128,13 +128,13 @@ export function DirectEmail({ values }: DirectEmailProps) {
       </p>
 
       <p className="mt-3 max-w-prose border-t border-border pt-5 text-[0.9rem] leading-relaxed text-muted">
-        The email-app button carries over the subject and message from the form above, or starts a
-        fresh one when they are empty. Your email app adds your own address. Some apps cut off long
-        mailto links — if yours does, copy the address and paste your text into a new email.
+        This opens your email app with the subject and message from the form above already filled
+        in, or starts a fresh email if they&rsquo;re empty. Some apps cut off long links — if that
+        happens, copy the address above and paste it into a new message.
       </p>
 
       <div className="mt-8 border-t border-border pt-6">
-        <h3 className="text-sm font-semibold text-muted">Elsewhere</h3>
+        <h3 className="text-sm font-semibold text-muted">Find me online</h3>
         <ul className="mt-2 flex flex-wrap items-center gap-x-8">
           {socialLinks.map((link) => (
             <li key={link.href}>

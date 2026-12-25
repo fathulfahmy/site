@@ -28,7 +28,7 @@ export function ContactPage() {
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
                 Fill in the form and I&rsquo;ll get back to you by email. Prefer your own mail app?
-                Use the direct options below.
+                The direct options are below.
               </p>
             </div>
             <div className="lg:col-span-8">
@@ -43,10 +43,10 @@ export function ContactPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <h2 id="direct-email-heading" className="text-h2 font-semibold text-text">
-                Direct email
+                Email me directly
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                Always available, even if the form can&rsquo;t send.
+                Always here, even if the form can&rsquo;t send.
               </p>
             </div>
             <div className="lg:col-span-8">

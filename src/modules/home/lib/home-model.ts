@@ -36,7 +36,7 @@ export const homeSplash: HomeSplashModel = {
   wordmark: wordmarkLines(site.name),
   positioning: site.positioningLine,
   ctas: [
-    { label: 'Explore my work', to: '/work', variant: 'primary' },
+    { label: 'See my work', to: '/work', variant: 'primary' },
     { label: 'About me', to: '/about', variant: 'secondary' },
   ],
 }

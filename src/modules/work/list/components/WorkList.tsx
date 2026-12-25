@@ -16,7 +16,7 @@ const FEATURED = formatWorkNumber(getFeaturedWork().length)
 export function WorkList() {
   return (
     <>
-      <PageHeader eyebrow="Portfolio" title="Work" lede={workIntro}>
+      <PageHeader eyebrow="Projects" title="Work" lede={workIntro}>
         <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted">
           <span className="rounded-pill bg-surface-2 px-3 py-1.5 text-text">{TOTAL} projects</span>
           <span className="rounded-pill bg-surface-2 px-3 py-1.5 text-text">
@@ -29,9 +29,9 @@ export function WorkList() {
         <Container>
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <h2 id="work-index-heading" className="text-h2 font-semibold text-text">
-              All projects
+              Explore all projects
             </h2>
-            <p className="text-sm text-muted">{TOTAL} projects in curated order</p>
+            <p className="text-sm text-muted">Every project, in one place</p>
           </div>
 
           <WorkGrid entries={workEntries} />
