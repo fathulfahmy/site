@@ -81,11 +81,6 @@ export function Footer() {
                   {site.email}
                 </a>
               </li>
-              <li>
-                <Link to="/contact" className={footerLinkClass}>
-                  Contact page
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
