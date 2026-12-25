@@ -98,7 +98,7 @@ export function DirectEmail({ values }: DirectEmailProps) {
         <Button
           id="copy-email-button"
           type="button"
-          variant={copyState === 'copied' ? 'primary' : 'secondary'}
+          variant="secondary"
           size="md"
           onClick={handleCopy}
           aria-label={COPY_ARIA_LABELS[copyState]}
