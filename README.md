@@ -1,6 +1,6 @@
 # Site
 
-Personal portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia. Built with TanStack Start (React 19), Tailwind CSS v4 and the "Index" editorial design system, statically prerendered and deployed to Cloudflare Workers.
+Personal portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia. Built with TanStack Start (React 19), Tailwind CSS v4 and a monochrome, Airbnb-inspired design system, statically prerendered and deployed to Cloudflare Workers.
 
 ## Requirements
 
@@ -62,7 +62,7 @@ Rebuild without `SITE_URL` (or with the real origin) before deploying; `dist/` i
 
 ## Build-time images (`scripts/generate-og.ts`)
 
-All share images, covers and the portrait are rendered deterministically from one "Index" plate system — Latte field, Instrument Serif display type, JetBrains Mono labels, Geist body text, one Blue accent, hairline frame and corner ticks — using `satori` → `@resvg/resvg-js` → PNG. The portrait PNG is converted to JPEG with `sharp` (a devDependency used only by this build script). Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
+All share images, covers and the portrait are rendered deterministically from one monochrome design system — white and zinc surfaces, black ink, Geist sans typography and simple geometric marks — using `satori` → `@resvg/resvg-js` → PNG. The portrait PNG is converted to JPEG with `sharp` (a devDependency used only by this build script). Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
 
 | Output                                                       | Size             | Notes                                                                                                                                                                                                                                           |
 | ------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
