@@ -10,7 +10,7 @@ export function WorkList() {
     <>
       <PageHeader title="Work" lede={workIntro}>
         <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-muted">
-          <span>{workCount} projects</span>
+          <span>{workCount} entries</span>
           <span aria-hidden="true">·</span>
           <span>{getFeaturedWork().length} featured</span>
         </p>

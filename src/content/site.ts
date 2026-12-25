@@ -26,7 +26,7 @@ export const site = {
 
   bio: [
     "I'm Fathul Fahmy, a Full Stack AI Engineer based in Malaysia. I work across the whole stack. On the front end I build with TypeScript and JavaScript. On the back end I use Java, Spring Boot, Laravel and PHP. For data and AI I work with Python and FastAPI, and for mobile I build with React Native, Android and .NET MAUI.",
-    "I'm currently an AI Engineer at DHL IT Services, after working as a Full Stack AI Engineer at AsiaQuest. Alongside that, I've been freelancing and building open-source software since 2023. Most of the projects here started during that time.",
+    "I'm currently an AI Engineer at DHL IT Services, after working as a Full Stack AI Engineer at AsiaQuest. Alongside that, I've been freelancing and building open-source software since 2023. Most of what's here started during that time.",
     'I like building small tools that solve a real problem: a VS Code extension for keyboard-driven editing, an npm toolkit for Kintone customization, firmware for split keyboards, and a growing set of local-first AI experiments. This site is where I share them.',
   ],
 
@@ -48,8 +48,8 @@ export const navItems: NavItem[] = site.nav.map((item) => ({ ...item }))
 export const socialLinks: SocialLink[] = site.socials.map((item) => ({ ...item }))
 
 export const seoDescriptions = {
-  home: 'Portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia building web, mobile and AI tools including VS Code extensions, npm packages and open-source projects.',
-  work: 'Browse all projects by Fathul Fahmy, including web tools, a VS Code extension, an npm package, AI services, mobile apps and open-source starter kits.',
+  home: 'Portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia building web, mobile and AI tools including VS Code extensions, npm packages and open-source tools.',
+  work: 'Browse all work by Fathul Fahmy, including web tools, a VS Code extension, an npm package, AI services, mobile apps and open-source starter kits.',
   about:
     'About Fathul Fahmy, a Full Stack AI Engineer in Malaysia with experience at DHL IT Services, AsiaQuest and Webby, plus the tools and technologies he works with.',
   contact:
@@ -60,7 +60,7 @@ export const workIntro =
   "Here's what I've built and shared, from a rescue USB builder and a VS Code extension to an npm toolkit and full-stack web apps."
 
 export const contactIntro =
-  'Have a project, a role or a question? Send a message below or email me directly.'
+  'Have a role, a question or an idea to discuss? Send a message below or email me directly.'
 
 export const siteTitles = {
   home: `${site.name} | ${site.role}`,

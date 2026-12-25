@@ -141,7 +141,7 @@ export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-soft bg-bg">
+    <header className="border-b border-border-soft bg-bg">
       <Container className="flex h-24 items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg">
           <img

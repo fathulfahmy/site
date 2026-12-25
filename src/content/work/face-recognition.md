@@ -4,7 +4,7 @@ Face recognition demos often rely on a single model and a fixed setup. In practi
 
 ## What it is
 
-Face Recognition is a real-time webcam face recognition project built with OpenCV, YOLO person detection and the `face_recognition` library, with a DeepFace implementation available as an alternative. It detects people with YOLO11 pose, crops each person, and matches the face against a local face database. Both engines sit behind a shared service interface, so swapping recognisers does not change the rest of the app.
+Face Recognition is a real-time webcam face recognition application built with OpenCV, YOLO person detection and the `face_recognition` library, with a DeepFace implementation available as an alternative. It detects people with YOLO11 pose, crops each person, and matches the face against a local face database. Both engines sit behind a shared service interface, so swapping recognizers does not change the rest of the app.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ The app opens a webcam window with the recognition overlay; press `q` to close i
 
 ## How it's built
 
-The project is managed with uv and requires Python 3.12 or newer. `app/main.py` runs the camera loop, `app/services/` holds the `face_recognition` and DeepFace service implementations, and dependencies are declared in `pyproject.toml`. A pre-commit configuration and a screenshot under `docs/` are included.
+The app is managed with uv and requires Python 3.12 or newer. `app/main.py` runs the camera loop, `app/services/` holds the `face_recognition` and DeepFace service implementations, and dependencies are declared in `pyproject.toml`. A pre-commit configuration and a screenshot under `docs/` are included.
 
 ## Links
 

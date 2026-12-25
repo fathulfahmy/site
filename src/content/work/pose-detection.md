@@ -8,7 +8,7 @@ Pose Detection is a real-time pose detection and landmark tracking demo on webca
 
 ## How to use it
 
-The project is managed with [uv](https://docs.astral.sh/uv/) and requires Python 3.12 or newer:
+The app is managed with [uv](https://docs.astral.sh/uv/) and requires Python 3.12 or newer:
 
 ```bash
 uv sync

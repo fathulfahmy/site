@@ -76,7 +76,7 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
             to={detailPath}
             className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-text underline decoration-1 underline-offset-4 transition-colors duration-150 ease-out-soft hover:text-accent"
           >
-            View project
+            View details
             <span className="sr-only">: {work.title}</span>
             <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>

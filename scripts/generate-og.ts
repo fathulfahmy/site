@@ -388,7 +388,7 @@ function ogSpecs(): OgSpec[] {
     },
     {
       file: 'work.png',
-      eyebrow: `${TOTAL_LABEL} projects`,
+      eyebrow: `${TOTAL_LABEL} entries`,
       title: staticOgCopy.work.title,
       subtitle: staticOgCopy.work.subtitle,
       url: '/work',

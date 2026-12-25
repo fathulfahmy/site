@@ -4,7 +4,7 @@ Full-stack roadmaps list a lot of topics, but reading a list is not the same as 
 
 ## What it is
 
-Roadmap.sh Full Stack is a collection of learning notes and code exercises following the roadmap.sh full stack developer path. It is organised into nine numbered topic folders: static site, Node.js, Express, PostgreSQL, REST API, JWT, Redis, Linux and AWS. Each folder has small scripts, SQL files, shell snippets or mini projects for that stage.
+Roadmap.sh Full Stack is a collection of learning notes and code exercises following the roadmap.sh full stack developer path. It is organized into nine numbered topic folders: static site, Node.js, Express, PostgreSQL, REST API, JWT, Redis, Linux and AWS. Each folder has small scripts, SQL files, shell snippets or mini exercises for that stage.
 
 ## How to use it
 

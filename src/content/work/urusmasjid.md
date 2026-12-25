@@ -4,11 +4,11 @@ Mosque administrators often track donations, spending, supplies and appliances i
 
 ## What it is
 
-Urus Masjid is a mosque management system built with Laravel, Filament and Livewire. Its admin panel manages donations, spendings, supplies, appliances, galleries and mosque profiles, with Excel exports for records. Dashboard widgets summarise mosque finances, and public Livewire pages — home, display and report — show information in Malay, with an activity log and media library behind the scenes.
+Urus Masjid is a mosque management system built with Laravel, Filament and Livewire. Its admin panel manages donations, spendings, supplies, appliances, galleries and mosque profiles, with Excel exports for records. Dashboard widgets summarize mosque finances, and public Livewire pages — home, display and report — show information in Malay, with an activity log and media library behind the scenes.
 
 ## How to use it
 
-The project uses Composer scripts to set up and run the app:
+The app uses Composer scripts to set up and run it:
 
 ```bash
 composer setup

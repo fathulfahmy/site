@@ -41,8 +41,8 @@ export function WorkDetail({ work }: WorkDetailProps) {
       </header>
 
       <aside
-        aria-label="Project details and actions"
-        className="col-span-full row-start-3 mb-8 flex flex-col gap-6 rounded-2xl bg-subtle p-5 sm:p-6 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:mb-0 lg:self-start"
+        aria-label="Work details and actions"
+        className="col-span-full row-start-3 mb-8 flex flex-col gap-6 rounded-2xl bg-subtle p-5 sm:p-6 lg:sticky lg:top-8 lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:mb-0 lg:self-start"
       >
         <div className="flex flex-col items-stretch gap-3">
           <ExternalLink

@@ -4,13 +4,13 @@ Running an esports tournament means publishing events, collecting registrations 
 
 ## What it is
 
-Event Management System is a web-based esports event management system built with PHP and MySQL. Admins can create, update and delete events, view participants and manage registrations. Visitors can sign up, sign in, edit their profile and register for events, with client-side validation, password visibility toggles and colour modes.
+Event Management System is a web-based esports event management system built with PHP and MySQL. Admins can create, update and delete events, view participants and manage registrations. Visitors can sign up, sign in, edit their profile and register for events, with client-side validation, password visibility toggles and color modes.
 
 ## How to use it
 
 1. Import `database/schema.sql` into MySQL; it creates the `esportsdb` database and its seed data.
 2. Update the credentials in `php/connect.php` if they differ from the defaults (`root` with an empty password).
-3. From the project root, start PHP's built-in server and open the home page:
+3. From the repository root, start PHP's built-in server and open the home page:
 
 ```bash
 php -S localhost:8000

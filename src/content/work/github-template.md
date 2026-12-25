@@ -4,11 +4,11 @@ Starting a new repository with issue templates, a pull request template, contrib
 
 ## What it is
 
-GitHub Template is a repository template that ships those community health files ready to customise. It includes bug report and feature request issue forms, a pull request template, a contributing guide, a code of conduct, a security policy, `.editorconfig`, funding configuration and GitHub Actions workflows for CI, release and stale-issue handling.
+GitHub Template is a repository template that ships those community health files ready to customize. It includes bug report and feature request issue forms, a pull request template, a contributing guide, a code of conduct, a security policy, `.editorconfig`, funding configuration and GitHub Actions workflows for CI, release and stale-issue handling.
 
 ## How to use it
 
-Click **Use this template on GitHub** to create a new repository, or clone the repo and replace the `changethis_*` tokens. The README opens with a list of those tokens — project name, description, repository owner and name, author details, contact emails, discussion and social links, quick start steps, feature bullets, docs URL and license name. Search and replace each token, then update the README sections and you have a consistent starting point.
+Click **Use this template on GitHub** to create a new repository, or clone the repo and replace the `changethis_*` tokens. The README opens with a list of those tokens — name, description, repository owner, author details, contact emails, discussion and social links, quick start steps, feature bullets, docs URL and license name. Search and replace each token, then update the README sections and you have a consistent starting point.
 
 ## How it's built
 

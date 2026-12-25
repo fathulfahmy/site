@@ -1,6 +1,6 @@
 ## The problem
 
-Catppuccin palettes are published in several formats, but a plain CSS project wants ready-to-link stylesheets with variables it can use immediately, without a build step or a theme generator.
+Catppuccin palettes are published in several formats, but a plain CSS codebase wants ready-to-link stylesheets with variables it can use immediately, without a build step or a theme generator.
 
 ## What it is
 

@@ -23,7 +23,7 @@ export function ContactPage() {
                 Send a message
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                Include a few details about the project, role or question.
+                Include a few details so I can reply.
               </p>
             </div>
             <div className="lg:col-span-8">
