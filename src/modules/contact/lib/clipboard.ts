@@ -17,12 +17,30 @@ function defaultClipboardWriter(): ClipboardWriter | undefined {
   return (text) => clipboard.writeText(text)
 }
 
+export function isAppleTouchDevice(
+  userAgent: string,
+  platform: string,
+  maxTouchPoints: number,
+): boolean {
+  if (/iPad|iPhone|iPod/i.test(userAgent)) return true
+  return platform === 'MacIntel' && maxTouchPoints > 1
+}
+
+function currentAppleTouchDevice(): boolean {
+  if (typeof navigator === 'undefined') return false
+  return isAppleTouchDevice(
+    navigator.userAgent ?? '',
+    navigator.platform ?? '',
+    navigator.maxTouchPoints ?? 0,
+  )
+}
+
 function defaultLegacyCopy(text: string): boolean {
   if (typeof document === 'undefined' || typeof document.execCommand !== 'function') return false
 
+  const appleTouch = currentAppleTouchDevice()
   const textarea = document.createElement('textarea')
   textarea.value = text
-  textarea.setAttribute('readonly', '')
   textarea.setAttribute('aria-hidden', 'true')
   textarea.tabIndex = -1
   textarea.style.position = 'fixed'
@@ -30,12 +48,31 @@ function defaultLegacyCopy(text: string): boolean {
   textarea.style.left = '-9999px'
   textarea.style.opacity = '0'
 
+  if (appleTouch) {
+    // iOS ignores select() on readonly textareas, so use a range selection on an editable one instead.
+    textarea.style.fontSize = '16px'
+    textarea.setAttribute('contenteditable', 'true')
+    textarea.readOnly = false
+  } else {
+    textarea.setAttribute('readonly', '')
+  }
+
   const previouslyFocused = document.activeElement
   document.body.appendChild(textarea)
 
   try {
-    textarea.select()
-    textarea.setSelectionRange(0, text.length)
+    if (appleTouch) {
+      textarea.focus({ preventScroll: true })
+      const range = document.createRange()
+      range.selectNodeContents(textarea)
+      const selection = window.getSelection()
+      selection?.removeAllRanges()
+      selection?.addRange(range)
+      textarea.setSelectionRange(0, text.length)
+    } else {
+      textarea.select()
+      textarea.setSelectionRange(0, text.length)
+    }
     return document.execCommand('copy')
   } finally {
     textarea.remove()

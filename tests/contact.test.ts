@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { copyText } from '../src/modules/contact/lib/clipboard.ts'
+import { copyText, isAppleTouchDevice } from '../src/modules/contact/lib/clipboard.ts'
 import {
   EMAILJS_RATE_LIMIT_MS,
   type EmailJsSdk,
@@ -503,6 +503,203 @@ describe('contact failure messages', () => {
       describeContactSendError({ status: 429, text: 'Too Many Requests' }, CONTACT_EMAIL),
       describeRateLimitMessage(CONTACT_EMAIL),
     )
+  })
+})
+
+describe('isAppleTouchDevice', () => {
+  it('detects iPhone, iPad and iPod user agents', () => {
+    for (const userAgent of [
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15',
+      'Mozilla/5.0 (iPad; CPU OS 12_2 like Mac OS X) AppleWebKit/605.1.15',
+      'Mozilla/5.0 (iPod touch; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15',
+    ]) {
+      assert.equal(isAppleTouchDevice(userAgent, 'iPhone', 5), true, userAgent)
+    }
+  })
+
+  it('detects iPadOS reporting a Macintosh platform with touch support', () => {
+    assert.equal(
+      isAppleTouchDevice(
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15',
+        'MacIntel',
+        5,
+      ),
+      true,
+    )
+    assert.equal(
+      isAppleTouchDevice(
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15',
+        'MacIntel',
+        0,
+      ),
+      false,
+    )
+  })
+
+  it('does not match desktop Windows, Linux or Android devices', () => {
+    assert.equal(
+      isAppleTouchDevice(
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0',
+        'Win32',
+        10,
+      ),
+      false,
+    )
+    assert.equal(
+      isAppleTouchDevice(
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0',
+        'Linux x86_64',
+        0,
+      ),
+      false,
+    )
+    assert.equal(
+      isAppleTouchDevice(
+        'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/130.0.0.0',
+        'Linux armv8l',
+        5,
+      ),
+      false,
+    )
+  })
+})
+
+describe('legacy copy fallback', () => {
+  async function runLegacyCopy(userAgent: string, platform: string, maxTouchPoints: number) {
+    const calls: string[] = []
+    const attributes: Record<string, string> = {}
+    const textarea = {
+      value: '',
+      style: {} as Record<string, string>,
+      tabIndex: 0,
+      contentEditable: 'inherit',
+      readOnly: false,
+      setAttribute(name: string, value: string) {
+        attributes[name] = value
+        if (name === 'readonly') this.readOnly = true
+      },
+      select() {
+        calls.push('select')
+      },
+      setSelectionRange() {
+        calls.push('setSelectionRange')
+      },
+      remove() {
+        calls.push('remove')
+      },
+      focus() {
+        calls.push('focus')
+      },
+    }
+    const selection = {
+      removeAllRanges() {
+        calls.push('removeAllRanges')
+      },
+      addRange() {
+        calls.push('addRange')
+      },
+    }
+    const fakeDocument = {
+      activeElement: null,
+      body: {
+        appendChild() {
+          calls.push('appendChild')
+        },
+      },
+      createElement() {
+        return textarea
+      },
+      createRange() {
+        return {
+          selectNodeContents() {
+            calls.push('selectNodeContents')
+          },
+        }
+      },
+      execCommand(command: string) {
+        calls.push(`execCommand:${command}`)
+        return true
+      },
+    }
+    const fakeWindow = {
+      getSelection() {
+        return selection
+      },
+    }
+    const fakeNavigator = {
+      userAgent,
+      platform,
+      maxTouchPoints,
+      clipboard: undefined,
+    }
+
+    const keys = ['navigator', 'document', 'window', 'HTMLElement', 'SVGElement'] as const
+    const saved = keys.map((key) => Object.getOwnPropertyDescriptor(globalThis, key))
+    class FakeElement {}
+    for (const [key, value] of [
+      ['navigator', fakeNavigator],
+      ['document', fakeDocument],
+      ['window', fakeWindow],
+      ['HTMLElement', FakeElement],
+      ['SVGElement', FakeElement],
+    ] as const) {
+      Object.defineProperty(globalThis, key, { value, configurable: true, writable: true })
+    }
+
+    try {
+      const outcome = await copyText('contact@fathulfahmy.com')
+      return { outcome, calls, attributes, textarea }
+    } finally {
+      keys.forEach((key, index) => {
+        const descriptor = saved[index]
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor)
+        else Reflect.deleteProperty(globalThis, key)
+      })
+    }
+  }
+
+  it('uses a range selection on an editable textarea on iOS', async () => {
+    const { outcome, calls, attributes, textarea } = await runLegacyCopy(
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15',
+      'iPhone',
+      5,
+    )
+
+    assert.equal(outcome, 'copied')
+    assert.equal(textarea.readOnly, false)
+    assert.equal(attributes['contenteditable'], 'true')
+    assert.equal('readonly' in attributes, false)
+    assert.equal(textarea.style.fontSize, '16px')
+    assert.deepEqual(calls, [
+      'appendChild',
+      'focus',
+      'selectNodeContents',
+      'removeAllRanges',
+      'addRange',
+      'setSelectionRange',
+      'execCommand:copy',
+      'remove',
+    ])
+  })
+
+  it('keeps the readonly textarea selection on desktop browsers', async () => {
+    const { outcome, calls, attributes, textarea } = await runLegacyCopy(
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0',
+      'Win32',
+      10,
+    )
+
+    assert.equal(outcome, 'copied')
+    assert.equal(textarea.readOnly, true)
+    assert.equal(attributes.readonly, '')
+    assert.equal('contenteditable' in attributes, false)
+    assert.deepEqual(calls, [
+      'appendChild',
+      'select',
+      'setSelectionRange',
+      'execCommand:copy',
+      'remove',
+    ])
   })
 })
 

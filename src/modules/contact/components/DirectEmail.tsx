@@ -24,13 +24,13 @@ const COPY_LABELS: Record<CopyState, string> = {
 const COPY_MESSAGES: Record<CopyState, string> = {
   idle: '',
   copied: 'Email address copied to clipboard.',
-  manual: 'The address is selected. Press Ctrl+C (or ⌘C on Mac) to copy it.',
+  manual: 'The address is selected. Press Ctrl+C, ⌘C on Mac, or long-press on a phone to copy it.',
 }
 
 const COPY_ARIA_LABELS: Record<CopyState, string> = {
   idle: `Copy email address ${site.email} to clipboard`,
   copied: 'Email address copied to clipboard',
-  manual: 'Email address selected. Press Ctrl+C or Command+C to copy it',
+  manual: 'Email address selected. Press Ctrl+C or Command+C, or long-press on a phone to copy it',
 }
 
 const COPY_FEEDBACK_MS = 3000
