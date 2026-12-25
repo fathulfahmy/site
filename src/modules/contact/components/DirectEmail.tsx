@@ -41,7 +41,7 @@ export interface DirectEmailProps {
 
 export function DirectEmail({ values }: DirectEmailProps) {
   const [copyState, setCopyState] = useState<CopyState>('idle')
-  const [copyCount, setCopyCount] = useState(0)
+  const activeIndex = COPY_STATES.indexOf(copyState)
   const emailRef = useRef<HTMLParagraphElement>(null)
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -70,7 +70,6 @@ export function DirectEmail({ values }: DirectEmailProps) {
     if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current)
     const outcome = await copyText(site.email, { selectFallback: selectEmailText })
     setCopyState(outcome)
-    if (outcome === 'copied') setCopyCount((count) => count + 1)
     resetTimerRef.current = setTimeout(() => {
       setCopyState('idle')
       resetTimerRef.current = null
@@ -104,23 +103,26 @@ export function DirectEmail({ values }: DirectEmailProps) {
           aria-label={COPY_ARIA_LABELS[copyState]}
           className="w-full sm:w-auto"
         >
-          <span aria-hidden="true" className="inline-grid place-items-center">
-            {COPY_STATES.map((state) => {
+          <span aria-hidden="true" className="inline-grid h-6 place-items-center overflow-hidden">
+            {COPY_STATES.map((state, index) => {
               const active = copyState === state
+              const offset =
+                index < activeIndex
+                  ? '-translate-y-2.5'
+                  : index > activeIndex
+                    ? 'translate-y-2.5'
+                    : 'translate-y-0'
               return (
                 <span
                   key={state}
                   className={cn(
-                    'col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap transition-[opacity,transform] duration-200 ease-out-soft motion-reduce:transition-none',
-                    active
-                      ? 'translate-y-0 opacity-100'
-                      : 'pointer-events-none -translate-y-1 opacity-0',
+                    'col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap transition-[opacity,translate] duration-300 ease-out-soft motion-reduce:transition-none',
+                    active ? 'opacity-100' : 'pointer-events-none opacity-0',
+                    offset,
                   )}
                 >
                   {state === 'copied' ? (
-                    <span key={copyCount} className="copy-check-pop inline-flex">
-                      <CheckIcon className="text-[1.1em]" />
-                    </span>
+                    <CheckIcon className="text-[1.1em]" />
                   ) : (
                     <CopyIcon className="text-[1.1em]" />
                   )}

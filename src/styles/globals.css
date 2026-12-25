@@ -264,10 +264,6 @@
     outline: none;
   }
 
-  .copy-check-pop {
-    animation: copy-check-pop-in 260ms var(--ease-out-soft);
-  }
-
   .menu-overlay-in {
     animation: menu-fade-in 200ms ease-out;
   }
@@ -294,19 +290,7 @@
     }
   }
 
-  @keyframes copy-check-pop-in {
-    from {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .copy-check-pop,
     .menu-overlay-in,
     .menu-panel-in {
       animation: none;
