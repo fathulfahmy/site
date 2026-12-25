@@ -22,6 +22,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PUBLIC_DIR = path.join(ROOT, 'public')
 const OG_DIR = path.join(PUBLIC_DIR, 'og')
 const COVERS_DIR = path.join(PUBLIC_DIR, 'images', 'work')
+const LINKEDIN_DIR = path.join(PUBLIC_DIR, 'linkedin')
 const PORTRAIT_PATH = path.join(PUBLIC_DIR, 'images', 'me.jpg')
 const MANIFEST_PATH = path.join(ROOT, 'node_modules', '.cache', 'portfolio-og', 'manifest.json')
 
@@ -29,6 +30,10 @@ const OG_WIDTH = 1200
 const OG_HEIGHT = 630
 const COVER_WIDTH = 1200
 const COVER_HEIGHT = 800
+const LINKEDIN_BANNER_WIDTH = 1584
+const LINKEDIN_BANNER_HEIGHT = 396
+const LINKEDIN_COVER_WIDTH = 1200
+const LINKEDIN_COVER_HEIGHT = 630
 const PORTRAIT_WIDTH = 800
 const PORTRAIT_HEIGHT = 1000
 
@@ -130,16 +135,25 @@ const ICON_SVG: Record<ActionKind, string> = {
 
 const LUCIDE_DIR = path.join(ROOT, 'node_modules', 'lucide-static', 'icons')
 
-function lucideIcon(name: string): string {
+function lucideIconSvg(name: string, color: string, strokeWidth = '1.5'): string {
   const raw = readFileSync(path.join(LUCIDE_DIR, `${name}.svg`), 'utf8')
   return raw
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace('stroke="currentColor"', `stroke="${C.accent}"`)
-    .replace('stroke-width="2"', 'stroke-width="1.5"')
+    .replace('stroke="currentColor"', `stroke="${color}"`)
+    .replace('stroke-width="2"', `stroke-width="${strokeWidth}"`)
+}
+
+function lucideIcon(name: string): string {
+  return lucideIconSvg(name, C.accent)
+}
+
+function filledIconSvg(pathData: string, color: string, inset = true): string {
+  const inner = `<path d="${pathData}"/>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${color}">${inset ? `<g transform="translate(1.5 1.5) scale(0.875)">${inner}</g>` : inner}</svg>`
 }
 
 function filledIcon(pathData: string): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${C.accent}"><g transform="translate(1.5 1.5) scale(0.875)"><path d="${pathData}"/></g></svg>`
+  return filledIconSvg(pathData, C.accent)
 }
 
 const CUSTOM_ICON_ATTRS = `xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${C.accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`
@@ -497,6 +511,77 @@ function buildCoverPlate(entry: Work): El {
   )
 }
 
+function buildLinkedInBanner(): El {
+  const contentWidth = LINKEDIN_BANNER_WIDTH - 560 - 84
+  const detailRow = (iconKey: string, iconSvg: string, label: string, marginTop: number): El =>
+    h(
+      'div',
+      {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        width: contentWidth,
+        gap: 10,
+        marginTop,
+        fontFamily: FONT.sans,
+        fontWeight: 500,
+        fontSize: 24,
+        lineHeight: 1,
+        color: C.ink,
+      },
+      image(iconPngDataUrl(iconKey, iconSvg), 23),
+      label,
+    )
+
+  return h(
+    'div',
+    {
+      position: 'relative',
+      width: LINKEDIN_BANNER_WIDTH,
+      height: LINKEDIN_BANNER_HEIGHT,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      backgroundColor: C.surface,
+      padding: '40px 84px 40px 560px',
+    },
+    h(
+      'div',
+      {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        width: contentWidth,
+        fontFamily: FONT.sans,
+        fontWeight: 700,
+        fontSize: 100,
+        letterSpacing: -0.04 * 100,
+        lineHeight: 1.02,
+        color: C.ink,
+      },
+      site.name,
+    ),
+    detailRow('li:mail-blue', lucideIconSvg('mail', C.accent, '1.8'), site.email, 20),
+    detailRow('li:globe-blue', lucideIconSvg('globe', C.accent, '1.8'), 'fathulfahmy.com', 8),
+    detailRow('li:github-blue', filledIconSvg(siGithub.path, C.accent), '@fathulfahmy', 8),
+  )
+}
+
+function buildLinkedInCover(iconSvg: string, key: string): El {
+  return h(
+    'div',
+    {
+      position: 'relative',
+      width: LINKEDIN_COVER_WIDTH,
+      height: LINKEDIN_COVER_HEIGHT,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: C.surface,
+    },
+    iconTile(iconSvg, 300, key, 0.58),
+  )
+}
+
 function buildPortraitPlate(): El {
   return plateScaffold(
     {
@@ -615,6 +700,26 @@ async function main(): Promise<void> {
     writeFileSync(path.join(OG_DIR, spec.file), png)
   }
 
+  mkdirSync(LINKEDIN_DIR, { recursive: true })
+  const linkedInAssets: [string, El, number, number][] = [
+    ['banner.png', buildLinkedInBanner(), LINKEDIN_BANNER_WIDTH, LINKEDIN_BANNER_HEIGHT],
+    [
+      'website-cover.png',
+      buildLinkedInCover(ICON_SVG.website, 'li:cover:website'),
+      LINKEDIN_COVER_WIDTH,
+      LINKEDIN_COVER_HEIGHT,
+    ],
+    [
+      'github-cover.png',
+      buildLinkedInCover(filledIcon(siGithub.path), 'li:cover:github'),
+      LINKEDIN_COVER_WIDTH,
+      LINKEDIN_COVER_HEIGHT,
+    ],
+  ]
+  for (const [file, node, width, height] of linkedInAssets) {
+    writeFileSync(path.join(LINKEDIN_DIR, file), await toPng(node, width, height, fonts))
+  }
+
   const swappable: SwappableAsset[] = [
     ...workEntries.map((entry) => ({
       filePath: path.join(COVERS_DIR, `${entry.slug}.png`),
@@ -681,7 +786,7 @@ async function main(): Promise<void> {
 
   const seconds = ((Date.now() - started) / 1000).toFixed(1)
   console.log(
-    `[generate-og] wrote ${og.length} OG plates (public/og), ${generatedSwappable} swappable assets regenerated` +
+    `[generate-og] wrote ${og.length} OG plates (public/og), ${linkedInAssets.length} LinkedIn assets (public/linkedin), ${generatedSwappable} swappable assets regenerated` +
       `${preservedSwappable > 0 ? `, ${preservedSwappable} hand-placed assets preserved` : ''} in ${seconds}s`,
   )
 }
