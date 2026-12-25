@@ -1,7 +1,7 @@
 // Build-time visual asset generator for the monochrome Airbnb-style design.
 //
 // Renders every image from one shared system (white / zinc surfaces, black ink,
-// Geist sans type, simple geometric marks) using satori -> SVG ->
+// Geist sans type, simple familiar action icons) using satori -> SVG ->
 // @resvg/resvg-js -> PNG. Fonts are real Fontsource files from node_modules;
 // nothing is fetched at build time and no system fonts are used.
 //
@@ -89,7 +89,8 @@ interface El {
   type: string
   props: {
     style: StyleMap
-    children: unknown
+    children?: unknown
+    [key: string]: unknown
   }
 }
 
@@ -100,6 +101,18 @@ function h(type: string, style: StyleMap, ...children: unknown[]): El {
     props: {
       style,
       children: kids.length === 0 ? [] : kids.length === 1 ? kids[0] : kids,
+    },
+  }
+}
+
+function image(src: string, size: number): El {
+  return {
+    type: 'img',
+    props: {
+      src,
+      width: size,
+      height: size,
+      style: { width: size, height: size, objectFit: 'contain' },
     },
   }
 }
@@ -126,117 +139,51 @@ function wordmark(size: number, color: string = C.ink): El {
   )
 }
 
-/**
- * Shared monochrome geometric mark: one shape per primary-action kind.
- * website = circle, npm = stacked bars, marketplace = diamond, source = grid.
- */
-function geometricMark(kind: ActionKind, size: number): El {
-  const root = (children: El[]): El =>
-    h('div', { position: 'relative', width: size, height: size, flexShrink: 0 }, ...children)
+// Familiar monochrome action icons (24x24 viewBox, rasterised once via resvg).
+const ICON_STROKE = `fill="none" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`
+const ICON_SVG: Record<ActionKind, string> = {
+  // Globe — a live website to visit.
+  website: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${ICON_STROKE}><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg>`,
+  // Package box — install from npm.
+  npm: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${ICON_STROKE}><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/><path d="m7.5 4.27 9 5.15"/></svg>`,
+  // Code window — a VS Code extension / marketplace install.
+  marketplace: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${ICON_STROKE}><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 9-3 3 3 3"/><path d="m14 9 3 3-3 3"/></svg>`,
+  // GitHub mark — source code repository.
+  source: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${C.ink}"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
+}
 
-  switch (kind) {
-    case 'website': {
-      return root([
-        h('div', {
-          position: 'absolute',
-          top: size * 0.04,
-          left: size * 0.04,
-          width: size * 0.92,
-          height: size * 0.92,
-          borderRadius: '50%',
-          border: `1px solid ${C.border}`,
-        }),
-        h('div', {
-          position: 'absolute',
-          top: size * 0.16,
-          left: size * 0.16,
-          width: size * 0.68,
-          height: size * 0.68,
-          borderRadius: '50%',
-          backgroundColor: C.ink,
-        }),
-        h('div', {
-          position: 'absolute',
-          top: size * 0.2,
-          left: size * 0.62,
-          width: size * 0.14,
-          height: size * 0.14,
-          borderRadius: '50%',
-          backgroundColor: C.inverse,
-        }),
-      ])
-    }
-    case 'npm': {
-      const widths = [1, 0.74, 0.88, 0.58]
-      const barHeight = size * 0.13
-      const gap = size * 0.075
-      const usable = size * 0.78
-      return root(
-        widths.map((ratio, index) =>
-          h('div', {
-            position: 'absolute',
-            left: size * 0.11,
-            top: size * 0.11 + index * (barHeight + gap),
-            width: usable * ratio,
-            height: barHeight,
-            borderRadius: barHeight / 2,
-            backgroundColor: index === widths.length - 1 ? C.muted : C.ink,
-          }),
-        ),
-      )
-    }
-    case 'marketplace': {
-      return root([
-        h('div', {
-          position: 'absolute',
-          top: size * 0.24,
-          left: size * 0.24,
-          width: size * 0.52,
-          height: size * 0.52,
-          border: `${Math.max(2, size * 0.025)}px solid ${C.ink}`,
-          borderRadius: size * 0.06,
-          transform: 'rotate(45deg)',
-          boxSizing: 'border-box',
-        }),
-        h('div', {
-          position: 'absolute',
-          top: size * 0.43,
-          left: size * 0.43,
-          width: size * 0.14,
-          height: size * 0.14,
-          borderRadius: size * 0.03,
-          backgroundColor: C.ink,
-          transform: 'rotate(45deg)',
-        }),
-      ])
-    }
-    case 'source': {
-      const gap = size * 0.06
-      const usable = size * 0.8
-      const start = size * 0.1
-      const cell = (usable - gap * 3) / 4
-      const cells: El[] = []
-      for (let row = 0; row < 4; row += 1) {
-        for (let col = 0; col < 4; col += 1) {
-          const index = row * 4 + col
-          const isSolid = index % 5 === 0 || row + col === 3
-          const style: StyleMap = {
-            position: 'absolute',
-            top: start + row * (cell + gap),
-            left: start + col * (cell + gap),
-            width: cell,
-            height: cell,
-            borderRadius: cell * 0.22,
-            boxSizing: 'border-box',
-          }
-          if (isSolid) style.backgroundColor = C.ink
-          else style.border = `1.5px solid ${C.border}`
-          cells.push(h('div', style))
-        }
-      }
-      return root(cells)
-    }
-  }
+const iconPngCache = new Map<ActionKind, string>()
+
+function iconPngDataUrl(kind: ActionKind): string {
+  const cached = iconPngCache.get(kind)
+  if (cached) return cached
+  const png = new Resvg(ICON_SVG[kind], { fitTo: { mode: 'width', value: 512 } }).render().asPng()
+  const dataUrl = `data:image/png;base64,${Buffer.from(png).toString('base64')}`
+  iconPngCache.set(kind, dataUrl)
+  return dataUrl
+}
+
+/**
+ * Familiar action icon inside a soft rounded tile: globe for a website,
+ * package for npm, code window for marketplace, GitHub mark for source.
+ */
+function actionIcon(kind: ActionKind, size: number): El {
+  const iconSize = Math.round(size * 0.52)
+  return h(
+    'div',
+    {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: size,
+      height: size,
+      flexShrink: 0,
+      borderRadius: Math.round(size * 0.26),
+      backgroundColor: C.soft,
+      border: `1px solid ${C.border}`,
+    },
+    image(iconPngDataUrl(kind), iconSize),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -386,7 +333,7 @@ function plateFooter({ left, right, paddingTop = 16 }: PlateFooterOptions): El {
   )
 }
 
-/** Middle row: left content column beside the geometric mark. */
+/** Middle row: left content column beside the action icon tile. */
 function plateBody(content: El, mark: El, gap: number): El {
   return h(
     'div',
@@ -472,7 +419,7 @@ function buildOgPlate(spec: OgSpec): El {
           spec.subtitle,
         ),
       ),
-      geometricMark(spec.mark, 176),
+      actionIcon(spec.mark, 176),
       40,
     ),
     plateFooter({
@@ -587,7 +534,7 @@ function buildCoverPlate(entry: Work, index: number): El {
             )
           : null,
       ),
-      geometricMark(entry.action.kind, 228),
+      actionIcon(entry.action.kind, 228),
       44,
     ),
     plateFooter({
