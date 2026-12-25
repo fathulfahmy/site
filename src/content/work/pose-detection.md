@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Testing a pose or movement idea usually means wiring up a model download, a webcam loop and overlay drawing before you can see anything useful. That setup is repeated for every prototype.
@@ -19,7 +17,7 @@ uv run python main.py
 
 The app opens a webcam window; press `q` to close it. Model files live under `models/`, and dependencies are declared in `pyproject.toml` (mediapipe, numpy and opencv-python).
 
-## Stack and implementation
+## How it's built
 
 `main.py` runs the camera capture loop and combines the MediaPipe person detector with the pose landmarker before drawing the skeleton overlay with OpenCV. Keeping the detector and landmarker separate helps the landmarks stay attached to the right person in the frame.
 

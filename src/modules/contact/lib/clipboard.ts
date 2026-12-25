@@ -1,23 +1,10 @@
-/**
- * Copy-to-clipboard with graceful degradation (spec §2.5):
- *
- * 1. Clipboard API (`navigator.clipboard.writeText`) when available and allowed.
- * 2. Legacy `document.execCommand('copy')` via a temporary off-screen textarea.
- * 3. Caller-provided `selectFallback` (select the visible email text) and a
- *    `manual` outcome so the UI can show "press Ctrl+C" instructions.
- *
- * The copy operation is injectable, so the fallback chain is unit-testable in
- * plain Node without a DOM.
- */
-
 export type CopyOutcome = 'copied' | 'manual'
 
 export interface CopyTextDeps {
-  /** Override the Clipboard API writer. */
   writeClipboard?: (text: string) => Promise<void>
-  /** Override the legacy copy path; return true when the text was copied. */
+
   legacyCopy?: (text: string) => boolean
-  /** Called when both copy paths fail so the visible text can be selected. */
+
   selectFallback?: (text: string) => void
 }
 
@@ -58,27 +45,29 @@ function defaultLegacyCopy(text: string): boolean {
   }
 }
 
-/**
- * Tries, in order: Clipboard API → legacy execCommand → manual selection.
- * Never rejects; resolves with `'copied'` or `'manual'`.
- */
+async function tryWriteClipboard(write: ClipboardWriter, text: string): Promise<boolean> {
+  try {
+    await write(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function tryLegacyCopy(copy: (text: string) => boolean, text: string): boolean {
+  try {
+    return copy(text)
+  } catch {
+    return false
+  }
+}
+
 export async function copyText(text: string, deps: CopyTextDeps = {}): Promise<CopyOutcome> {
   const writeClipboard = deps.writeClipboard ?? defaultClipboardWriter()
-  if (writeClipboard) {
-    try {
-      await writeClipboard(text)
-      return 'copied'
-    } catch {
-      // Permission denied, insecure context or unfocused document: fall through.
-    }
-  }
+  if (writeClipboard && (await tryWriteClipboard(writeClipboard, text))) return 'copied'
 
   const legacyCopy = deps.legacyCopy ?? defaultLegacyCopy
-  try {
-    if (legacyCopy(text)) return 'copied'
-  } catch {
-    // execCommand can throw in odd sandboxes: fall through to manual selection.
-  }
+  if (tryLegacyCopy(legacyCopy, text)) return 'copied'
 
   deps.selectFallback?.(text)
   return 'manual'

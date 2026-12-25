@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Learning UI patterns is easier when you can read a small, complete example instead of a framework's abstraction. Most component libraries are too large to see the whole picture at once.
@@ -19,11 +17,11 @@ npm run build-css
 
 That script runs the Tailwind CLI and writes `public/styles.css`; remove `--watch` if you want a one-off build.
 
-## Stack and implementation
+## How it's built
 
 Each mini project is plain HTML, CSS and JavaScript with no framework, kept in its own `public/<project>/` folder alongside its assets. Tailwind CSS is compiled with the Tailwind CLI configured in `tailwind.config.js`. The repo uses `.nojekyll` so GitHub Pages serves the files directly.
 
 ## Links
 
-- [Open website](https://fathulfahmy.github.io/js-mini-projects/)
+- [Browse the mini projects](https://fathulfahmy.github.io/js-mini-projects/)
 - [Source on GitHub](https://github.com/fathulfahmy/js-mini-projects)

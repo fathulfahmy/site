@@ -6,10 +6,6 @@ import { BioSpread } from './BioSpread'
 import { ExperienceTimeline } from './ExperienceTimeline'
 import { SkillsStrip } from './SkillsStrip'
 
-/**
- * About page (`/about`): clean header, portrait + bio spread, real experience
- * timeline, and a compact skills strip. Header and footer come from the root.
- */
 export function AboutPage() {
   const { title, lede } = aboutCopy
 
@@ -24,7 +20,8 @@ export function AboutPage() {
         }
         lede={lede}
       >
-        <p className="text-sm font-medium text-muted">
+        <p className="inline-flex items-center gap-2 text-sm font-medium text-muted">
+          <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
           {site.role} · {site.location}
         </p>
       </PageHeader>

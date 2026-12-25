@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Building firmware for a split keyboard normally means setting up the QMK toolchain and compiling per half. Not everyone wants to maintain a full build environment just to get a working Corne.
@@ -22,11 +20,11 @@ To edit the layout, load the desired JSON from `keymap/` into [config.qmk.fm](ht
 
 For Vial, each half has its own firmware file (`crkbd_rev1_vial-default-left.hex` and `-right.hex`); flash the correct side, then remap keys in the [Vial Desktop App](https://get.vial.today/download/) or [Vial Web](https://vial.rocks/). Do not flash the left file to the right half or vice versa.
 
-## Stack and implementation
+## How it's built
 
 The output is QMK and Vial firmware built for the CRKBD rev1 board, with QMK Configurator JSON keymaps kept alongside the compiled results.
 
 ## Links
 
-- [Read article](https://fathulfahmy.github.io/corne-keyboard/)
+- [Flash your Corne keyboard](https://fathulfahmy.github.io/corne-keyboard/)
 - [Source on GitHub](https://github.com/fathulfahmy/corne-keyboard)

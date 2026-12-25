@@ -10,18 +10,13 @@ import { cn } from '@/lib/cn'
 import { MOTION } from '@/lib/motion'
 import { buttonStyles } from '@/lib/styles'
 
-import { getFeaturedHomeWork, homeEntryCount } from '../lib/home-model'
+import { getFeaturedHomeWork } from '../lib/home-model'
 
-/**
- * Featured projects: a clean section heading with a short intro and a "See
- * all projects" pill, followed by the three featured entries in a three-column
- * card grid. Cards share WorkCard and reveal with a subtle 40ms stagger.
- */
 export function SelectedWork() {
   const featured = getFeaturedHomeWork()
 
   return (
-    <Section aria-labelledby="selected-work" className="bg-bg">
+    <Section aria-labelledby="selected-work" className="bg-bg pt-12 md:pt-16 lg:pt-20">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -40,17 +35,13 @@ export function SelectedWork() {
           </Link>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-7">
+        <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8 lg:mt-10 lg:grid-cols-3">
           {featured.map((item, index) => (
             <Reveal key={item.work.slug} delay={index * MOTION.list.stagger} className="h-full">
               <WorkCard work={item.work} className="h-full" />
             </Reveal>
           ))}
         </div>
-
-        <p className="mt-8 border-t border-border pt-5 text-sm text-muted">
-          A few projects I&rsquo;m proud of. See all {homeEntryCount} on the Work page.
-        </p>
       </Container>
     </Section>
   )

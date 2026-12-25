@@ -1,36 +1,30 @@
 import { site } from '../../../content/site.ts'
 import { type Work, getFeaturedWork, workCount } from '../../../content/work.ts'
 
-// Pure Home-page model (no React, no DOM). Kept free of `@/` aliases so
-// `node --test` can import it directly, like src/lib/seo-core.ts.
-
 export interface WordmarkLine {
   text: string
 }
 
 export interface HomeCta {
   label: string
-  /** Internal TanStack Router target. */
+
   to: '/work' | '/about'
   variant: 'primary' | 'secondary'
 }
 
 export interface HomeSplashModel {
-  /** Small muted eyebrow above the wordmark. */
   eyebrow: string
-  /** Display wordmark split into line-mask lines. */
+
   wordmark: WordmarkLine[]
   positioning: string
   ctas: HomeCta[]
 }
 
-/** Splits the display name into balanced wordmark lines. */
 export function wordmarkLines(name: string): WordmarkLine[] {
   const words = name.trim().split(/\s+/).filter(Boolean)
   return words.map((text) => ({ text }))
 }
 
-/** Splash copy and actions (spec §2.1, §5.1 #1). Editable via src/content/site.ts. */
 export const homeSplash: HomeSplashModel = {
   eyebrow: `${site.role} · ${site.location}`,
   wordmark: wordmarkLines(site.name),
@@ -45,10 +39,8 @@ export interface FeaturedHomeWork {
   work: Work
 }
 
-/** The three `featured: true` entries in registry order. */
 export function getFeaturedHomeWork(): FeaturedHomeWork[] {
   return getFeaturedWork().map((work) => ({ work }))
 }
 
-/** Total catalogue size, e.g. 25 — used in the "browse all" rail copy. */
 export const homeEntryCount = workCount

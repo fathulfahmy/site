@@ -1,15 +1,8 @@
-/**
- * Contact form model + pure validation helpers (spec §2.5, §5.6).
- *
- * Kept free of runtime imports so `node --test` can execute this file
- * directly via Node's TypeScript type stripping.
- */
-
 export interface ContactFormValues {
   email: string
   subject: string
   message: string
-  /** Hidden honeypot: real visitors never see or fill it; bots often do. */
+
   company: string
 }
 
@@ -17,7 +10,6 @@ export type ContactField = 'email' | 'subject' | 'message'
 
 export type ContactFieldErrors = Partial<Record<ContactField, string>>
 
-/** Only the three fields that are ever sent to EmailJS. */
 export interface ContactPayload {
   email: string
   subject: string
@@ -56,10 +48,6 @@ export const EMPTY_CONTACT_FORM: ContactFormValues = {
   company: '',
 }
 
-// Practical email format check: one @, a bounded local part, and a dotted
-// domain whose labels follow DNS rules (the final label is an alphabetic or
-// punycode TLD of at least two characters). Length bounds apply to the trimmed
-// value.
 const EMAIL_PATTERN =
   /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/
 const TLD_PATTERN = /^(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]{2,})$/i
@@ -78,7 +66,6 @@ export function isValidEmail(rawValue: string): boolean {
   return TLD_PATTERN.test(tld)
 }
 
-/** Returns an error message for one field, or `undefined` when it is valid. */
 export function validateContactField(field: ContactField, rawValue: string): string | undefined {
   const value = rawValue.trim()
 
@@ -112,7 +99,6 @@ export function validateContactField(field: ContactField, rawValue: string): str
   return undefined
 }
 
-/** Validates every visible field; returns errors keyed in field order. */
 export function validateContactForm(values: ContactFormValues): ContactFieldErrors {
   const errors: ContactFieldErrors = {}
   for (const field of CONTACT_FIELDS) {
@@ -122,20 +108,14 @@ export function validateContactForm(values: ContactFormValues): ContactFieldErro
   return errors
 }
 
-/** First invalid field in visual order, used to move focus on failed submit. */
 export function getFirstInvalidField(errors: ContactFieldErrors): ContactField | undefined {
   return CONTACT_FIELDS.find((field) => errors[field] !== undefined)
 }
 
-/**
- * A filled honeypot means a bot. The caller silently shows the normal success
- * state and never validates, sends, or loads EmailJS.
- */
 export function isHoneypotFilled(values: ContactFormValues): boolean {
   return values[CONTACT_HONEYPOT_FIELD].trim().length > 0
 }
 
-/** Trimmed values for the three allowed EmailJS template params. */
 export function toContactPayload(values: ContactFormValues): ContactPayload {
   return {
     email: values.email.trim(),
@@ -144,7 +124,6 @@ export function toContactPayload(values: ContactFormValues): ContactPayload {
   }
 }
 
-/** Trimmed character count used by the visible counters and limit checks. */
 export function contactCharCount(rawValue: string): number {
   return rawValue.trim().length
 }

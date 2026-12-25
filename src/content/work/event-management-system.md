@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Running an esports tournament means publishing events, collecting registrations and keeping track of participants. Doing that through forms and spreadsheets quickly gets messy.
@@ -20,7 +18,7 @@ php -S localhost:8000
 
 Then visit `http://localhost:8000/php/home/home.php`.
 
-## Stack and implementation
+## How it's built
 
 The application is plain PHP with MySQL on the server and HTML, CSS and JavaScript on the client. `php/` is split by feature (`event`, `participant`, `registration`, `profile`, `signin`, `signout`, `navbar`, `home`), with styles in `css/`, scripts in `js/`, images in `assets/` and admin/user screenshots in `docs/`.
 

@@ -36,15 +36,6 @@ export interface DirectEmailProps {
   values: ContactFormValues
 }
 
-/**
- * Always-visible direct email fallback (spec §2.5), rendered in SSR HTML and
- * usable without JavaScript:
- * - plaintext address (selectable)
- * - copy button with "Copy" → "Copied" label morph + polite live feedback,
- *   falling back to execCommand and then selecting the text for manual copy
- * - mailto: link whose subject/body update live from the form values above
- * - social links ("Elsewhere")
- */
 export function DirectEmail({ values }: DirectEmailProps) {
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const emailRef = useRef<HTMLParagraphElement>(null)
@@ -82,11 +73,11 @@ export function DirectEmail({ values }: DirectEmailProps) {
   }
 
   return (
-    <div className="rounded-panel border border-border bg-surface p-5 sm:p-8 md:p-10">
-      <p className="text-sm font-semibold text-muted">Email</p>
+    <div className="rounded-2xl border border-border bg-bg p-5 shadow-[0_6px_20px_rgb(0_0_0/0.06)] sm:p-8 md:p-10">
+      <p className="text-sm font-semibold text-muted">Email address</p>
       <p
         ref={emailRef}
-        className="mt-3 text-[clamp(1.3rem,3.4vw,2rem)] leading-tight font-semibold tracking-[-0.02em] break-words text-text select-all"
+        className="mt-2 text-[clamp(1.3rem,3.2vw,1.875rem)] leading-tight font-bold tracking-[-0.02em] break-words text-text select-all"
       >
         {site.email}
       </p>
@@ -129,16 +120,15 @@ export function DirectEmail({ values }: DirectEmailProps) {
 
       <p className="mt-3 max-w-prose border-t border-border pt-5 text-[0.9rem] leading-relaxed text-muted">
         This opens your email app with the subject and message from the form above already filled
-        in, or starts a fresh email if they&rsquo;re empty. If an app cuts off a long link, copy the
-        address above and paste it into a new message.
+        in. If an app cuts off a long link, copy the address and paste it into a new message.
       </p>
 
-      <div className="mt-8 border-t border-border pt-6">
-        <h3 className="text-sm font-semibold text-muted">Find me online</h3>
+      <div className="mt-7 border-t border-border pt-6">
+        <h3 className="text-sm font-bold text-text">Find me online</h3>
         <ul className="mt-2 flex flex-wrap items-center gap-x-8">
           {socialLinks.map((link) => (
             <li key={link.href}>
-              <ExternalLink href={link.href} className="min-h-11 text-[0.95rem]">
+              <ExternalLink href={link.href} className="min-h-11 text-sm">
                 {link.label}
               </ExternalLink>
             </li>

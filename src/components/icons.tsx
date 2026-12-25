@@ -27,7 +27,6 @@ export function ArrowRightIcon(props: IconProps) {
   )
 }
 
-/** External-link glyph: box with an arrow leaving the top-right corner. */
 export function ArrowUpRightIcon(props: IconProps) {
   return (
     <svg {...iconDefaults(props)}>
@@ -97,7 +96,6 @@ export function CopyIcon(props: IconProps) {
   )
 }
 
-/** Envelope glyph for the mailto action. Decorative (aria-hidden). */
 export function MailIcon(props: IconProps) {
   return (
     <svg {...iconDefaults(props)}>
@@ -107,7 +105,6 @@ export function MailIcon(props: IconProps) {
   )
 }
 
-/** Alert glyph for inline error/error-summary panels. Decorative (aria-hidden). */
 export function AlertIcon(props: IconProps) {
   return (
     <svg {...iconDefaults(props)}>

@@ -8,10 +8,6 @@ import { type ContactFormValues, EMPTY_CONTACT_FORM } from '../lib/validation.ts
 import { ContactForm } from './ContactForm'
 import { DirectEmail } from './DirectEmail'
 
-/**
- * `/contact` page body: clean header → form → always-visible direct email
- * block. Form values are owned here so the mailto link updates live.
- */
 export function ContactPage() {
   const [values, setValues] = useState<ContactFormValues>(() => ({ ...EMPTY_CONTACT_FORM }))
 
@@ -23,7 +19,7 @@ export function ContactPage() {
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 id="contact-form-heading" className="text-h2 font-semibold text-text">
+              <h2 id="contact-form-heading" className="text-h2 font-bold text-text">
                 Send a message
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
@@ -38,15 +34,15 @@ export function ContactPage() {
         </Container>
       </Section>
 
-      <Section aria-labelledby="direct-email-heading" className="border-t border-border">
+      <Section aria-labelledby="direct-email-heading" className="border-t border-border bg-surface">
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <h2 id="direct-email-heading" className="text-h2 font-semibold text-text">
+              <h2 id="direct-email-heading" className="text-h2 font-bold text-text">
                 Email me directly
               </h2>
               <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                Always here, even if the form can&rsquo;t send.
+                Always available, even if the form isn&rsquo;t working.
               </p>
             </div>
             <div className="lg:col-span-8">

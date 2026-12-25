@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 A productive Linux desktop is a pile of small configs — window manager, terminal, shell, status bar, compositor, launcher, notifications — and keeping them consistent across machines takes effort.
@@ -20,11 +18,11 @@ cp ~/dotfiles-linux/.zshrc ~/dotfiles-linux/.xinitrc ~/dotfiles-linux/.Xresource
 
 Review the files and back up your existing configuration first — the `.config` folder contains `alacritty`, `dunst`, `i3`, `lvim`, `nvim`, `rofi`, `picom.conf` and `starship.toml`, while `etc/` holds LightDM, udev and X11 files. The README links to per-topic guide pages for the i3, XFCE and terminal setups.
 
-## Stack and implementation
+## How it's built
 
 Everything is plain configuration: Lua and Vim Script for Neovim/LunarVim, shell scripts for session startup, and declarative config files for the X11 tools. Screenshots live under `assets/`.
 
 ## Links
 
-- [Read article](https://fathulfahmy.github.io/dotfiles-linux/)
+- [Browse the Linux dotfiles](https://fathulfahmy.github.io/dotfiles-linux/)
 - [Source on GitHub](https://github.com/fathulfahmy/dotfiles-linux)

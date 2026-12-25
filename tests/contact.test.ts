@@ -94,7 +94,7 @@ describe('contact validation: email', () => {
     const longEmail = `${longLocal}@${longDomain}`
     assert.ok(longEmail.length > CONTACT_LIMITS.emailMax)
     assert.equal(isValidEmail(longEmail), false)
-    // Same shape just under the limit is accepted.
+
     const shortLocal = 'a'.repeat(64)
     const shortDomain = `${'b'.repeat(60)}.${'b'.repeat(60)}.${'b'.repeat(50)}.com`
     assert.ok(`${shortLocal}@${shortDomain}`.length <= CONTACT_LIMITS.emailMax)

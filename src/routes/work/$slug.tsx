@@ -11,14 +11,6 @@ import {
   workOgImagePath,
 } from '@/modules/work/detail'
 
-/**
- * Work detail route `/work/$slug` (spec sections 2.3, 5.1 item 8, 6).
- *
- * The loader resolves the slug against the content registry; unknown slugs
- * throw `notFound()` so the root route's shared 404 page renders (with a 404
- * status on the server). `head()` builds the spec section 6 title, description,
- * canonical, OG/Twitter tags (og:type=article) and factual JSON-LD.
- */
 export const Route = createFileRoute('/work/$slug')({
   loader: ({ params }) => {
     const work = getWorkBySlug(params.slug)

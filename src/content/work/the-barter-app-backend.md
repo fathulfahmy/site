@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 A barter marketplace needs more than a mobile front end: accounts, service listings, transactions, invoices, reviews and safety reports all need a trustworthy backend and a way for moderators to manage them.
@@ -21,7 +19,7 @@ php artisan serve
 
 The API is served under `/api`, and the Filament admin panel is available at `/admin`.
 
-## Stack and implementation
+## How it's built
 
 It is a Laravel 11 application using Laravel Sanctum for API tokens, Filament 3 with a media library plugin for administration, Stripe's PHP SDK for payments and Stream Chat for messaging integration. User reports, account suspension, activity logging and media uploads cover trust and safety. Feature tests live under `tests/`.
 

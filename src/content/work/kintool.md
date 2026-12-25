@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Kintone customization scripts often end up repeating the same boilerplate: wrapping REST calls, building DOM widgets by hand, and wiring event handlers. Sharing that code across apps is awkward when customization is uploaded as a single JavaScript file.
@@ -14,7 +12,7 @@ For Kintone itself, download `kintool.iife.min.js` from GitHub Releases, upload 
 
 Call `await kintool.init()` before using the API; it detects whether Kintone is running on desktop or mobile. From there you can call REST helpers such as `kintool.api.record.getRecords(...)` and `kintool.api.record.updateRecord(...)`, mount UI components like `kintool.ui.Dropdown` and `kintool.ui.Button` into space elements, and register events through `kintool.events.on(...)` and `off(...)`.
 
-## Stack and implementation
+## How it's built
 
 The library is written in JavaScript and bundled with Rollup, with a Husky hook and ESLint/Prettier setup for development. The README documents the API, UI components and configuration options.
 

@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 A failing PC usually needs more than one tool: a rescue environment, a disk-imaging utility, a network installer, and clean OS installers. Carrying a stack of USB drives for each of them is slow and easy to get wrong.
@@ -20,11 +18,11 @@ You need a USB drive of at least 32 GB; 64 GB is recommended if you want every p
 
 The drive still works as an ordinary USB drive, so files can be added or removed at any time, and the Ventoy install can be removed by formatting the drive.
 
-## Stack and implementation
+## How it's built
 
 The repository is a single curated Markdown guide: `README.md` lists each open-source and closed-source tool with a short description and download link, followed by community picks and alternatives.
 
 ## Links
 
-- [Read article](https://fathulfahmy.github.io/aio-usb-drive/)
+- [Build your rescue USB](https://fathulfahmy.github.io/aio-usb-drive/)
 - [Source on GitHub](https://github.com/fathulfahmy/aio-usb-drive)

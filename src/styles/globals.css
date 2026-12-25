@@ -1,103 +1,96 @@
-/* Self-hosted font, bundled by Vite from Fontsource. */
-@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/figtree/index.css';
 
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-/* Theme is driven by the `dark` class on <html> (set before paint). */
 @custom-variant dark (&:where(.dark, .dark *));
-/* `js` is added to <html> by the inline bootstrap script; used only to swap
-   the no-JS mobile nav fallback for the Menu disclosure button. */
+
 @custom-variant js (&:where(.js, .js *));
 
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* 4px spacing base (Tailwind's default numeric scale: 1 = 4px). */
   --spacing: 0.25rem;
 
-  /* Fluid type scale — modern sans display with tight display tracking. */
-  --text-display: clamp(3.25rem, 8.5vw, 7.25rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.045em;
+  --text-display: clamp(3.25rem, 7.5vw, 5.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
 
-  --text-h1: clamp(2.5rem, 5.5vw, 4.5rem);
-  --text-h1--line-height: 1.02;
-  --text-h1--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 4.4vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
 
-  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2: clamp(1.625rem, 2.5vw, 2.125rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
 
-  --text-h3: clamp(1.1875rem, 1vw + 0.95rem, 1.5rem);
-  --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.015em;
+  --text-h3: clamp(1.125rem, 0.5vw + 1rem, 1.25rem);
+  --text-h3--line-height: 1.35;
+  --text-h3--letter-spacing: -0.01em;
 
-  --text-lede: clamp(1.125rem, 0.9vw + 0.95rem, 1.375rem);
+  --text-lede: clamp(1.125rem, 0.6vw + 1rem, 1.25rem);
   --text-lede--line-height: 1.5;
 
-  --text-body: clamp(1rem, 0.25vw + 0.95rem, 1.0625rem);
+  --text-body: 1rem;
   --text-body--line-height: 1.6;
 
-  /* Radii: approachable rounded cards and full pills. */
-  --radius-card: 20px;
-  --radius-panel: 28px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
   --radius-pill: 9999px;
 
-  /* ~72rem content column. */
-  --container-site: 72rem;
+  --container-site: 70rem;
 
-  /* Generous, fluid section rhythm. */
-  --spacing-section: 4.5rem;
-  --spacing-section-md: 6.5rem;
-  --spacing-section-lg: 8.5rem;
+  --spacing-section: 4rem;
+  --spacing-section-md: 5.5rem;
+  --spacing-section-lg: 6.5rem;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
- * Monochrome palette built from Tailwind's black/white/zinc shades.
- * Raw values live on :root / .dark so one class swaps every utility.
- *  - bg / surface / surface-2: page, soft panels and subtle wells
- *  - text / muted: primary and secondary copy (AA contrast on bg and surface)
- *  - border / border-strong: hairlines and control boundaries
- *  - danger / success: monochrome form feedback (icon + copy carry the meaning)
- *  - ring: visible focus indicator
- */
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --surface: #fafafa;
-  --surface-2: #f4f4f5;
-  --text: #18181b;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --danger-border: #18181b;
-  --danger-surface: #fafafa;
-  --danger-text: #18181b;
-  --success-border: #18181b;
-  --success-surface: #18181b;
-  --success-text: #ffffff;
-  --ring: #18181b;
+  --surface: #f7f7f7;
+  --surface-2: #ebebeb;
+  --text: #222222;
+  --muted: #6a6a6a;
+  --border: #dddddd;
+  --border-strong: #8f8f8f;
+  --accent: #0b5cd5;
+  --accent-hover: #0847a6;
+  --accent-soft: #eef5ff;
+  --on-accent: #ffffff;
+  --brand: #1473e6;
+  --danger-border: #c13515;
+  --danger-surface: #fff4f2;
+  --danger-text: #a61b0f;
+  --success-border: #008a05;
+  --success-surface: #f0faf0;
+  --success-text: #006b04;
+  --ring: #1473e6;
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --surface: #171717;
-  --surface-2: #262626;
-  --text: #fafafa;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --danger-border: #fafafa;
-  --danger-surface: #171717;
-  --danger-text: #fafafa;
-  --success-border: #fafafa;
-  --success-surface: #fafafa;
-  --success-text: #0a0a0a;
-  --ring: #fafafa;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-2: #2a2a2a;
+  --text: #f7f7f7;
+  --muted: #a3a3a3;
+  --border: #333333;
+  --border-strong: #6b6b6b;
+  --accent: #7aa7ff;
+  --accent-hover: #a3c4ff;
+  --accent-soft: #13233f;
+  --on-accent: #ffffff;
+  --brand: #5b9bff;
+  --danger-border: #ff8a75;
+  --danger-surface: #2b1714;
+  --danger-text: #ffb4a3;
+  --success-border: #4ec45a;
+  --success-surface: #102414;
+  --success-text: #9be3a1;
+  --ring: #7aa7ff;
 }
 
 @theme inline {
@@ -108,6 +101,11 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
   --color-danger-border: var(--danger-border);
   --color-danger-surface: var(--danger-surface);
   --color-danger-text: var(--danger-text);
@@ -162,23 +160,20 @@
   }
 
   ::selection {
-    background-color: var(--color-text);
-    color: var(--color-bg);
+    background-color: var(--accent);
+    color: var(--on-accent);
   }
 
-  /* Visible 2px focus ring with 2px offset on every interactive control. */
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
-  /* Skip link target: programmatic focus only, no giant ring around <main>. */
   #main:focus,
   #main:focus-visible {
     outline: none;
   }
 
-  /* Native controls follow the theme. */
   input,
   textarea,
   select {
@@ -188,7 +183,18 @@
 }
 
 @layer components {
-  /* Underline slides in on hover/focus; instant under prefers-reduced-motion. */
+  .brand-gradient {
+    background-image: linear-gradient(90deg, #1473e6 0%, #0b63e5 50%, #0a58ca 100%);
+  }
+
+  .hero-wash {
+    background-image: radial-gradient(
+      60% 70% at 100% 0%,
+      var(--color-accent-soft) 0%,
+      transparent 70%
+    );
+  }
+
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
@@ -240,22 +246,16 @@
     }
   }
 
-  /*
-   * Work card: the title link is stretched over the whole card (::after
-   * inset-0). When that overlay link receives keyboard focus, ring the card
-   * itself so the focus indicator matches the clickable area.
-   */
   .work-card:has(.work-card-link:focus-visible) {
-    border-color: var(--color-border-strong);
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
+    border-radius: 1rem;
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
   }
 
   .work-card-link:focus-visible {
     outline: none;
   }
 
-  /* Copy-label morph: e.g. "Copy" → "Copied" in Contact. */
   .label-morph {
     animation: label-morph-in var(--motion-copy-ms, 200ms) var(--ease-out-soft);
   }
@@ -278,21 +278,17 @@
   }
 }
 
-/*
- * Tailwind Typography (`prose`) wired to semantic tokens. Body column stays
- * ≤ 65ch. Unlayered so it wins over the plugin's utilities-layer defaults.
- */
 .prose {
   --tw-prose-body: var(--color-text);
   --tw-prose-headings: var(--color-text);
   --tw-prose-lead: var(--color-muted);
-  --tw-prose-links: var(--color-text);
+  --tw-prose-links: var(--color-accent);
   --tw-prose-bold: var(--color-text);
   --tw-prose-counters: var(--color-muted);
-  --tw-prose-bullets: var(--color-text);
+  --tw-prose-bullets: var(--color-muted);
   --tw-prose-hr: var(--color-border);
   --tw-prose-quotes: var(--color-text);
-  --tw-prose-quote-borders: var(--color-text);
+  --tw-prose-quote-borders: var(--color-accent);
   --tw-prose-captions: var(--color-muted);
   --tw-prose-code: var(--color-text);
   --tw-prose-pre-code: var(--color-text);
@@ -306,31 +302,31 @@
 
 .prose :where(h2, h3, h4) {
   font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
 .prose :where(h2) {
-  font-size: var(--text-h2);
-  line-height: 1.1;
-}
-
-.prose :where(h3) {
-  font-size: var(--text-h3);
+  font-size: clamp(1.5rem, 1.25vw + 1.15rem, 1.75rem);
   line-height: 1.25;
 }
 
+.prose :where(h3) {
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
 .prose :where(a) {
-  font-weight: 500;
-  color: var(--color-text);
-  text-decoration-color: var(--color-border-strong);
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 .prose :where(a):hover {
-  text-decoration-color: var(--color-text);
+  color: var(--color-accent-hover);
 }
 
 .prose :where(code):not(:where(pre code)) {
@@ -339,7 +335,7 @@
   padding: 0.15em 0.4em;
   font-family: var(--font-sans);
   font-size: 0.875em;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -358,7 +354,7 @@
 }
 
 .prose :where(blockquote) {
-  border-left: 2px solid var(--color-text);
+  border-left: 3px solid var(--color-accent);
   font-family: var(--font-sans);
   font-size: 1.125em;
   font-style: normal;
@@ -377,10 +373,9 @@
 
 .prose :where(th) {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .prose :where(hr) {

@@ -1,6 +1,6 @@
 # Site
 
-Personal portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia. Built with TanStack Start (React 19), Tailwind CSS v4 and a monochrome, Airbnb-inspired design system, statically prerendered and deployed to Cloudflare Workers.
+Personal portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia. Built with TanStack Start (React 19), Tailwind CSS v4 and an Airbnb-inspired design system (Figtree type, soft rounded cards and controls, white and warm grey surfaces, blue accent), statically prerendered and deployed to Cloudflare Workers.
 
 ## Requirements
 
@@ -62,12 +62,12 @@ Rebuild without `SITE_URL` (or with the real origin) before deploying; `dist/` i
 
 ## Build-time images (`scripts/generate-og.ts`)
 
-All share images, covers and the portrait are rendered deterministically from one monochrome design system — white and zinc surfaces, black ink, Geist sans typography and simple familiar action icons in soft rounded tiles — using `satori` → `@resvg/resvg-js` → PNG. The portrait PNG is converted to JPEG with `sharp` (a devDependency used only by this build script). Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
+All share images, covers and the portrait are rendered deterministically from one Airbnb-inspired design system — white and warm grey surfaces, near-black ink, blue accents, Figtree sans typography and simple familiar action icons in soft blue tiles — using `satori` → `@resvg/resvg-js` → PNG. The portrait PNG is converted to JPEG with `sharp` (a devDependency used only by this build script). Fonts are the real Fontsource files in `node_modules`; nothing is fetched at build time and no system fonts are used.
 
 | Output                                                       | Size             | Notes                                                                                                                                                                                         |
 | ------------------------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `public/og/home.png`, `work.png`, `about.png`, `contact.png` | 1200×630         | Share cards for the static pages.                                                                                                                                                             |
-| `public/og/work-<slug>.png`                                  | 1200×630         | Share card per work entry (25), with kind, catalogue number and path-only URL line.                                                                                                           |
+| `public/og/work-<slug>.png`                                  | 1200×630         | Share card per work entry (25), with kind and path-only URL line.                                                                                                                             |
 | `public/images/work/<slug>.png`                              | 1200×750 (16:10) | Typographic placeholder covers: title, kind + language and action icon by kind (website = globe, npm = package, marketplace = code window, source = GitHub mark); no header or footer chrome. |
 | `public/images/me.jpg`                                       | 800×1000 (4:5)   | Committed portrait photo (hand-placed; falls back to the "FF" monogram placeholder when missing).                                                                                             |
 | `public/favicon.svg`                                         | SVG              | Hand-written "FF" monogram tile, committed.                                                                                                                                                   |
@@ -96,7 +96,7 @@ src/
   routes/              # TanStack Start file routes (thin: head, loader, component)
   components/          # shared UI + icons
   content/             # site.ts, experience.ts, work.ts, work/*.md
-  styles/globals.css   # Tailwind import, @theme tokens, base styles
+  styles/globals.css   # Tailwind import, @theme tokens, Airbnb palette, base styles
   modules/             # feature modules: home, work, about, contact, not-found
     about/             # components/ + constants/content.ts (About copy + metadata)
     contact/           # components/ + lib/ (clipboard, emailjs, mailto, validation)

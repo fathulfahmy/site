@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Face recognition demos often rely on a single model and a fixed setup. In practice you want to detect people in the frame first, crop each face, then choose the recognition engine that fits your data.
@@ -19,7 +17,7 @@ uv run python app/main.py
 
 The app opens a webcam window with the recognition overlay; press `q` to close it.
 
-## Stack and implementation
+## How it's built
 
 The project is managed with uv and requires Python 3.12 or newer. `app/main.py` runs the camera loop, `app/services/` holds the `face_recognition` and DeepFace service implementations, and dependencies are declared in `pyproject.toml`. A pre-commit configuration and a screenshot under `docs/` are included.
 

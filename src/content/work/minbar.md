@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 GlazeWM handles tiling on Windows, but its default Zebar setup is not a slim top bar. Building and packaging a small widget pack from scratch means learning the zpack format first.
@@ -14,7 +12,7 @@ Minbar is a minimal Zebar widget pack for GlazeWM that renders a single compact 
 2. Add this repository as a Zebar widget pack, or copy `zpack.json`, `default.html` and `styles.css` into your Zebar widgets folder.
 3. Start GlazeWM and Zebar so the top bar can connect to the GlazeWM provider.
 
-## Stack and implementation
+## How it's built
 
 The widget is plain HTML, CSS and JavaScript served by Zebar as a static zpack. `zpack.json` declares one non-resizable, non-transparent widget named `default` and includes the HTML and CSS files; the bar sizes itself to a single 20px row.
 

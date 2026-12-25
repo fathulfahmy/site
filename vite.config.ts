@@ -11,14 +11,6 @@ import { workEntries } from './src/content/work.ts'
 import { normalizeOrigin } from './src/lib/absolute-url.ts'
 import { buildRobotsTxt, normalizeSitemapXml } from './src/lib/discovery.ts'
 
-/**
- * Writes the deployed discovery files after TanStack Start has prerendered and
- * emitted its sitemap:
- * - sitemap.xml is normalised to canonical, unique `<loc>` URLs (no `/work/`
- *   duplicate alongside `/work`).
- * - robots.txt points at the absolute sitemap URL for the configured origin
- *   (the static public/robots.txt only carries the allow rules).
- */
 function discoveryFilesPlugin(siteUrl: string): Plugin {
   return {
     name: 'portfolio:discovery-files',
@@ -47,11 +39,6 @@ const LOCAL_SITE_URL = 'http://localhost:3000'
 const PRODUCTION_SITE_URL = 'https://fathulfahmy.com'
 
 export default defineConfig(({ command, mode }) => {
-  // `loadEnv(..., '')` reads shell env plus .env / .env.local (shell wins).
-  // Build-time origin. It drives the sitemap/robots host and the client/SSR
-  // value of `import.meta.env.SITE_URL` (canonical URLs, absolute OG image
-  // URLs, JSON-LD). An explicit `SITE_URL` (shell or `.env.local`) wins; when
-  // unset, local dev uses localhost and production builds use the live domain.
   const env = loadEnv(mode, process.cwd(), '')
   const configuredSiteUrl = (process.env.SITE_URL ?? env.SITE_URL)?.trim()
   const siteUrl = configuredSiteUrl
@@ -72,8 +59,7 @@ export default defineConfig(({ command, mode }) => {
           crawlLinks: true,
           failOnError: true,
         },
-        // Every work detail URL is prerendered deterministically from the content registry;
-        // `/`, `/work`, `/about` and `/contact` are auto-discovered from the file routes.
+
         pages: workEntries.map((entry) => ({
           path: `/work/${entry.slug}`,
           prerender: { enabled: true, outputPath: `/work/${entry.slug}/index.html` },

@@ -28,7 +28,6 @@ export default defineConfig([
     },
   },
   {
-    // Build scripts and the Vite config run in Node, not the browser.
     files: ['scripts/**/*.ts', 'vite.config.ts'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },

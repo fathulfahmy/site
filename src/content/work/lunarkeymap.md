@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 VS Code is not Vim, but many developers want a LunarVim-style, keyboard-driven workflow inside it without rebuilding their keybindings from scratch. Remembering which command sits behind each shortcut is half the battle.
@@ -14,7 +12,7 @@ Install the extension from the [Visual Studio Marketplace](https://marketplace.v
 
 The README includes the full keybinding tables. Both the default settings and the leader shortcut can be changed in configuration, and the extension ships with a changelog and contribution guide.
 
-## Stack and implementation
+## How it's built
 
 It is a VS Code extension: the extension manifest and the full Which Key binding trees live in `package.json`, demo GIFs for each keybinding group sit under `docs/`, and release history is kept in `CHANGELOG.md`.
 

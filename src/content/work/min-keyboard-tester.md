@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 When a key stops responding, or you are testing a new or compact keyboard, it helps to see exactly which keys the browser registers. Full diagnostic suites are overkill for a quick check.
@@ -20,11 +18,11 @@ python -m http.server 8000
 
 The feature toggles in the interface switch timeout highlighting, key sounds and dark mode on or off.
 
-## Stack and implementation
+## How it's built
 
 The app is plain HTML, CSS and JavaScript with jQuery, shipped as a static site (`index.html`, `index.js`, `style.css`) hosted on GitHub Pages with `.nojekyll`. Screenshots live under `docs/`.
 
 ## Links
 
-- [Open website](https://fathulfahmy.github.io/min-keyboard-tester/)
+- [Test your keyboard](https://fathulfahmy.github.io/min-keyboard-tester/)
 - [Source on GitHub](https://github.com/fathulfahmy/min-keyboard-tester)

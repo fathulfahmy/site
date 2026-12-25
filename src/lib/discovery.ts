@@ -1,20 +1,8 @@
 import { joinOrigin } from './absolute-url.ts'
 
-/**
- * Build-time discovery file helpers (sitemap.xml + robots.txt).
- *
- * TanStack Start writes sitemap.xml from every page path it knows about,
- * including both `/work/` (index route discovery) and `/work` (canonical
- * crawled link). Canonical URLs are slash-less (except root), so the build
- * normalises and dedupes the `<loc>` entries and writes an absolute sitemap
- * URL into the deployed robots.txt. Both helpers are pure so they can be
- * unit-tested directly with Node's test runner.
- */
-
 const URL_BLOCK = /[ \t]*<url>[\s\S]*?<\/url>\r?\n?/g
 const LOC_TAG = /<loc>([\s\S]*?)<\/loc>/
 
-/** Canonicalises one sitemap `<loc>`: root keeps its slash, other paths drop trailing slashes. */
 export function canonicalizeLoc(loc: string): string {
   const trimmed = loc.trim()
   try {
@@ -29,10 +17,6 @@ export function canonicalizeLoc(loc: string): string {
   }
 }
 
-/**
- * Rewrites trailing-slash paths to their canonical form and removes duplicate
- * `<url>` blocks (first occurrence wins). Non-URL content is preserved.
- */
 export function normalizeSitemapXml(xml: string): string {
   const seen = new Set<string>()
   const normalised = xml.replace(URL_BLOCK, (block) => {
@@ -46,7 +30,6 @@ export function normalizeSitemapXml(xml: string): string {
   return normalised.replace(/\r?\n/g, '\n')
 }
 
-/** Crawler rules for the deployed origin, with an absolute sitemap URL. */
 export function buildRobotsTxt(origin: string): string {
   return `User-agent: *\nAllow: /\n\nSitemap: ${joinOrigin(origin, '/sitemap.xml')}\n`
 }

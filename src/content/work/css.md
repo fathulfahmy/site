@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Catppuccin palettes are published in several formats, but a plain CSS project wants ready-to-link stylesheets with variables it can use immediately, without a build step or a theme generator.
@@ -18,7 +16,7 @@ Link a flavor stylesheet in your HTML:
 
 To preview the included examples locally, run `npx serve .` and open the printed URL. The root `index.html` links the flavors together, with a small 404 page alongside it.
 
-## Stack and implementation
+## How it's built
 
 The stylesheets and example pages are generated with Whiskers: Tera templates in `templates/` (`css.tera`, `examples-css.tera`, `examples-html.tera`) are rendered by the `justfile` recipes, keeping all four flavors in sync with the palette. Previews live under `assets/`.
 

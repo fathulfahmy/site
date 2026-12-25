@@ -11,28 +11,18 @@ export interface ExternalLinkProps extends Omit<
 > {
   href: string
   children: ReactNode
-  /**
-   * Pill button style (`primary` | `secondary` | `ghost`) or the default
-   * `inline` underlined text link.
-   */
+
   variant?: ButtonVariant | 'inline'
-  /** Button size, ignored for the inline variant. */
+
   size?: ButtonSize
-  /** Show the visual external-link icon. Default true. */
+
   icon?: boolean
-  /** Add the visually-hidden "(opens in new tab)" cue. Default true. */
+
   cue?: boolean
-  /** Nudge the icon on hover/focus of its parent link or `.group`. Default true. */
+
   nudge?: boolean
 }
 
-/**
- * The one way to render an external link on the site:
- * - `target="_blank"` + `rel="noopener noreferrer"`
- * - visual external-link icon
- * - visually-hidden "(opens in new tab)" text for screen readers
- * - optional pill button styling via `variant`
- */
 export function ExternalLink({
   href,
   children,

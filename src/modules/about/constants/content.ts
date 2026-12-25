@@ -1,5 +1,3 @@
-// About page copy and route metadata. Everything marked REVIEW(copy) is a
-// first draft that Fathul can edit freely without touching component code.
 import { siteTitles } from '../../../content/site.ts'
 
 export const aboutMeta = {
@@ -10,10 +8,9 @@ export const aboutMeta = {
 } as const
 
 export const aboutCopy = {
-  // H1 rendered from explicit parts (see AboutPage).
   title: { lead: 'Ab', accent: 'out' },
-  // REVIEW(copy) TODO(placeholder): one-line lede under the H1.
-  lede: 'A little more about me. Where I’ve worked, what I build, and the tools I reach for every day.',
+
+  lede: "A little more about me, where I've worked, what I build, and the tools I reach for every day.",
   sections: {
     profile: 'A little about me',
     experience: "Where I've worked",
@@ -21,11 +18,10 @@ export const aboutCopy = {
   },
   figure: {
     index: 'Fig. 01',
-    // REVIEW(copy) TODO(placeholder): caption under the portrait plate.
+
     caption: 'Fathul Fahmy, Malaysia',
   },
-  // Real portrait photo committed at public/images/me.jpg (800×1000, 4:5).
-  // The alt text describes the portrait and stays meaningful when swapped.
+
   portrait: {
     src: '/images/me.jpg',
     width: 800,

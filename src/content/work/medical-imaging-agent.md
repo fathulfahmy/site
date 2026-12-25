@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Sending medical images to a cloud model raises privacy questions and requires an API budget. For a prototype, it is useful to run a small analysis service entirely against a local model.
@@ -19,7 +17,7 @@ docker compose up --build
 
 Send a `POST` request to `http://localhost:8000/api/v1/medical_imaging` with one or more `images` files and optional `text`. The model and other settings are configured through environment variables.
 
-## Stack and implementation
+## How it's built
 
 The backend lives in `backend/` as a Python project managed with uv, using FastAPI for the API, LangChain with structured output for the model call, and Docker Compose for local runs. The app package is under `backend/app/`.
 

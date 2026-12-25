@@ -1,11 +1,8 @@
-// Real experience timeline (spec section 2.4) and skills groups transcribed
-// from the public GitHub profile README (C:\dev\fathulfahmy).
-
 export interface ExperienceEntry {
   role: string
   organisation: string
   period: string
-  /** Optional one-line factual description; intentionally omitted where no public source exists. */
+
   description?: string
 }
 
@@ -38,7 +35,6 @@ export const experienceEntries: ExperienceEntry[] = [
   },
 ]
 
-// Exact technology lists from the profile README "Tech Stack" table.
 export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',

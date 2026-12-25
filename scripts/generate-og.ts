@@ -1,24 +1,3 @@
-// Build-time visual asset generator for the monochrome Airbnb-style design.
-//
-// Renders every image from one shared system (white / zinc surfaces, black ink,
-// Geist sans type, simple familiar action icons) using satori -> SVG ->
-// @resvg/resvg-js -> PNG. Fonts are real Fontsource files from node_modules;
-// nothing is fetched at build time and no system fonts are used.
-//
-// Outputs:
-//   public/og/{home,work,about,contact,work-<slug>}.png   1200x630  share cards (always regenerated)
-//   public/images/work/<slug>.png                          1200x750  typographic placeholder covers
-//   public/images/me.jpg                                   800x1000  placeholder portrait
-//
-// Placeholder policy (spec section 3.4):
-//   - Covers and the portrait are placeholders marked TODO(placeholder) below. The portrait is
-//     committed; covers are git-ignored and rebuilt on demand.
-//   - Replacing public/images/work/<slug>.png or public/images/me.jpg with a real asset is
-//     preserved across builds: a swappable file is only regenerated when it is missing, when it
-//     still matches the hash of the last file this script generated, or when `--force` / OG_FORCE=1
-//     is passed. `pnpm og -- --force` rewrites everything.
-//
-// Runs with Node's native TypeScript type stripping: erasable syntax only, no enums/namespaces.
 import { Resvg } from '@resvg/resvg-js'
 import { createHash } from 'node:crypto'
 import {
@@ -36,7 +15,7 @@ import satori, { type Font } from 'satori'
 import sharp from 'sharp'
 
 import { site, staticOgCopy } from '../src/content/site.ts'
-import { type ActionKind, type Work, formatWorkNumber, workEntries } from '../src/content/work.ts'
+import { type ActionKind, type Work, workEntries } from '../src/content/work.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PUBLIC_DIR = path.join(ROOT, 'public')
@@ -52,36 +31,35 @@ const COVER_HEIGHT = 750
 const PORTRAIT_WIDTH = 800
 const PORTRAIT_HEIGHT = 1000
 
-// Monochrome palette from Tailwind's black/white/zinc shades.
 const C = {
   bg: '#ffffff',
-  surface: '#fafafa',
-  soft: '#f4f4f5',
-  border: '#e4e4e7',
-  muted: '#71717a',
-  ink: '#18181b',
+  surface: '#f7f7f7',
+  soft: '#eef5ff',
+  border: '#dddddd',
+  accentBorder: '#cfe0ff',
+  muted: '#6a6a6a',
+  ink: '#222222',
+  accent: '#1473e6',
   inverse: '#ffffff',
 } as const
 
 const FONT = {
-  sans: 'Geist',
+  sans: 'Figtree',
 } as const
 
-// Fontsource ships Geist Variable as a single woff2; satori 0.67 decodes it natively.
-const GEIST_FILE = 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'
+const FIGTREE_FILE =
+  'node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2'
 
 function loadFonts(): Font[] {
-  const data = readFileSync(path.join(ROOT, GEIST_FILE))
+  const data = readFileSync(path.join(ROOT, FIGTREE_FILE))
   return [
     { name: FONT.sans, data, weight: 400, style: 'normal' },
+    { name: FONT.sans, data, weight: 500, style: 'normal' },
     { name: FONT.sans, data, weight: 600, style: 'normal' },
     { name: FONT.sans, data, weight: 700, style: 'normal' },
+    { name: FONT.sans, data, weight: 800, style: 'normal' },
   ]
 }
-
-// ---------------------------------------------------------------------------
-// Tiny element helpers (satori takes React-element-shaped plain objects; no JSX in a .ts file)
-// ---------------------------------------------------------------------------
 
 type StyleMap = Record<string, string | number | undefined>
 
@@ -121,17 +99,16 @@ function line(width: number | string, height: number, color: string, style: Styl
   return h('div', { width, height, backgroundColor: color, ...style })
 }
 
-/** Bold sans wordmark: "Fathul Fahmy". */
-function wordmark(size: number, color: string = C.ink): El {
+function wordmark(size: number, color: string = C.accent): El {
   return h(
     'div',
     {
       display: 'flex',
       alignItems: 'baseline',
       fontFamily: FONT.sans,
-      fontWeight: 700,
+      fontWeight: 800,
       fontSize: size,
-      letterSpacing: -0.04 * size,
+      letterSpacing: -0.035 * size,
       lineHeight: 1,
       color,
     },
@@ -139,17 +116,15 @@ function wordmark(size: number, color: string = C.ink): El {
   )
 }
 
-// Familiar monochrome action icons (24x24 viewBox, rasterised once via resvg).
-const ICON_STROKE = `fill="none" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`
+const ICON_STROKE = `fill="none" stroke="${C.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`
 const ICON_SVG: Record<ActionKind, string> = {
-  // Globe — a live website to visit.
   website: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${ICON_STROKE}><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg>`,
-  // Package box — install from npm.
+
   npm: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${ICON_STROKE}><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/><path d="m7.5 4.27 9 5.15"/></svg>`,
-  // Code window — a VS Code extension / marketplace install.
+
   marketplace: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${ICON_STROKE}><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 9-3 3 3 3"/><path d="m14 9 3 3-3 3"/></svg>`,
-  // GitHub mark — source code repository.
-  source: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${C.ink}"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
+
+  source: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${C.accent}"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
 }
 
 const iconPngCache = new Map<ActionKind, string>()
@@ -163,10 +138,6 @@ function iconPngDataUrl(kind: ActionKind): string {
   return dataUrl
 }
 
-/**
- * Familiar action icon inside a soft rounded tile: globe for a website,
- * package for npm, code window for marketplace, GitHub mark for source.
- */
 function actionIcon(kind: ActionKind, size: number): El {
   const iconSize = Math.round(size * 0.52)
   return h(
@@ -178,20 +149,15 @@ function actionIcon(kind: ActionKind, size: number): El {
       width: size,
       height: size,
       flexShrink: 0,
-      borderRadius: Math.round(size * 0.26),
+      borderRadius: Math.round(size * 0.28),
       backgroundColor: C.soft,
-      border: `1px solid ${C.border}`,
+      border: `1px solid ${C.accentBorder}`,
     },
     image(iconPngDataUrl(kind), iconSize),
   )
 }
 
-// ---------------------------------------------------------------------------
-// Type fitting
-// ---------------------------------------------------------------------------
-
 interface TitleTier {
-  /** Titles up to this many characters (inclusive) use this size. Omit for the fallback tier. */
   maxLength?: number
   size: number
 }
@@ -212,17 +178,12 @@ const COVER_TITLE_TIERS: readonly TitleTier[] = [
   { size: 54 },
 ]
 
-/** Picks the first title tier whose length limit fits, or the tier marked as fallback. */
 function titleSize(title: string, tiers: readonly TitleTier[]): number {
   const length = title.length
   const tier = tiers.find((item) => item.maxLength === undefined || length <= item.maxLength)
   if (!tier) throw new Error('Title tiers must include a fallback entry without maxLength')
   return tier.size
 }
-
-// ---------------------------------------------------------------------------
-// Copy / metadata
-// ---------------------------------------------------------------------------
 
 const KIND_LABEL: Record<ActionKind, string> = {
   website: 'Website',
@@ -231,40 +192,34 @@ const KIND_LABEL: Record<ActionKind, string> = {
   source: 'Source',
 }
 
-const TOTAL_LABEL = formatWorkNumber(workEntries.length)
-
-// ---------------------------------------------------------------------------
-// Shared plate scaffold / header / footer helpers
-// ---------------------------------------------------------------------------
+const TOTAL_LABEL = String(workEntries.length)
 
 interface PlateScaffoldOptions {
   width: number
   height: number
   padding: string
   background?: string
+  backgroundImage?: string
 }
 
-/** Root plate: clean monochrome field with bold sans typography. */
 function plateScaffold(
-  { width, height, padding, background = C.bg }: PlateScaffoldOptions,
+  { width, height, padding, background = C.bg, backgroundImage }: PlateScaffoldOptions,
   ...children: El[]
 ): El {
-  return h(
-    'div',
-    {
-      position: 'relative',
-      width,
-      height,
-      display: 'flex',
-      flexDirection: 'column',
-      backgroundColor: background,
-      color: C.ink,
-      fontFamily: FONT.sans,
-      padding,
-      boxSizing: 'border-box',
-    },
-    ...children,
-  )
+  const style: StyleMap = {
+    position: 'relative',
+    width,
+    height,
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: background,
+    color: C.ink,
+    fontFamily: FONT.sans,
+    padding,
+    boxSizing: 'border-box',
+  }
+  if (backgroundImage !== undefined) style.backgroundImage = backgroundImage
+  return h('div', style, ...children)
 }
 
 interface LabelTextOptions {
@@ -275,7 +230,6 @@ interface LabelTextOptions {
   lineHeight?: number
 }
 
-/** One line of muted sans metadata. */
 function labelText(
   text: string,
   { fontSize, letterSpacing = 0, color = C.muted, weight = 500, lineHeight }: LabelTextOptions,
@@ -299,7 +253,6 @@ interface PlateHeaderOptions {
   border?: boolean
 }
 
-/** Top row: identity block on the left, running label on the right. */
 function plateHeader({ left, right, paddingBottom, border = true }: PlateHeaderOptions): El {
   const style: StyleMap = {
     display: 'flex',
@@ -317,7 +270,6 @@ interface PlateFooterOptions {
   paddingTop?: number
 }
 
-/** Bottom row: muted identity line on the left, path-only URL line on the right. */
 function plateFooter({ left, right, paddingTop = 16 }: PlateFooterOptions): El {
   return h(
     'div',
@@ -333,7 +285,6 @@ function plateFooter({ left, right, paddingTop = 16 }: PlateFooterOptions): El {
   )
 }
 
-/** Middle row: left content column beside the action icon tile. */
 function plateBody(content: El, mark: El, gap: number): El {
   return h(
     'div',
@@ -358,22 +309,17 @@ function plateEyebrow(label: string, marginBottom: number): El {
       gap: 12,
       marginBottom,
     },
-    h('div', { width: 10, height: 10, borderRadius: '50%', backgroundColor: C.ink }),
+    h('div', { width: 10, height: 10, borderRadius: '50%', backgroundColor: C.accent }),
     labelText(label, { fontSize: 18, weight: 600, letterSpacing: 1.4, color: C.muted }),
   )
 }
 
-// ---------------------------------------------------------------------------
-// OG plate (1200x630)
-// ---------------------------------------------------------------------------
-
 interface OgSpec {
-  /** Filename inside public/og/. */
   file: string
   eyebrow: string
   title: string
   subtitle: string
-  /** Path-only URL line, e.g. "/work/kintool". Never a deployment host. */
+
   url: string
   mark: ActionKind
 }
@@ -396,10 +342,10 @@ function buildOgPlate(spec: OgSpec): El {
           {
             display: 'flex',
             fontFamily: FONT.sans,
-            fontWeight: 700,
+            fontWeight: 800,
             fontSize: titleSize(spec.title, OG_TITLE_TIERS),
-            letterSpacing: -0.04 * titleSize(spec.title, OG_TITLE_TIERS),
-            lineHeight: 1.02,
+            letterSpacing: -0.035 * titleSize(spec.title, OG_TITLE_TIERS),
+            lineHeight: 1.06,
             color: C.ink,
           },
           spec.title,
@@ -442,7 +388,7 @@ function ogSpecs(): OgSpec[] {
     },
     {
       file: 'work.png',
-      eyebrow: `${staticOgCopy.work.title} · ${TOTAL_LABEL} projects`,
+      eyebrow: `${TOTAL_LABEL} projects`,
       title: staticOgCopy.work.title,
       subtitle: staticOgCopy.work.subtitle,
       url: '/work',
@@ -466,9 +412,9 @@ function ogSpecs(): OgSpec[] {
     },
   ]
 
-  const workPages: OgSpec[] = workEntries.map((entry, index) => ({
+  const workPages: OgSpec[] = workEntries.map((entry) => ({
     file: `work-${entry.slug}.png`,
-    eyebrow: `${KIND_LABEL[entry.action.kind]} · ${formatWorkNumber(index + 1)} / ${TOTAL_LABEL}`,
+    eyebrow: KIND_LABEL[entry.action.kind],
     title: entry.title,
     subtitle: entry.tagline,
     url: `/work/${entry.slug}`,
@@ -478,17 +424,18 @@ function ogSpecs(): OgSpec[] {
   return [...staticPages, ...workPages]
 }
 
-// ---------------------------------------------------------------------------
-// Work cover plate (1200x750) — TODO(placeholder): clean typographic placeholders with no header/footer chrome.
-// Real screenshots replace public/images/work/<slug>.png at the same path; see the
-// placeholder policy at the top of this file.
-// ---------------------------------------------------------------------------
-
 function buildCoverPlate(entry: Work): El {
   const kind = KIND_LABEL[entry.action.kind]
   const meta = entry.language ? `${kind} · ${entry.language}` : kind
   return plateScaffold(
-    { width: COVER_WIDTH, height: COVER_HEIGHT, padding: '64px 68px', background: C.surface },
+    {
+      width: COVER_WIDTH,
+      height: COVER_HEIGHT,
+      padding: '64px 68px',
+      background: C.surface,
+
+      backgroundImage: 'linear-gradient(135deg, #eef5ff 0%, #f7f7f7 52%, #ffffff 100%)',
+    },
     plateBody(
       h(
         'div',
@@ -499,10 +446,10 @@ function buildCoverPlate(entry: Work): El {
           {
             display: 'flex',
             fontFamily: FONT.sans,
-            fontWeight: 700,
+            fontWeight: 800,
             fontSize: titleSize(entry.title, COVER_TITLE_TIERS),
-            letterSpacing: -0.04 * titleSize(entry.title, COVER_TITLE_TIERS),
-            lineHeight: 1.02,
+            letterSpacing: -0.035 * titleSize(entry.title, COVER_TITLE_TIERS),
+            lineHeight: 1.06,
             color: C.ink,
           },
           entry.title,
@@ -529,12 +476,6 @@ function buildCoverPlate(entry: Work): El {
     ),
   )
 }
-
-// ---------------------------------------------------------------------------
-// Portrait placeholder (800x1000, 4:5) — TODO(placeholder): replace with a real photo.
-// The committed public/images/me.jpg is generated from this plate; a real photo placed at
-// the same path is preserved by subsequent builds (see placeholder policy at top of file).
-// ---------------------------------------------------------------------------
 
 function buildPortraitPlate(): El {
   return plateScaffold(
@@ -574,7 +515,7 @@ function buildPortraitPlate(): El {
         },
         'FF',
       ),
-      line(56, 4, C.ink, { marginTop: 18, marginBottom: 20, borderRadius: 2 }),
+      line(56, 4, C.accent, { marginTop: 18, marginBottom: 20, borderRadius: 2 }),
       labelText(site.name, { fontSize: 26, weight: 600, color: C.ink }),
       labelText(`${site.role} · ${site.location}`, {
         fontSize: 15,
@@ -590,10 +531,6 @@ function buildPortraitPlate(): El {
     }),
   )
 }
-
-// ---------------------------------------------------------------------------
-// Rendering + output
-// ---------------------------------------------------------------------------
 
 async function toPng(node: El, width: number, height: number, fonts: Font[]): Promise<Buffer> {
   const svg = await satori(node as never, { width, height, fonts })
@@ -620,7 +557,7 @@ function readManifest(): Record<string, string> {
       return manifest
     }
   } catch {
-    // A corrupt manifest only means existing swappable files are treated as hand-placed assets.
+    return {}
   }
   return {}
 }
@@ -648,7 +585,6 @@ async function main(): Promise<void> {
   mkdirSync(OG_DIR, { recursive: true })
   mkdirSync(COVERS_DIR, { recursive: true })
 
-  // 1. OG images: always regenerated so they always match the current template and content.
   const og = ogSpecs()
   const expectedOgFiles = new Set(og.map((spec) => spec.file))
   for (const file of readdirSync(OG_DIR)) {
@@ -659,8 +595,6 @@ async function main(): Promise<void> {
     writeFileSync(path.join(OG_DIR, spec.file), png)
   }
 
-  // 2. Swappable placeholders: covers + portrait. Regenerated when missing, when unchanged from
-  // the last generated output, or when forced; a hand-replaced file is preserved.
   const swappable: SwappableAsset[] = [
     ...workEntries.map((entry) => ({
       filePath: path.join(COVERS_DIR, `${entry.slug}.png`),
@@ -700,7 +634,6 @@ async function main(): Promise<void> {
   }
   writeManifest(manifest)
 
-  // 3. Deterministic self-checks (no test framework needed): fail loudly on drift.
   const checks: [string, boolean][] = [
     [
       'unique work slugs',

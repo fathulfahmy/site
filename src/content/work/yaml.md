@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Theme colors are often first defined for one target (a terminal, an editor, a stylesheet) and then copy-pasted into others. YAML-based configs need the same palette without duplicating hex values.
@@ -16,7 +14,7 @@ Use `catppuccin.yaml` directly in your own YAML files and reference the anchors 
 just build
 ```
 
-## Stack and implementation
+## How it's built
 
 The project is mostly one generated YAML file plus the Tera template and a short `justfile`. The `just build` recipe simply calls `whiskers template.tera`, keeping the generated palette reproducible from the upstream Catppuccin source.
 

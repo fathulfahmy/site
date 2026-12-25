@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 A research organisation's website needs more than pages: blog posts, projects, workshops, researchers, collaborators and sponsors all change regularly, and contact enquiries need somewhere to land. Editing templates for every update does not scale.
@@ -24,7 +22,7 @@ php artisan serve
 
 Sign in to the admin panel at `http://127.0.0.1:8000/admin`.
 
-## Stack and implementation
+## How it's built
 
 The backend is Laravel with Filament for administration and Livewire for the public pages. The frontend is built with Vite and configured with PostCSS/Tailwind, and the test suite uses Pest/PHPUnit under `tests/`.
 

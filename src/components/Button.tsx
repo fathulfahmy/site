@@ -7,11 +7,6 @@ export interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
   size?: ButtonSize
 }
 
-/**
- * Real <button> styled as a pill. Defaults to type="button".
- * For links use `<ExternalLink variant="primary">` (external) or a TanStack
- * `<Link>` with `className={buttonStyles()}` (internal).
- */
 export function Button({
   variant = 'primary',
   size = 'md',

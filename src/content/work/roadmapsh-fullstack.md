@@ -1,5 +1,3 @@
-<!-- REVIEW(copy): drafted from repository README and GitHub metadata; review before publishing. -->
-
 ## The problem
 
 Full-stack roadmaps list a lot of topics, but reading a list is not the same as writing the code. It helps to keep small, runnable exercises for each stage in one place.
@@ -18,11 +16,11 @@ node 2-node-js/1-intro.js
 
 Later stages build on each other: Express examples live in `3-express-js/`, SQL queries and seed data in `4-postgresql/`, auth examples with JWT in `6-jwt/`, Redis in `7-redis/`, Linux CLI notes in `8-linux/` and AWS setup scripts in `9-aws/`.
 
-## Stack and implementation
+## How it's built
 
 The examples are mostly JavaScript and Node.js, with Express for the web server exercises, PostgreSQL for relational queries, and shell/SQL files for the Linux and AWS stages. A few folders carry their own `package.json` and lockfile for the dependencies used in that stage.
 
 ## Links
 
-- [Read article](https://fathulfahmy.github.io/roadmapsh-fullstack/)
+- [Follow the full-stack path](https://fathulfahmy.github.io/roadmapsh-fullstack/)
 - [Source on GitHub](https://github.com/fathulfahmy/roadmapsh-fullstack)

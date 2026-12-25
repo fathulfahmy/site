@@ -4,16 +4,11 @@ import { skillGroups } from '@/content/experience'
 
 import { aboutCopy } from '../constants/content'
 
-/**
- * Skills section: one calm row per group from `skillGroups`, with the tools as
- * rounded monochrome pills. Markup is a description list so assistive tech
- * hears each group in context.
- */
 export function SkillsStrip() {
   return (
-    <Section aria-labelledby="about-skills" className="border-t border-border">
+    <Section aria-labelledby="about-skills" className="border-t border-border bg-surface">
       <Container>
-        <h2 id="about-skills" className="text-h2 font-semibold text-text">
+        <h2 id="about-skills" className="text-h2 font-bold text-text">
           {aboutCopy.sections.skills}
         </h2>
 
@@ -24,14 +19,14 @@ export function SkillsStrip() {
                 key={group.id}
                 className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline md:py-6"
               >
-                <dt className="text-sm font-semibold text-text">{group.label}</dt>
+                <dt className="text-sm font-bold text-text">{group.label}</dt>
 
                 <dd className="min-w-0">
                   <ul className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="inline-flex max-w-full items-center rounded-pill bg-surface-2 px-3 py-1.5 text-sm font-medium text-text"
+                        className="inline-flex max-w-full items-center rounded-full border border-border bg-bg px-3.5 py-1.5 text-sm font-medium text-text"
                       >
                         {item}
                       </li>

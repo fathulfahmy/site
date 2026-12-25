@@ -41,15 +41,15 @@ export interface ContactFormProps {
 }
 
 const ALERT_BASE =
-  'flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-[0.9375rem] leading-relaxed'
+  'flex items-start gap-3 rounded-xl border px-4 py-3.5 text-[0.9375rem] leading-relaxed'
 const ALERT_ERROR = 'border-danger-border bg-danger-surface text-danger-text'
 const ALERT_SUCCESS = 'border-success-border bg-success-surface text-success-text'
 
 const INPUT_BASE =
-  'block w-full min-h-11 rounded-xl border bg-bg px-4 py-3 text-base text-text transition-colors duration-150 hover:border-text'
+  'block w-full min-h-12 rounded-lg border bg-bg px-4 py-3 text-base text-text transition-[border-color,box-shadow] duration-150 hover:border-text'
 const INPUT_VALID = 'border-border-strong'
-const INPUT_INVALID = 'border-text shadow-[0_0_0_1px_var(--color-text)]'
-const LABEL_CLASS = 'text-[0.925rem] font-semibold text-text'
+const INPUT_INVALID = 'border-danger-border shadow-[0_0_0_1px_var(--color-danger-border)]'
+const LABEL_CLASS = 'text-sm font-semibold text-text'
 const REQUIRED_MARK = 'font-normal text-muted'
 const HINT_CLASS = 'mt-2 text-[0.875rem] leading-snug text-muted'
 const ERROR_CLASS = 'mt-2 text-[0.875rem] leading-snug font-medium text-danger-text'
@@ -58,7 +58,7 @@ const COUNTER_CLASS = 'text-xs font-medium text-muted tabular-nums'
 interface FieldConfig {
   label: string
   hint: string
-  /** Present on fields with a visible character counter. */
+
   maxLength?: number
   control: 'input' | 'textarea'
   type?: 'email' | 'text'
@@ -105,19 +105,6 @@ function FieldError({ field, message }: { field: ContactField; message: string |
   )
 }
 
-/**
- * Contact form (spec §2.5, §5.6): 3 visible fields + hidden `company`
- * honeypot, custom validation on submit (inline errors + role="alert" summary
- * + focus to first invalid field), idle → sending → success → error states,
- * and a dynamic-import-only EmailJS send.
- *
- * The three visible fields share one config map + render loop so labels,
- * hints, counters, error wiring and attributes stay consistent. Feedback
- * panels use the semantic danger/success tokens in both themes.
- *
- * No motion is applied to the fields, errors or status panels. Values live in
- * the parent so the always-visible mailto fallback updates live as you type.
- */
 export function ContactForm({ values, onValuesChange }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errors, setErrors] = useState<ContactFieldErrors>({})
@@ -152,7 +139,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
     else messageRef.current = node as HTMLTextAreaElement | null
   }
 
-  /** Replaces one field's error using the current error map (one event at a time). */
   function setFieldError(field: ContactField, message: string | undefined) {
     const nextErrors = { ...errors }
     if (message) nextErrors[field] = message
@@ -163,19 +149,16 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
 
   function updateField(field: keyof ContactFormValues, rawValue: string) {
     onValuesChange({ ...values, [field]: rawValue })
-    // A new message hides a stale success confirmation, but keeps typed values
-    // and any send-error alert (both stay accurate until the next submit).
+
     if (status === 'success') setStatus('idle')
     if (field === 'company') return
-    // Once a field is showing an error, re-check it on every keystroke so the
-    // message clears (or updates) immediately instead of nagging earlier.
+
     if (errors[field] !== undefined) {
       setFieldError(field, validateContactField(field, rawValue))
     }
   }
 
   function handleBlur(field: ContactField) {
-    // Validate on blur once the field has content, or after a submit attempt.
     if (!submittedRef.current && values[field].trim() === '') return
     setFieldError(field, validateContactField(field, values[field]))
   }
@@ -192,8 +175,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
     event.preventDefault()
     if (isSending) return
 
-    // Honeypot: bots that fill `company` get the ordinary success state, but
-    // nothing is validated, sent, or loaded — no EmailJS import happens.
     if (isHoneypotFilled(values)) {
       setStatus('success')
       resetForm()
@@ -212,7 +193,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
     }
     setSummaryVisible(false)
 
-    // Defensive client-side rate limit (EmailJS allows one request/second).
     const now = currentTimeMs()
     const lastAttempt = lastAttemptAtRef.current
     if (lastAttempt !== null && now - lastAttempt < EMAILJS_RATE_LIMIT_MS) {
@@ -221,8 +201,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
       return
     }
 
-    // Missing/placeholder build-time env vars: never import the SDK, explain
-    // the failure inline, and keep values + the prefilled fallback intact.
     const config = readEmailJsConfig()
     if (!config) {
       setStatus('error')
@@ -233,7 +211,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
     lastAttemptAtRef.current = now
     setStatus('sending')
     try {
-      // The SDK is dynamically imported inside sendContactEmail — only now.
       await sendContactEmail(config, toContactPayload(values))
       setStatus('success')
       resetForm()
@@ -248,9 +225,8 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
       noValidate
       onSubmit={handleSubmit}
       aria-busy={isSending || undefined}
-      className="relative rounded-panel border border-border bg-surface p-5 sm:p-8 md:p-10"
+      className="relative rounded-2xl border border-border bg-bg p-5 shadow-[0_6px_20px_rgb(0_0_0/0.06)] sm:p-8 md:p-10"
     >
-      {/* Honeypot: off-screen (not display:none), unfocusable, hidden from AT. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-auto left-[-10000px] h-px w-px overflow-hidden"
@@ -380,8 +356,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
         </div>
       ) : null}
 
-      {/* One persistent polite live region: "Sending your message…" (sr-only)
-          while in flight, then the inline success confirmation. */}
       <div
         role="status"
         aria-live="polite"
@@ -414,7 +388,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
           {isSending ? 'Sending…' : 'Send message'}
           {isSending ? null : <ArrowRightIcon className="arrow-nudge text-[1.05em]" />}
         </Button>
-        <p className="text-[0.875rem] leading-relaxed text-muted sm:max-w-[19rem] sm:text-right">
+        <p className="text-sm leading-relaxed text-muted sm:max-w-[19rem] sm:text-right">
           Prefer your own email app? The direct email options are below the form.
         </p>
       </div>

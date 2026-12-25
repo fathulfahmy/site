@@ -1,6 +1,3 @@
-// Work registry: the single source of truth for the 25 public projects.
-// Markdown case studies live at src/content/work/<slug>.md.
-// Order here defines the curated list order and catalogue numbering (01 / 25).
 import { formatNumber } from '../lib/format-index.ts'
 
 export type ActionKind = 'website' | 'npm' | 'marketplace' | 'source'
@@ -8,34 +5,32 @@ export type ActionKind = 'website' | 'npm' | 'marketplace' | 'source'
 export interface Work {
   slug: string
   title: string
-  /** One short line for cards. */
+
   tagline: string
-  /** 1–2 sentences; used for meta descriptions. */
+
   summary: string
-  /** Icon + fallback wording family. Mirrors action.kind. */
+
   kind: ActionKind
-  /** Primary language from GitHub; omitted where GitHub reports none. */
+
   language?: string
-  /** Meaningful tags shown on the detail page. */
+
   topics: string[]
-  /** Exactly three entries are true. */
+
   featured: boolean
   action: { label: string; href: string; kind: ActionKind }
-  /** GitHub repository URL. All 25 entries are backed by a repo. */
+
   sourceUrl?: string
   cover: string
   gallery?: { src: string; alt: string }[]
 }
 
-/** Fallback action wording per spec section 3.2 when no label is authored. */
 export const FALLBACK_ACTION_LABELS: Record<ActionKind, string> = {
-  website: 'Open website',
+  website: 'Visit website',
   npm: 'Install from npm',
   marketplace: 'Install VS Code extension',
   source: 'View source on GitHub',
 }
 
-/** Returns the authored action label, or the spec fallback if it is blank. */
 export function resolveActionLabel(action: Pick<Work['action'], 'kind' | 'label'>): string {
   const label = action.label.trim()
   return label.length > 0 ? label : FALLBACK_ACTION_LABELS[action.kind]
@@ -47,9 +42,6 @@ function repoSource(slug: string): string {
   return `${GITHUB}/${slug}`
 }
 
-// Drafted taglines, summaries and topics are derived from each repository's
-// README and GitHub metadata. REVIEW(copy): tagline/summary wording is ours and
-// can be edited without touching any component.
 export const workEntries: Work[] = [
   {
     slug: 'aio-usb-drive',
@@ -61,7 +53,7 @@ export const workEntries: Work[] = [
     topics: ['bootable-usb', 'debian', 'multiboot', 'rescue-tools', 'ventoy'],
     featured: true,
     action: {
-      label: 'Read article',
+      label: 'Build your rescue USB',
       href: 'https://fathulfahmy.github.io/aio-usb-drive/',
       kind: 'website',
     },
@@ -114,7 +106,7 @@ export const workEntries: Work[] = [
     topics: ['css', 'html', 'javascript', 'jquery', 'keyboard', 'testing-tools'],
     featured: false,
     action: {
-      label: 'Open website',
+      label: 'Test your keyboard',
       href: 'https://fathulfahmy.github.io/min-keyboard-tester/',
       kind: 'website',
     },
@@ -131,7 +123,7 @@ export const workEntries: Work[] = [
     topics: ['corne', 'crkbd', 'qmk', 'vial', 'split-keyboard'],
     featured: false,
     action: {
-      label: 'Read article',
+      label: 'Flash your Corne keyboard',
       href: 'https://fathulfahmy.github.io/corne-keyboard/',
       kind: 'website',
     },
@@ -149,7 +141,7 @@ export const workEntries: Work[] = [
     topics: ['dotfiles', 'glazewm', 'neovim', 'windows-terminal', 'wsl', 'zsh'],
     featured: false,
     action: {
-      label: 'Read article',
+      label: 'Set up your WSL terminal',
       href: 'https://fathulfahmy.github.io/dotfiles-wsl/',
       kind: 'website',
     },
@@ -167,7 +159,7 @@ export const workEntries: Work[] = [
     topics: ['alacritty', 'catppuccin', 'dotfiles', 'i3wm', 'neovim', 'zsh'],
     featured: false,
     action: {
-      label: 'Read article',
+      label: 'Browse the Linux dotfiles',
       href: 'https://fathulfahmy.github.io/dotfiles-linux/',
       kind: 'website',
     },
@@ -185,7 +177,7 @@ export const workEntries: Work[] = [
     topics: ['css', 'html', 'javascript', 'tailwindcss', 'ui-components'],
     featured: false,
     action: {
-      label: 'Open website',
+      label: 'Browse the mini projects',
       href: 'https://fathulfahmy.github.io/js-mini-projects/',
       kind: 'website',
     },
@@ -203,7 +195,7 @@ export const workEntries: Work[] = [
     topics: ['aws', 'express', 'fullstack', 'javascript', 'nodejs', 'postgresql', 'roadmapsh'],
     featured: false,
     action: {
-      label: 'Read article',
+      label: 'Follow the full-stack path',
       href: 'https://fathulfahmy.github.io/roadmapsh-fullstack/',
       kind: 'website',
     },
@@ -221,7 +213,7 @@ export const workEntries: Work[] = [
     topics: ['assembly', 'computer-science', 'cpp', 'data-structures', 'java', 'web-programming'],
     featured: false,
     action: {
-      label: 'Read article',
+      label: 'Browse the coursework',
       href: 'https://fathulfahmy.github.io/university-courses/',
       kind: 'website',
     },
@@ -246,7 +238,7 @@ export const workEntries: Work[] = [
     ],
     featured: false,
     action: {
-      label: 'Open on GitHub',
+      label: 'Use this template on GitHub',
       href: 'https://github.com/fathulfahmy/github-template',
       kind: 'source',
     },
@@ -506,31 +498,25 @@ export const workEntries: Work[] = [
   },
 ]
 
-/** Returns the entry for a slug, or undefined when the slug is unknown. */
 export function getWorkBySlug(slug: string): Work | undefined {
   return workEntries.find((entry) => entry.slug === slug)
 }
 
-/** Returns the three featured entries in curated registry order. */
 export function getFeaturedWork(): Work[] {
   return workEntries.filter((entry) => entry.featured)
 }
 
-/** 1-based catalogue number (position in workEntries), or undefined for unknown slugs. */
 export function getWorkNumber(slug: string): number | undefined {
   const index = workEntries.findIndex((entry) => entry.slug === slug)
   return index === -1 ? undefined : index + 1
 }
 
-/** Formats a 1-based catalogue number as the two-digit "NN" used in "NN / 25". */
 export function formatWorkNumber(position: number): string {
   return formatNumber(position)
 }
 
-/** All work page paths, e.g. "/work/kintool". */
 export function workPath(slug: string): string {
   return `/work/${slug}`
 }
 
-/** Total number of work entries in the curated registry. */
 export const workCount = workEntries.length
