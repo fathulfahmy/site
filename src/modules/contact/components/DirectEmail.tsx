@@ -4,6 +4,7 @@ import { Button } from '@/components/Button'
 import { ExternalLink } from '@/components/ExternalLink'
 import { CheckIcon, CopyIcon, MailIcon } from '@/components/icons'
 import { site, socialLinks } from '@/content/site'
+import { cn } from '@/lib/cn'
 import { buttonStyles } from '@/lib/styles'
 
 import { copyText } from '../lib/clipboard'
@@ -11,6 +12,8 @@ import { buildMailtoHref } from '../lib/mailto'
 import type { ContactFormValues } from '../lib/validation.ts'
 
 type CopyState = 'idle' | 'copied' | 'manual'
+
+const COPY_STATES: readonly CopyState[] = ['idle', 'copied', 'manual']
 
 const COPY_LABELS: Record<CopyState, string> = {
   idle: 'Copy',
@@ -38,6 +41,7 @@ export interface DirectEmailProps {
 
 export function DirectEmail({ values }: DirectEmailProps) {
   const [copyState, setCopyState] = useState<CopyState>('idle')
+  const [copyCount, setCopyCount] = useState(0)
   const emailRef = useRef<HTMLParagraphElement>(null)
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -66,6 +70,7 @@ export function DirectEmail({ values }: DirectEmailProps) {
     if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current)
     const outcome = await copyText(site.email, { selectFallback: selectEmailText })
     setCopyState(outcome)
+    if (outcome === 'copied') setCopyCount((count) => count + 1)
     resetTimerRef.current = setTimeout(() => {
       setCopyState('idle')
       resetTimerRef.current = null
@@ -93,19 +98,36 @@ export function DirectEmail({ values }: DirectEmailProps) {
         <Button
           id="copy-email-button"
           type="button"
-          variant="secondary"
+          variant={copyState === 'copied' ? 'primary' : 'secondary'}
           size="md"
           onClick={handleCopy}
           aria-label={COPY_ARIA_LABELS[copyState]}
           className="w-full sm:w-auto"
         >
-          {copyState === 'copied' ? (
-            <CheckIcon className="text-[1.1em]" />
-          ) : (
-            <CopyIcon className="text-[1.1em]" />
-          )}
-          <span key={copyState} className="label-morph">
-            {COPY_LABELS[copyState]}
+          <span aria-hidden="true" className="inline-grid place-items-center">
+            {COPY_STATES.map((state) => {
+              const active = copyState === state
+              return (
+                <span
+                  key={state}
+                  className={cn(
+                    'col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap transition-[opacity,transform] duration-200 ease-out-soft motion-reduce:transition-none',
+                    active
+                      ? 'translate-y-0 opacity-100'
+                      : 'pointer-events-none -translate-y-1 opacity-0',
+                  )}
+                >
+                  {state === 'copied' ? (
+                    <span key={copyCount} className="copy-check-pop inline-flex">
+                      <CheckIcon className="text-[1.1em]" />
+                    </span>
+                  ) : (
+                    <CopyIcon className="text-[1.1em]" />
+                  )}
+                  <span>{COPY_LABELS[state]}</span>
+                </span>
+              )
+            })}
           </span>
         </Button>
       </div>

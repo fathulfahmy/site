@@ -264,8 +264,8 @@
     outline: none;
   }
 
-  .label-morph {
-    animation: label-morph-in var(--motion-copy-ms, 200ms) var(--ease-out-soft);
+  .copy-check-pop {
+    animation: copy-check-pop-in 260ms var(--ease-out-soft);
   }
 
   .menu-overlay-in {
@@ -294,19 +294,19 @@
     }
   }
 
-  @keyframes label-morph-in {
+  @keyframes copy-check-pop-in {
     from {
       opacity: 0;
-      transform: translateY(0.35em);
+      transform: scale(0.6);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: scale(1);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .label-morph,
+    .copy-check-pop,
     .menu-overlay-in,
     .menu-panel-in {
       animation: none;

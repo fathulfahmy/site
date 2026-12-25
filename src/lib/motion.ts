@@ -38,7 +38,7 @@ export const MOTION_EFFECTS = [
   'scroll-reveal',
   'link-arrow-micro',
   'theme-knob',
-  'copy-label-morph',
+  'copy-state-morph',
 ] as const
 
 export type MotionEffect = (typeof MOTION_EFFECTS)[number]
