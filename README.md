@@ -20,15 +20,15 @@ Copy `.env.example` to `.env.local` if you want to override the site origin or s
 
 ## Scripts
 
-| Script                              | What it does                                                                                                                                                      |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                          | Start the Vite/TanStack Start dev server.                                                                                                                         |
-| `pnpm og`                           | Generate every visual asset: Open Graph share plates, work covers and the placeholder portrait (see below). `pnpm og -- --force` rewrites hand-placed assets too. |
-| `pnpm build`                        | `pnpm og && vite build && tsc -b` — generate images, build and prerender the site into `dist/client`, then type-check.                                            |
-| `pnpm preview`                      | Serve the production build locally to check the prerendered HTML.                                                                                                 |
-| `pnpm lint` / `pnpm lint:fix`       | Run ESLint (scripts and Vite config included).                                                                                                                    |
-| `pnpm format` / `pnpm format:check` | Format or check with Prettier.                                                                                                                                    |
-| `pnpm deploy`                       | `pnpm build && wrangler deploy` — build and deploy to Cloudflare Workers.                                                                                         |
+| Script                              | What it does                                                                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                          | Start the Vite/TanStack Start dev server.                                                                                                                                            |
+| `pnpm og`                           | Generate every visual asset: Open Graph share plates, work covers and a fallback portrait if the photo is missing (see below). `pnpm og -- --force` rewrites hand-placed assets too. |
+| `pnpm build`                        | `pnpm og && vite build && tsc -b` — generate images, build and prerender the site into `dist/client`, then type-check.                                                               |
+| `pnpm preview`                      | Serve the production build locally to check the prerendered HTML.                                                                                                                    |
+| `pnpm lint` / `pnpm lint:fix`       | Run ESLint (scripts and Vite config included).                                                                                                                                       |
+| `pnpm format` / `pnpm format:check` | Format or check with Prettier.                                                                                                                                                       |
+| `pnpm deploy`                       | `pnpm build && wrangler deploy` — build and deploy to Cloudflare Workers.                                                                                                            |
 
 ## Environment variables
 
@@ -69,7 +69,7 @@ All share images, covers and the portrait are rendered deterministically from on
 | `public/og/home.png`, `work.png`, `about.png`, `contact.png` | 1200×630         | Share cards for the static pages.                                                                                                                                                                                                          |
 | `public/og/work-<slug>.png`                                  | 1200×630         | Share card per work entry (25), with kind, catalogue number and path-only URL line.                                                                                                                                                        |
 | `public/images/work/<slug>.png`                              | 1200×750 (16:10) | Typographic placeholder covers: title, kind + language, action icon by kind (website = globe, npm = package, marketplace = code window, source = GitHub mark), catalogue number `NN / 25` from `workEntries` order and path-only URL line. |
-| `public/images/me.jpg`                                       | 800×1000 (4:5)   | Art-directed "FF" monogram portrait placeholder.                                                                                                                                                                                           |
+| `public/images/me.jpg`                                       | 800×1000 (4:5)   | Committed portrait photo (hand-placed; falls back to the "FF" monogram placeholder when missing).                                                                                                                                          |
 | `public/favicon.svg`                                         | SVG              | Hand-written "FF" monogram tile, committed.                                                                                                                                                                                                |
 
 There is no deployment host in any generated image: OG and cover footers use path-only lines such as `/work/kintool`.
@@ -77,7 +77,7 @@ There is no deployment host in any generated image: OG and cover footers use pat
 ### Placeholder and swap policy
 
 - `public/og/` and `public/images/work/` are git-ignored and regenerated by `pnpm og` / `pnpm build`; a fresh checkout always gets all 29 OG plates and 25 covers.
-- `public/images/me.jpg` and `public/favicon.svg` are committed placeholders. The portrait is regenerated only when missing or when it still matches the last file the script generated.
+- `public/images/me.jpg` is the committed portrait photo (a real photo hand-placed over the generated monogram placeholder); `public/favicon.svg` is a committed placeholder. The portrait is only regenerated by `pnpm og` when missing or when it still matches the last placeholder the script generated. A real photo is preserved by later builds.
 - To swap in a real portrait or cover, overwrite the file at the same path. A hand-placed file is preserved by later builds. For covers, run `pnpm og -- --force` whenever you want to recreate the generated placeholders (this overwrites hand-placed covers too).
 - Placeholder and drafted-copy code paths are marked `TODO(placeholder)` in `scripts/generate-og.ts` (covers and portrait), `public/favicon.svg`, `src/content/site.ts` (positioning line, footer line, bio, descriptions/intros), `src/modules/about/constants/content.ts` (drafted About copy) and `.env.example` (EmailJS IDs). Each `src/content/work/*.md` body also starts with a `REVIEW(copy)` comment flag for Fathul's review; the markdown renderer strips pure HTML comments.
 
@@ -87,7 +87,7 @@ There is no deployment host in any generated image: OG and cover footers use pat
 public/
   favicon.svg          # placeholder "FF" monogram tile
   robots.txt           # static crawl rules (dist copy gets the absolute Sitemap URL at build time)
-  images/me.jpg        # placeholder portrait (committed; swap by replacing the file)
+  images/me.jpg        # portrait photo (committed, 800×1000 4:5)
   og/                  # generated OG plates (git-ignored)
   images/work/         # generated work covers (git-ignored)
 scripts/

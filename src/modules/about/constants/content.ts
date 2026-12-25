@@ -25,10 +25,8 @@ export const aboutCopy = {
     // REVIEW(copy) TODO(placeholder): caption under the portrait plate.
     caption: 'Fathul Fahmy, Malaysia',
   },
-  // TODO(placeholder): /images/me.jpg is an art-directed "FF" monogram plate
-  // until a real portrait is supplied — replace that one file, nothing else.
-  // The alt text describes the real portrait, so it stays meaningful and
-  // unchanged when the photo is swapped.
+  // Real portrait photo committed at public/images/me.jpg (800×1000, 4:5).
+  // The alt text describes the portrait and stays meaningful when swapped.
   portrait: {
     src: '/images/me.jpg',
     width: 800,

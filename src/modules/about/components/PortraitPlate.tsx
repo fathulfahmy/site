@@ -1,12 +1,9 @@
 import { aboutCopy } from '../constants/content'
 
 /**
- * Portrait: a simple 4:5 rounded image with explicit dimensions (no CLS) and
- * high priority since it is the one above-the-fold image on About.
- *
- * TODO(placeholder): /images/me.jpg is an art-directed "FF" monogram plate
- * until a real photo is supplied. Swap that one file; the markup, dimensions
- * (4:5) and alt text stay as they are.
+ * Portrait: the committed 800×1000 (4:5) photo at /images/me.jpg, rendered as
+ * a rounded image with explicit dimensions (no CLS) and high priority since it
+ * is the one above-the-fold image on About.
  */
 export function PortraitPlate() {
   const { portrait, figure } = aboutCopy
