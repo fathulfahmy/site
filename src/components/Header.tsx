@@ -143,15 +143,7 @@ export function Header() {
   return (
     <header className="border-b border-border-soft bg-bg">
       <Container className="flex h-24 items-center justify-between gap-2 sm:gap-4">
-        <Link to="/" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg">
-          <img
-            src="/favicon.svg"
-            alt=""
-            width={30}
-            height={30}
-            aria-hidden="true"
-            className="size-[30px] shrink-0"
-          />
+        <Link to="/" className="inline-flex min-h-11 shrink-0 items-center rounded-lg">
           <span className="text-lg font-medium tracking-[-0.01em] text-text">Fathul Fahmy</span>
         </Link>
 
