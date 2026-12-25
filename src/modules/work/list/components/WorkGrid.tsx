@@ -30,7 +30,7 @@ const WIDEST_COLUMNS = 3
  */
 export function WorkGrid({ entries }: WorkGridProps) {
   return (
-    <ul className="mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-2 md:gap-7 lg:mt-12 lg:grid-cols-3 lg:gap-6 xl:gap-7">
+    <ul className="mt-8 grid grid-cols-1 gap-5 md:mt-10 md:grid-cols-2 md:gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-7">
       {entries.map((entry, index) => (
         <li key={entry.slug} className="flex">
           <Reveal className="flex w-full" delay={(index % WIDEST_COLUMNS) * MOTION.list.stagger}>

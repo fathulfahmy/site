@@ -135,7 +135,7 @@ describe('site title helpers', () => {
 
   it('shares one 404 title between the root head and the not-found component', () => {
     assert.equal(notFoundMeta.title, 'Page not found — Fathul Fahmy')
-    assert.match(notFoundMeta.description, /index/)
+    assert.match(notFoundMeta.description, /doesn't exist/)
   })
 })
 

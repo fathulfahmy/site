@@ -41,18 +41,19 @@ export interface ContactFormProps {
 }
 
 const ALERT_BASE =
-  'flex items-start gap-3 rounded-[10px] border px-4 py-3.5 text-[0.9375rem] leading-relaxed'
+  'flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-[0.9375rem] leading-relaxed'
 const ALERT_ERROR = 'border-danger-border bg-danger-surface text-danger-text'
 const ALERT_SUCCESS = 'border-success-border bg-success-surface text-success-text'
 
-const INPUT_BASE = 'block w-full min-h-11 rounded-[10px] border bg-bg px-4 py-3 text-base text-text'
-const INPUT_VALID = 'border-border hover:border-accent'
-const INPUT_INVALID = 'border-danger-border'
-const LABEL_CLASS = 'text-[0.95rem] font-medium text-text'
+const INPUT_BASE =
+  'block w-full min-h-11 rounded-xl border bg-bg px-4 py-3 text-base text-text transition-colors duration-150 hover:border-text'
+const INPUT_VALID = 'border-border-strong'
+const INPUT_INVALID = 'border-text shadow-[0_0_0_1px_var(--color-text)]'
+const LABEL_CLASS = 'text-[0.925rem] font-semibold text-text'
 const REQUIRED_MARK = 'font-normal text-muted'
 const HINT_CLASS = 'mt-2 text-[0.875rem] leading-snug text-muted'
-const ERROR_CLASS = 'mt-2 text-[0.9rem] leading-snug font-medium text-danger-text'
-const COUNTER_CLASS = 'font-mono text-[0.75rem] leading-none text-muted tabular-nums'
+const ERROR_CLASS = 'mt-2 text-[0.875rem] leading-snug font-medium text-danger-text'
+const COUNTER_CLASS = 'text-xs font-medium text-muted tabular-nums'
 
 interface FieldConfig {
   label: string
@@ -247,7 +248,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
       noValidate
       onSubmit={handleSubmit}
       aria-busy={isSending || undefined}
-      className="relative rounded-card border border-border bg-surface p-5 sm:p-8 md:p-10"
+      className="relative rounded-panel border border-border bg-surface p-5 sm:p-8 md:p-10"
     >
       {/* Honeypot: off-screen (not display:none), unfocusable, hidden from AT. */}
       <div

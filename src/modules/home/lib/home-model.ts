@@ -6,8 +6,6 @@ import { type Work, getFeaturedWork, workCount } from '../../../content/work.ts'
 
 export interface WordmarkLine {
   text: string
-  /** The final word is set as the italic accent. */
-  italic: boolean
 }
 
 export interface HomeCta {
@@ -18,7 +16,7 @@ export interface HomeCta {
 }
 
 export interface HomeSplashModel {
-  /** Mono eyebrow above the wordmark. */
+  /** Small muted eyebrow above the wordmark. */
   eyebrow: string
   /** Display wordmark split into line-mask lines. */
   wordmark: WordmarkLine[]
@@ -26,13 +24,10 @@ export interface HomeSplashModel {
   ctas: HomeCta[]
 }
 
-/** Splits the display name into lines; the final word carries the italic accent. */
+/** Splits the display name into balanced wordmark lines. */
 export function wordmarkLines(name: string): WordmarkLine[] {
   const words = name.trim().split(/\s+/).filter(Boolean)
-  return words.map((text, index) => ({
-    text,
-    italic: words.length > 1 && index === words.length - 1,
-  }))
+  return words.map((text) => ({ text }))
 }
 
 /** Splash copy and actions (spec §2.1, §5.1 #1). Editable via src/content/site.ts. */

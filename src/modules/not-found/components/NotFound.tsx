@@ -4,17 +4,12 @@ import { useEffect } from 'react'
 import { ArrowRightIcon } from '@/components/icons'
 import { Container } from '@/components/layout'
 import { navItems, notFoundMeta } from '@/content/site'
-import { formatIndex } from '@/lib/format-index'
 import { buttonStyles } from '@/lib/styles'
 
 /**
- * Art-directed 404 ("Index" direction): mono error label, oversized serif 404
- * with an italic accent zero, one H1, a short explanation, primary links back
- * to Home and Work, and a compact index of all top-level pages. Static and
- * fully readable without JS; works in light and dark via semantic tokens.
- *
- * Wired as the root route's `notFoundComponent`, so it renders inside the
- * normal Header / <main id="main"> / Footer chrome.
+ * Clean monochrome 404: small error label, bold sans headline, short
+ * explanation, pill actions and a simple explore grid. Static and readable
+ * without JS; renders inside the normal header / main / footer chrome.
  */
 export function NotFound() {
   useEffect(() => {
@@ -22,61 +17,41 @@ export function NotFound() {
   }, [])
 
   return (
-    <section aria-labelledby="not-found-title" className="relative overflow-hidden">
+    <section aria-labelledby="not-found-title" className="relative">
       <Container>
-        <div className="grid grid-cols-1 gap-x-8 gap-y-6 border-b border-border py-14 md:py-20 lg:grid-cols-12 lg:py-24">
-          <p className="font-mono text-mono font-semibold text-muted uppercase lg:col-span-3 lg:pt-4">
-            <span className="text-accent-text">Error 404</span> / Not in the index
+        <div className="flex flex-col items-start gap-5 border-b border-border py-16 md:py-24">
+          <p className="text-sm font-semibold text-muted">404 · Not found</p>
+
+          <h1 id="not-found-title" className="max-w-[14ch] text-display font-semibold text-text">
+            This page isn&rsquo;t here.
+          </h1>
+
+          <p className="max-w-[52ch] text-lede text-muted">
+            The address may have changed or never existed. Head back home, or browse every project.
           </p>
 
-          <div className="lg:col-span-9">
-            <h1 id="not-found-title" className="font-serif text-text">
-              <span
-                aria-hidden="true"
-                className="block overflow-hidden text-display leading-[0.82] tracking-[-0.03em]"
-              >
-                4<em className="text-accent-text italic">0</em>4
-              </span>
-              <span className="mt-5 block max-w-[18ch] text-h2 text-text">
-                This page isn’t in the index.
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-[52ch] text-lede text-muted">
-              The address may have changed, or the entry was never catalogued. Head back to the
-              start, or browse every numbered project.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/" className={buttonStyles({ variant: 'primary' })}>
-                Back to home
-              </Link>
-              <Link to="/work" className={buttonStyles({ variant: 'secondary' })}>
-                Browse all work
-                <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
-              </Link>
-            </div>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <Link to="/" className={buttonStyles({ variant: 'primary' })}>
+              Back to home
+            </Link>
+            <Link to="/work" className={buttonStyles({ variant: 'secondary' })}>
+              Browse all work
+              <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
+            </Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 lg:grid-cols-12">
-          <p className="font-mono text-mono font-semibold text-muted uppercase lg:col-span-3">
-            Try the index
-          </p>
-          <ul className="grid grid-cols-1 gap-x-8 border-t border-border sm:col-span-2 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
-            {navItems.map((item, index) => (
-              <li key={item.href} className="border-b border-border sm:border-b-0">
+        <div className="py-10">
+          <p className="text-sm font-semibold text-muted">Explore</p>
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {navItems.map((item) => (
+              <li key={item.href}>
                 <Link
                   to={item.href}
                   activeOptions={{ exact: item.href === '/' }}
-                  className="group flex min-h-14 items-center justify-between gap-3 text-[1.05rem] font-medium text-text transition-colors duration-150 ease-out-soft hover:text-accent-text"
+                  className="group flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-[0.95rem] font-semibold text-text transition-colors duration-150 ease-out-soft hover:border-border-strong hover:bg-surface-2"
                 >
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-mono font-semibold text-muted tabular-nums">
-                      {formatIndex(index)}
-                    </span>
-                    {item.label}
-                  </span>
+                  {item.label}
                   <ArrowRightIcon className="arrow-nudge text-sm text-muted" />
                 </Link>
               </li>

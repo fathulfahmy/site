@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
 
-import { Grain } from '@/components/Grain'
 import { ArrowRightIcon } from '@/components/icons'
 import { Container } from '@/components/layout'
 import { LineMaskReveal, Reveal } from '@/components/motion'
@@ -11,69 +10,43 @@ import { buttonStyles } from '@/lib/styles'
 
 import { homeSplash } from '../lib/home-model'
 
-/*
- * Line-mask descender fix: the display leading is 0.9, so the inner line gets
- * bottom padding (and the mask a matching negative margin) to keep descenders
- * like the italic "y" in Fahmy inside the clipped mask without changing the
- * visual line rhythm.
- */
-const WORDMARK_LINE = 'pb-[0.2em]'
-const WORDMARK_MASK = '-mb-[0.2em]'
+const WORDMARK_LINE = 'pb-[0.1em]'
+const WORDMARK_MASK = '-mb-[0.1em]'
 
 /**
- * Home splash (spec §2.1, §5.1 #1): mono eyebrow, oversized Instrument Serif
- * wordmark with an italic accent on the final word revealed line-by-line from
- * clipped masks, the positioning line, and two internal CTAs. Fills ~85svh and
- * keeps both CTAs visible without scrolling on a 360×640 viewport.
- *
- * Server markup is fully visible: the shared motion primitives only animate
- * after hydration and never when reduced motion is requested. One soft accent
- * glow (token-driven) and subtle inline-SVG grain sit behind the content.
+ * Home hero — a bright, editorial Airbnb-Newsroom-style opening: small muted
+ * eyebrow, oversized bold sans wordmark revealed line-by-line, a short
+ * positioning statement and two pill CTAs. Fits comfortably above the fold
+ * (including 360×640) and renders fully visible without JS.
  */
 export function HomeSplash() {
-  const lines = homeSplash.wordmark.map((line) =>
-    line.italic ? (
-      <em key={line.text} className="text-accent-text italic">
-        {line.text}
-      </em>
-    ) : (
-      line.text
-    ),
-  )
+  const lines = homeSplash.wordmark.map((line) => line.text)
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-border bg-bg">
-      {/* One soft accent glow behind the hero (spec §5.1 #6). */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[2%] -left-[18%] h-[86%] w-[88%] max-w-[56rem] rounded-full blur-3xl sm:left-[-10%]"
-        style={{ background: 'radial-gradient(closest-side, var(--glow), transparent 72%)' }}
-      />
-      <Grain />
-
-      <Container className="relative flex min-h-[85svh] flex-col pt-6 pb-6 sm:pt-9 sm:pb-8 lg:pt-11 lg:pb-10">
+    <section className="relative overflow-hidden border-b border-border bg-bg">
+      <Container className="flex min-h-[82svh] flex-col pt-7 pb-10 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16">
         <Reveal y={MOTION.hero.revealY}>
-          <p className="flex items-center gap-2.5 font-mono text-mono font-semibold text-muted uppercase">
-            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
+          <p className="flex items-center gap-2.5 text-sm font-medium text-muted">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-text" />
             <span>{homeSplash.eyebrow}</span>
           </p>
         </Reveal>
 
-        <div className="flex flex-1 flex-col justify-center py-7 sm:py-9 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:py-8">
+        <div className="flex flex-1 flex-col justify-center py-8 sm:py-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-8">
           <LineMaskReveal
             as="h1"
             ariaLabel={site.name}
             lines={lines}
             delay={MOTION.hero.stagger}
             stagger={MOTION.hero.stagger}
-            className="font-serif text-display text-text lg:col-span-7"
+            className="text-display font-semibold text-text lg:col-span-8"
             lineClassName={WORDMARK_LINE}
             maskClassName={WORDMARK_MASK}
           />
 
-          <div className="mt-6 sm:mt-8 lg:col-span-5 lg:mt-0 lg:pb-2">
+          <div className="mt-7 sm:mt-9 lg:col-span-4 lg:mt-0 lg:pb-1">
             <Reveal y={MOTION.hero.revealY} delay={MOTION.hero.stagger * 2}>
-              <p className="max-w-[36ch] text-lede text-muted lg:max-w-[34ch]">
+              <p className="max-w-[34ch] text-lede text-muted lg:max-w-[32ch]">
                 {homeSplash.positioning}
               </p>
             </Reveal>

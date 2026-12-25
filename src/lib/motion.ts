@@ -4,7 +4,7 @@
  *
  * 1. hero-line-mask      LineMaskReveal — lines rise 100% from a clipped mask (600ms, 80ms stagger)
  * 2. scroll-reveal       Reveal — whileInView once, opacity + y 24 → 0 (500ms)
- * 3. cover-hover         CSS group-hover: image scale 1 → 1.04, border accent, arrow nudge (300ms)
+ * 3. cover-hover         CSS group-hover: image scale 1 → 1.03, stronger border, arrow nudge (300ms)
  * 4. featured-parallax   ParallaxCover — desktop-only ±6% y-parallax on featured covers
  * 5. link-arrow-micro    CSS `.link-underline` slide + `.arrow-nudge` (≤150ms)
  * 6. theme-knob          ThemeToggle knob slide (200ms), instant under reduced motion

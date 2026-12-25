@@ -11,7 +11,7 @@ export const aboutMeta = {
 
 export const aboutCopy = {
   eyebrow: { lead: 'Profile', trail: 'Index' },
-  // H1 rendered as roman "Ab" + italic blue accent "out" (see AboutPage).
+  // H1 rendered from explicit parts (see AboutPage).
   title: { lead: 'Ab', accent: 'out' },
   // REVIEW(copy) TODO(placeholder): one-line lede under the H1.
   lede: 'The longer version of the short story — where I’ve worked, what I build, and the tools I reach for.',

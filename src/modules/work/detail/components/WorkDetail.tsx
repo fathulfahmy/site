@@ -13,17 +13,10 @@ export interface WorkDetailProps {
 }
 
 /**
- * Work detail page (spec section 2.3 and section 5.1 item 8).
- *
- * One responsive CSS grid drives both layouts with a single rail element:
- * - Mobile rows: back link -> title/tagline -> compact rail (primary action
- *   first, then source link, then language/topics) -> full-bleed cover -> body.
- * - Desktop rows: back link -> catalogue index + oversized title/tagline ->
- *   full-bleed cover -> sticky left rail (cols 1-4) beside the body column
- *   (cols 5-12, prose capped at 65ch).
- *
- * The cover is the one above-the-fold image: 1200x750 with explicit dimensions
- * and a 16:10 aspect box (no CLS) and high fetch priority.
+ * Work detail page — clean editorial layout:
+ * back link, small catalogue index, bold sans title + tagline, a rounded
+ * 16:10 cover, a sticky action/meta rail beside the readable markdown body.
+ * On mobile the rail's primary action comes before the cover and body.
  */
 export function WorkDetail({ work }: WorkDetailProps) {
   const actionLabel = resolveActionLabel(work.action)
@@ -33,41 +26,36 @@ export function WorkDetail({ work }: WorkDetailProps) {
   return (
     <article
       aria-labelledby="work-title"
-      className="mx-auto grid w-full max-w-site grid-cols-1 gap-x-8 px-5 pb-4 sm:px-8 lg:grid-cols-12 lg:px-12"
+      className="mx-auto grid w-full max-w-site grid-cols-1 gap-x-8 px-5 pb-16 sm:px-8 lg:grid-cols-12 lg:px-12"
     >
-      <div className="col-span-full row-start-1 pt-5 md:pt-7">
+      <div className="col-span-full row-start-1 pt-6 md:pt-8">
         <Link
           to="/work"
           activeOptions={{ exact: true }}
-          className="inline-flex min-h-11 items-center gap-2 rounded-sm pr-2 font-mono text-mono font-semibold text-muted uppercase transition-colors duration-150 ease-out-soft hover:text-accent-text"
+          className="inline-flex min-h-11 items-center gap-2 rounded-pill pr-3 text-sm font-medium text-muted transition-colors duration-150 ease-out-soft hover:text-text"
         >
           <span aria-hidden="true">←</span>
           All work
         </Link>
       </div>
 
-      <header className="col-span-full row-start-2 grid grid-cols-1 gap-x-8 gap-y-2 pt-2 pb-7 md:pb-9 lg:grid-cols-12 lg:pt-4 lg:pb-12">
-        <div className="lg:col-span-4 lg:pt-3">
-          <CatalogueNumber slug={work.slug} variant="entry" />
-        </div>
-        <div className="lg:col-span-8">
-          <h1 id="work-title" className="font-serif text-h1 text-text">
-            {work.title}
-          </h1>
-          <p className="mt-4 max-w-[46ch] text-lede text-muted">{work.tagline}</p>
-        </div>
+      <header className="col-span-full row-start-2 flex flex-col gap-3 pt-2 pb-8 lg:pb-10">
+        <CatalogueNumber slug={work.slug} variant="entry" />
+        <h1 id="work-title" className="max-w-[18ch] text-h1 font-semibold text-text">
+          {work.title}
+        </h1>
+        <p className="max-w-[48ch] text-lede text-muted">{work.tagline}</p>
       </header>
 
       {/*
-        Left rail on desktop (sticky while the body scrolls), compact top block
-        on mobile. Order swaps so the primary action leads on mobile while
-        language/topics lead on desktop.
+        Desktop: sticky left rail beside the body. Mobile: compact action-first
+        block above the cover.
       */}
       <aside
         aria-label="Project details and actions"
         className="col-span-full row-start-3 flex flex-col gap-6 pb-8 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-1 lg:row-start-4 lg:self-start lg:border-t lg:border-border lg:pt-6 lg:pb-0"
       >
-        <div className="order-1 flex flex-col items-stretch gap-2.5 lg:order-2">
+        <div className="order-1 flex flex-col items-stretch gap-3 lg:order-2">
           <ExternalLink
             href={work.action.href}
             variant="primary"
@@ -81,32 +69,30 @@ export function WorkDetail({ work }: WorkDetailProps) {
             <ExternalLink
               href={sourceLink.href}
               variant="inline"
-              className="min-h-11 self-start text-[0.95rem]"
+              className="min-h-11 self-start text-[0.925rem]"
             >
               {sourceLink.label}
             </ExternalLink>
           ) : null}
         </div>
 
-        <dl className="order-2 flex flex-col gap-4 border-t border-border pt-5 lg:order-1 lg:border-t-0 lg:pt-0">
+        <dl className="order-2 flex flex-col gap-5 border-t border-border pt-5 lg:order-1 lg:border-t-0 lg:pt-0">
           {work.language ? (
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <dt className="font-mono text-mono font-semibold text-muted uppercase">Language</dt>
-              <dd className="font-mono text-mono font-semibold text-text uppercase">
-                {work.language}
-              </dd>
+            <div className="flex flex-col gap-1.5">
+              <dt className="text-sm font-medium text-muted">Language</dt>
+              <dd className="text-sm font-semibold text-text">{work.language}</dd>
             </div>
           ) : null}
 
           {work.topics.length > 0 ? (
             <div>
-              <dt className="font-mono text-mono font-semibold text-muted uppercase">Topics</dt>
+              <dt className="text-sm font-medium text-muted">Topics</dt>
               <dd className="mt-2.5">
                 <ul className="flex flex-wrap gap-2">
                   {work.topics.map((topic) => (
                     <li
                       key={topic}
-                      className="rounded-pill border border-border bg-surface px-2.5 py-1 font-mono text-mono text-muted uppercase"
+                      className="rounded-pill bg-surface-2 px-3 py-1.5 text-xs font-medium text-text"
                     >
                       {topic}
                     </li>
@@ -118,8 +104,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
         </dl>
       </aside>
 
-      {/* Full-bleed cover: negative gutters on mobile/tablet, 100vw breakout on desktop. */}
-      <figure className="col-span-full row-start-4 -mx-5 border-y border-border bg-surface-2 sm:-mx-8 lg:row-start-3 lg:mr-0 lg:ml-[calc(50%_-_50vw)] lg:w-screen">
+      <figure className="col-span-full row-start-4 mb-8 overflow-hidden rounded-panel border border-border bg-surface-2 lg:row-start-3 lg:mb-10">
         <img
           src={work.cover}
           alt={`${work.title} cover plate`}
@@ -132,7 +117,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
         />
       </figure>
 
-      <div className="col-span-full row-start-5 pt-10 pb-16 md:pb-24 lg:col-span-8 lg:col-start-5 lg:row-start-4 lg:pt-12 lg:pb-28">
+      <div className="col-span-full row-start-5 lg:col-span-8 lg:col-start-5 lg:row-start-4 lg:pt-2">
         <Reveal>
           <div
             className="prose max-w-[65ch]"

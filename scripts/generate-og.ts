@@ -1,8 +1,8 @@
-// Build-time visual asset generator for the "Index" art direction.
+// Build-time visual asset generator for the monochrome Airbnb-style design.
 //
-// Renders every image from one shared plate system (Latte field, Instrument Serif display type,
-// JetBrains Mono metadata, one Catppuccin Blue accent, hairline frame + corner ticks) using
-// satori -> SVG -> @resvg/resvg-js -> PNG. Fonts are real Fontsource files from node_modules;
+// Renders every image from one shared system (white / zinc surfaces, black ink,
+// Geist sans type, simple geometric marks) using satori -> SVG ->
+// @resvg/resvg-js -> PNG. Fonts are real Fontsource files from node_modules;
 // nothing is fetched at build time and no system fonts are used.
 //
 // Outputs:
@@ -52,44 +52,30 @@ const COVER_HEIGHT = 750
 const PORTRAIT_WIDTH = 800
 const PORTRAIT_HEIGHT = 1000
 
-// Catppuccin Latte neutrals with Mocha base as the print-like ink, one Blue accent.
+// Monochrome palette from Tailwind's black/white/zinc shades.
 const C = {
-  base: '#eff1f5',
-  surface0: '#ccd0da',
-  surface1: '#bcc0cc',
-  subtext: '#5c5f77',
-  ink: '#1e1e2e',
-  accent: '#1e66f5',
+  bg: '#ffffff',
+  surface: '#fafafa',
+  soft: '#f4f4f5',
+  border: '#e4e4e7',
+  muted: '#71717a',
+  ink: '#18181b',
+  inverse: '#ffffff',
 } as const
 
 const FONT = {
-  serif: 'Instrument Serif',
-  mono: 'JetBrains Mono',
   sans: 'Geist',
 } as const
 
-// Fontsource ships Instrument Serif as static .woff files and the two variable families as
-// .woff2. Satori 0.67 decodes both WOFF and WOFF2 natively, so no conversion or network is needed.
-const FONT_FILES = {
-  serif: 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff',
-  serifItalic:
-    'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff',
-  mono: 'node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
-  sans: 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
-} as const
+// Fontsource ships Geist Variable as a single woff2; satori 0.67 decodes it natively.
+const GEIST_FILE = 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'
 
 function loadFonts(): Font[] {
-  const serif = readFileSync(path.join(ROOT, FONT_FILES.serif))
-  const serifItalic = readFileSync(path.join(ROOT, FONT_FILES.serifItalic))
-  const mono = readFileSync(path.join(ROOT, FONT_FILES.mono))
-  const sans = readFileSync(path.join(ROOT, FONT_FILES.sans))
+  const data = readFileSync(path.join(ROOT, GEIST_FILE))
   return [
-    { name: FONT.serif, data: serif, weight: 400, style: 'normal' },
-    { name: FONT.serif, data: serifItalic, weight: 400, style: 'italic' },
-    { name: FONT.mono, data: mono, weight: 400, style: 'normal' },
-    { name: FONT.mono, data: mono, weight: 600, style: 'normal' },
-    { name: FONT.sans, data: sans, weight: 400, style: 'normal' },
-    { name: FONT.sans, data: sans, weight: 600, style: 'normal' },
+    { name: FONT.sans, data, weight: 400, style: 'normal' },
+    { name: FONT.sans, data, weight: 600, style: 'normal' },
+    { name: FONT.sans, data, weight: 700, style: 'normal' },
   ]
 }
 
@@ -122,58 +108,27 @@ function line(width: number | string, height: number, color: string, style: Styl
   return h('div', { width, height, backgroundColor: color, ...style })
 }
 
-/** Hairline frame inset from the plate edge plus four accent corner ticks. */
-function frame(inset: number, tick: number, color: string = C.accent): El[] {
-  const offset = inset - tick / 2
-  const corners: StyleMap[] = [
-    { top: offset, left: offset },
-    { top: offset, right: offset },
-    { bottom: offset, left: offset },
-    { bottom: offset, right: offset },
-  ]
-  return [
-    h('div', {
-      position: 'absolute',
-      top: inset,
-      left: inset,
-      right: inset,
-      bottom: inset,
-      border: `1px solid ${C.surface1}`,
-    }),
-    ...corners.map((corner) =>
-      h('div', {
-        position: 'absolute',
-        width: tick,
-        height: tick,
-        backgroundColor: color,
-        ...corner,
-      }),
-    ),
-  ]
-}
-
-/** Wordmark: "Fathul" roman + "Fahmy" italic, set in Instrument Serif. */
+/** Bold sans wordmark: "Fathul Fahmy". */
 function wordmark(size: number, color: string = C.ink): El {
   return h(
     'div',
     {
       display: 'flex',
       alignItems: 'baseline',
-      fontFamily: FONT.serif,
+      fontFamily: FONT.sans,
+      fontWeight: 700,
       fontSize: size,
+      letterSpacing: -0.04 * size,
       lineHeight: 1,
       color,
     },
-    h('span', {}, 'Fathul'),
-    // Flex items trim trailing spaces, so the word space is an explicit margin.
-    h('span', { fontStyle: 'italic', marginLeft: Math.round(size * 0.14) }, 'Fahmy'),
+    site.name,
   )
 }
 
 /**
- * Shared accent geometric mark. One shape per primary-action kind (spec section 5.1 item 4):
+ * Shared monochrome geometric mark: one shape per primary-action kind.
  * website = circle, npm = stacked bars, marketplace = diamond, source = grid.
- * Drawn with plain boxes so the output does not depend on SVG filter/font support in resvg.
  */
 function geometricMark(kind: ActionKind, size: number): El {
   const root = (children: El[]): El =>
@@ -181,16 +136,15 @@ function geometricMark(kind: ActionKind, size: number): El {
 
   switch (kind) {
     case 'website': {
-      // Circle: accent disc with an offset ink dot and hairline orbit.
       return root([
         h('div', {
           position: 'absolute',
-          top: size * 0.05,
-          left: size * 0.05,
-          width: size * 0.9,
-          height: size * 0.9,
+          top: size * 0.04,
+          left: size * 0.04,
+          width: size * 0.92,
+          height: size * 0.92,
           borderRadius: '50%',
-          border: `1px solid ${C.surface1}`,
+          border: `1px solid ${C.border}`,
         }),
         h('div', {
           position: 'absolute',
@@ -199,21 +153,20 @@ function geometricMark(kind: ActionKind, size: number): El {
           width: size * 0.68,
           height: size * 0.68,
           borderRadius: '50%',
-          backgroundColor: C.accent,
+          backgroundColor: C.ink,
         }),
         h('div', {
           position: 'absolute',
-          top: size * 0.17,
-          left: size * 0.68,
+          top: size * 0.2,
+          left: size * 0.62,
           width: size * 0.14,
           height: size * 0.14,
           borderRadius: '50%',
-          backgroundColor: C.ink,
+          backgroundColor: C.inverse,
         }),
       ])
     }
     case 'npm': {
-      // Stacked bars: four descending catalogue bars.
       const widths = [1, 0.74, 0.88, 0.58]
       const barHeight = size * 0.13
       const gap = size * 0.075
@@ -226,13 +179,13 @@ function geometricMark(kind: ActionKind, size: number): El {
             top: size * 0.11 + index * (barHeight + gap),
             width: usable * ratio,
             height: barHeight,
-            backgroundColor: index === widths.length - 1 ? C.ink : C.accent,
+            borderRadius: barHeight / 2,
+            backgroundColor: index === widths.length - 1 ? C.muted : C.ink,
           }),
         ),
       )
     }
     case 'marketplace': {
-      // Diamond: rotated square outline with a solid ink core.
       return root([
         h('div', {
           position: 'absolute',
@@ -240,7 +193,8 @@ function geometricMark(kind: ActionKind, size: number): El {
           left: size * 0.24,
           width: size * 0.52,
           height: size * 0.52,
-          border: `${Math.max(2, size * 0.02)}px solid ${C.accent}`,
+          border: `${Math.max(2, size * 0.025)}px solid ${C.ink}`,
+          borderRadius: size * 0.06,
           transform: 'rotate(45deg)',
           boxSizing: 'border-box',
         }),
@@ -250,14 +204,14 @@ function geometricMark(kind: ActionKind, size: number): El {
           left: size * 0.43,
           width: size * 0.14,
           height: size * 0.14,
+          borderRadius: size * 0.03,
           backgroundColor: C.ink,
           transform: 'rotate(45deg)',
         }),
       ])
     }
     case 'source': {
-      // Grid: 4x4 index lattice; accent on one cell per row, ink on the anti-diagonal, hairlines elsewhere.
-      const gap = size * 0.055
+      const gap = size * 0.06
       const usable = size * 0.8
       const start = size * 0.1
       const cell = (usable - gap * 3) / 4
@@ -265,18 +219,18 @@ function geometricMark(kind: ActionKind, size: number): El {
       for (let row = 0; row < 4; row += 1) {
         for (let col = 0; col < 4; col += 1) {
           const index = row * 4 + col
-          const isAccent = index % 5 === 0
-          const isInk = row + col === 3
+          const isSolid = index % 5 === 0 || row + col === 3
           const style: StyleMap = {
             position: 'absolute',
             top: start + row * (cell + gap),
             left: start + col * (cell + gap),
             width: cell,
             height: cell,
+            borderRadius: cell * 0.22,
             boxSizing: 'border-box',
           }
-          if (isAccent || isInk) style.backgroundColor = isAccent ? C.accent : C.ink
-          else style.border = `2px solid ${C.surface1}`
+          if (isSolid) style.backgroundColor = C.ink
+          else style.border = `1.5px solid ${C.border}`
           cells.push(h('div', style))
         }
       }
@@ -296,19 +250,19 @@ interface TitleTier {
 }
 
 const OG_TITLE_TIERS: readonly TitleTier[] = [
-  { maxLength: 10, size: 124 },
-  { maxLength: 16, size: 108 },
-  { maxLength: 22, size: 92 },
-  { maxLength: 30, size: 78 },
-  { size: 66 },
+  { maxLength: 10, size: 92 },
+  { maxLength: 16, size: 80 },
+  { maxLength: 22, size: 68 },
+  { maxLength: 30, size: 56 },
+  { size: 46 },
 ]
 
 const COVER_TITLE_TIERS: readonly TitleTier[] = [
-  { maxLength: 8, size: 124 },
-  { maxLength: 12, size: 112 },
-  { maxLength: 18, size: 98 },
-  { maxLength: 24, size: 84 },
-  { size: 72 },
+  { maxLength: 8, size: 96 },
+  { maxLength: 12, size: 86 },
+  { maxLength: 18, size: 74 },
+  { maxLength: 24, size: 62 },
+  { size: 54 },
 ]
 
 /** Picks the first title tier whose length limit fits, or the tier marked as fallback. */
@@ -333,21 +287,19 @@ const KIND_LABEL: Record<ActionKind, string> = {
 const TOTAL_LABEL = formatWorkNumber(workEntries.length)
 
 // ---------------------------------------------------------------------------
-// Shared plate scaffold / header / footer helpers (OG, covers, portrait)
+// Shared plate scaffold / header / footer helpers
 // ---------------------------------------------------------------------------
-
-const PLATE_FRAME_TICK = 8
 
 interface PlateScaffoldOptions {
   width: number
   height: number
   padding: string
-  frameInset: number
+  background?: string
 }
 
-/** Root plate: Latte/Mocha field, flat ink, hairline frame + four accent corner ticks. */
+/** Root plate: clean monochrome field with bold sans typography. */
 function plateScaffold(
-  { width, height, padding, frameInset }: PlateScaffoldOptions,
+  { width, height, padding, background = C.bg }: PlateScaffoldOptions,
   ...children: El[]
 ): El {
   return h(
@@ -358,32 +310,33 @@ function plateScaffold(
       height,
       display: 'flex',
       flexDirection: 'column',
-      backgroundColor: C.base,
+      backgroundColor: background,
       color: C.ink,
       fontFamily: FONT.sans,
       padding,
       boxSizing: 'border-box',
     },
-    ...frame(frameInset, PLATE_FRAME_TICK),
     ...children,
   )
 }
 
-interface MonoTextOptions {
+interface LabelTextOptions {
   fontSize: number
   letterSpacing?: number
   color?: string
+  weight?: number
   lineHeight?: number
 }
 
-/** One line of mono metadata type. */
-function monoText(
+/** One line of muted sans metadata. */
+function labelText(
   text: string,
-  { fontSize, letterSpacing = 3, color = C.subtext, lineHeight }: MonoTextOptions,
+  { fontSize, letterSpacing = 0, color = C.muted, weight = 500, lineHeight }: LabelTextOptions,
 ): El {
   const style: StyleMap = {
     display: 'flex',
-    fontFamily: FONT.mono,
+    fontFamily: FONT.sans,
+    fontWeight: weight,
     fontSize,
     letterSpacing,
     color,
@@ -396,11 +349,10 @@ interface PlateHeaderOptions {
   left: El
   right: El
   paddingBottom?: number
-  /** Hairline below the header row. Defaults to true; the portrait header has none. */
   border?: boolean
 }
 
-/** Top row: left identity block, right running head / catalogue number. */
+/** Top row: identity block on the left, running label on the right. */
 function plateHeader({ left, right, paddingBottom, border = true }: PlateHeaderOptions): El {
   const style: StyleMap = {
     display: 'flex',
@@ -408,7 +360,7 @@ function plateHeader({ left, right, paddingBottom, border = true }: PlateHeaderO
     justifyContent: 'space-between',
   }
   if (paddingBottom !== undefined) style.paddingBottom = paddingBottom
-  if (border) style.borderBottom = `1px solid ${C.surface1}`
+  if (border) style.borderBottom = `1px solid ${C.border}`
   return h('div', style, left, right)
 }
 
@@ -418,7 +370,7 @@ interface PlateFooterOptions {
   paddingTop?: number
 }
 
-/** Bottom row: identity line on the left, path-only URL line on the right. */
+/** Bottom row: muted identity line on the left, path-only URL line on the right. */
 function plateFooter({ left, right, paddingTop = 16 }: PlateFooterOptions): El {
   return h(
     'div',
@@ -427,14 +379,14 @@ function plateFooter({ left, right, paddingTop = 16 }: PlateFooterOptions): El {
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingTop,
-      borderTop: `1px solid ${C.surface1}`,
+      borderTop: `1px solid ${C.border}`,
     },
     left,
     right,
   )
 }
 
-/** Middle row of OG/covers: left content column beside the accent geometric mark. */
+/** Middle row: left content column beside the geometric mark. */
 function plateBody(content: El, mark: El, gap: number): El {
   return h(
     'div',
@@ -450,20 +402,17 @@ function plateBody(content: El, mark: El, gap: number): El {
   )
 }
 
-function plateEyebrow(
-  label: string,
-  { marginBottom, lineWidth = 34 }: { marginBottom: number; lineWidth?: number },
-): El {
+function plateEyebrow(label: string, marginBottom: number): El {
   return h(
     'div',
-    { display: 'flex', alignItems: 'center', gap: 14, marginBottom },
-    line(lineWidth, 4, C.accent),
-    monoText(label.toUpperCase(), {
-      fontSize: 20,
-      letterSpacing: 3,
-      lineHeight: 1.2,
-      color: C.accent,
-    }),
+    {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      marginBottom,
+    },
+    h('div', { width: 10, height: 10, borderRadius: '50%', backgroundColor: C.ink }),
+    labelText(label, { fontSize: 18, weight: 600, letterSpacing: 1.4, color: C.muted }),
   )
 }
 
@@ -484,31 +433,26 @@ interface OgSpec {
 
 function buildOgPlate(spec: OgSpec): El {
   return plateScaffold(
-    { width: OG_WIDTH, height: OG_HEIGHT, padding: '50px 64px 44px', frameInset: 22 },
-    // Header: wordmark + running head
+    { width: OG_WIDTH, height: OG_HEIGHT, padding: '48px 64px 42px' },
     plateHeader({
       paddingBottom: 20,
-      left: h(
-        'div',
-        { display: 'flex', alignItems: 'center', gap: 16 },
-        h('div', { width: 12, height: 12, backgroundColor: C.accent }),
-        wordmark(42),
-      ),
-      right: monoText('PORTFOLIO — INDEX', { fontSize: 18, letterSpacing: 3 }),
+      left: wordmark(30),
+      right: labelText('Portfolio', { fontSize: 18, weight: 600 }),
     }),
-    // Body: eyebrow + display title + subtitle on the left, accent mark on the right
     plateBody(
       h(
         'div',
-        { display: 'flex', flexDirection: 'column', maxWidth: 780 },
-        plateEyebrow(spec.eyebrow, { marginBottom: 20 }),
+        { display: 'flex', flexDirection: 'column', maxWidth: 800 },
+        plateEyebrow(spec.eyebrow, 18),
         h(
           'div',
           {
             display: 'flex',
-            fontFamily: FONT.serif,
+            fontFamily: FONT.sans,
+            fontWeight: 700,
             fontSize: titleSize(spec.title, OG_TITLE_TIERS),
-            lineHeight: 0.98,
+            letterSpacing: -0.04 * titleSize(spec.title, OG_TITLE_TIERS),
+            lineHeight: 1.02,
             color: C.ink,
           },
           spec.title,
@@ -518,26 +462,23 @@ function buildOgPlate(spec: OgSpec): El {
           {
             display: 'flex',
             fontFamily: FONT.sans,
-            fontSize: 24,
+            fontWeight: 400,
+            fontSize: 23,
             lineHeight: 1.4,
-            color: C.subtext,
-            marginTop: 22,
+            color: C.muted,
+            marginTop: 20,
             maxWidth: 640,
           },
           spec.subtitle,
         ),
       ),
-      geometricMark(spec.mark, 190),
+      geometricMark(spec.mark, 176),
       40,
     ),
-    // Footer: identity line + path-only URL line
     plateFooter({
       paddingTop: 18,
-      left: monoText(`${site.name.toUpperCase()} — ${site.role.toUpperCase()}`, {
-        fontSize: 17,
-        letterSpacing: 2.5,
-      }),
-      right: monoText(spec.url, { fontSize: 17, letterSpacing: 1.5, color: C.ink }),
+      left: labelText(`${site.name} · ${site.role}`, { fontSize: 16 }),
+      right: labelText(spec.url, { fontSize: 16, color: C.ink, weight: 600 }),
     }),
   )
 }
@@ -554,7 +495,7 @@ function ogSpecs(): OgSpec[] {
     },
     {
       file: 'work.png',
-      eyebrow: `${staticOgCopy.work.title} — ${TOTAL_LABEL} entries`,
+      eyebrow: `${staticOgCopy.work.title} · ${TOTAL_LABEL} projects`,
       title: staticOgCopy.work.title,
       subtitle: staticOgCopy.work.subtitle,
       url: '/work',
@@ -580,7 +521,7 @@ function ogSpecs(): OgSpec[] {
 
   const workPages: OgSpec[] = workEntries.map((entry, index) => ({
     file: `work-${entry.slug}.png`,
-    eyebrow: `${KIND_LABEL[entry.action.kind]} — ${formatWorkNumber(index + 1)} / ${TOTAL_LABEL}`,
+    eyebrow: `${KIND_LABEL[entry.action.kind]} · ${formatWorkNumber(index + 1)} / ${TOTAL_LABEL}`,
     title: entry.title,
     subtitle: entry.tagline,
     url: `/work/${entry.slug}`,
@@ -601,54 +542,58 @@ function buildCoverPlate(entry: Work, index: number): El {
   const kind = KIND_LABEL[entry.action.kind]
   const meta = entry.language ? `${kind} · ${entry.language}` : kind
   return plateScaffold(
-    { width: COVER_WIDTH, height: COVER_HEIGHT, padding: '44px 60px 38px', frameInset: 24 },
-    // Header: running head + catalogue number from workEntries order
+    { width: COVER_WIDTH, height: COVER_HEIGHT, padding: '42px 58px 36px', background: C.surface },
     plateHeader({
       paddingBottom: 18,
-      left: monoText('SELECTED WORK — INDEX', { fontSize: 19, letterSpacing: 3 }),
-      right: h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 22,
-          letterSpacing: 2,
-          color: C.subtext,
-        },
-        h('span', { color: C.ink }, position),
-        ` / ${TOTAL_LABEL}`,
-      ),
+      left: labelText('Selected work', { fontSize: 18, weight: 600 }),
+      right: labelText(`${position} / ${TOTAL_LABEL}`, {
+        fontSize: 18,
+        weight: 600,
+        color: C.ink,
+      }),
     }),
-    // Body: kind + language, serif title, accent rule on the left; kind mark on the right
     plateBody(
       h(
         'div',
-        { display: 'flex', flexDirection: 'column', maxWidth: 752 },
-        plateEyebrow(meta, { marginBottom: 22, lineWidth: 30 }),
+        { display: 'flex', flexDirection: 'column', maxWidth: 780 },
+        plateEyebrow(meta, 20),
         h(
           'div',
           {
             display: 'flex',
-            fontFamily: FONT.serif,
+            fontFamily: FONT.sans,
+            fontWeight: 700,
             fontSize: titleSize(entry.title, COVER_TITLE_TIERS),
-            lineHeight: 0.98,
+            letterSpacing: -0.04 * titleSize(entry.title, COVER_TITLE_TIERS),
+            lineHeight: 1.02,
             color: C.ink,
           },
           entry.title,
         ),
-        line(92, 8, C.accent, { marginTop: 30 }),
+        entry.tagline
+          ? h(
+              'div',
+              {
+                display: 'flex',
+                fontFamily: FONT.sans,
+                fontWeight: 400,
+                fontSize: 23,
+                lineHeight: 1.4,
+                color: C.muted,
+                marginTop: 18,
+                maxWidth: 600,
+              },
+              entry.tagline,
+            )
+          : null,
       ),
-      geometricMark(entry.action.kind, 244),
+      geometricMark(entry.action.kind, 228),
       44,
     ),
-    // Footer: identity + path-only URL line
     plateFooter({
       paddingTop: 16,
-      left: monoText(`${site.name.toUpperCase()} — PORTFOLIO`, {
-        fontSize: 15,
-        letterSpacing: 2.5,
-      }),
-      right: monoText(`/work/${entry.slug}`, { fontSize: 15, letterSpacing: 1.5 }),
+      left: labelText(`${site.name} · Portfolio`, { fontSize: 15 }),
+      right: labelText(`/work/${entry.slug}`, { fontSize: 15 }),
     }),
   )
 }
@@ -660,16 +605,18 @@ function buildCoverPlate(entry: Work, index: number): El {
 // ---------------------------------------------------------------------------
 
 function buildPortraitPlate(): El {
-  const ring = 452
   return plateScaffold(
-    { width: PORTRAIT_WIDTH, height: PORTRAIT_HEIGHT, padding: '50px 56px 44px', frameInset: 24 },
-    // Header (no hairline rule on the portrait plate)
+    {
+      width: PORTRAIT_WIDTH,
+      height: PORTRAIT_HEIGHT,
+      padding: '48px 54px 42px',
+      background: C.soft,
+    },
     plateHeader({
       border: false,
-      left: monoText('PORTRAIT — INDEX', { fontSize: 17, letterSpacing: 3 }),
-      right: monoText('FF / 01', { fontSize: 17, letterSpacing: 3 }),
+      left: labelText('Portrait', { fontSize: 17, weight: 600 }),
+      right: labelText('FF / 01', { fontSize: 17, weight: 600 }),
     }),
-    // Center: orbit ring + FF monogram + name/role
     h(
       'div',
       {
@@ -681,83 +628,33 @@ function buildPortraitPlate(): El {
         flexGrow: 1,
         width: '100%',
       },
-      h('div', {
-        position: 'absolute',
-        top: 176,
-        left: 119,
-        width: ring,
-        height: ring,
-        borderRadius: '50%',
-        border: `2px solid ${C.accent}`,
-      }),
-      h('div', {
-        position: 'absolute',
-        top: 142,
-        right: 152,
-        width: 44,
-        height: 44,
-        borderRadius: '50%',
-        backgroundColor: C.accent,
-      }),
-      h('div', {
-        position: 'absolute',
-        top: 152,
-        left: 148,
-        width: 14,
-        height: 14,
-        borderRadius: '50%',
-        backgroundColor: C.ink,
-      }),
       h(
         'div',
         {
           display: 'flex',
           alignItems: 'baseline',
-          fontFamily: FONT.serif,
-          fontSize: 330,
-          lineHeight: 0.82,
+          fontFamily: FONT.sans,
+          fontWeight: 700,
+          fontSize: 320,
+          letterSpacing: -0.06 * 320,
+          lineHeight: 0.9,
           color: C.ink,
         },
-        'F',
-        h('span', { fontStyle: 'italic', color: C.accent }, 'F'),
+        'FF',
       ),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 26,
-          letterSpacing: 6,
-          color: C.ink,
-          marginTop: 26,
-        },
-        site.name.toUpperCase(),
-      ),
-      line(64, 4, C.accent, { marginTop: 20, marginBottom: 18 }),
-      h(
-        'div',
-        {
-          display: 'flex',
-          fontFamily: FONT.mono,
-          fontSize: 16,
-          letterSpacing: 3,
-          color: C.subtext,
-          backgroundColor: C.base,
-          paddingLeft: 14,
-          paddingRight: 14,
-        },
-        `${site.role} — ${site.location}`.toUpperCase(),
-      ),
+      line(56, 4, C.ink, { marginTop: 18, marginBottom: 20, borderRadius: 2 }),
+      labelText(site.name, { fontSize: 26, weight: 600, color: C.ink }),
+      labelText(`${site.role} · ${site.location}`, {
+        fontSize: 15,
+        color: C.muted,
+        weight: 500,
+        letterSpacing: 0.6,
+      }),
     ),
-    // Footer: explicit placeholder label
     plateFooter({
       paddingTop: 16,
-      left: monoText('PORTRAIT PLACEHOLDER', {
-        fontSize: 14,
-        letterSpacing: 2.5,
-        color: C.accent,
-      }),
-      right: monoText('REPLACE /images/me.jpg', { fontSize: 14, letterSpacing: 1.5 }),
+      left: labelText('Portrait placeholder', { fontSize: 14, color: C.muted }),
+      right: labelText('Replace /images/me.jpg', { fontSize: 14, color: C.muted }),
     }),
   )
 }

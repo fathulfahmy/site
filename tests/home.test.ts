@@ -19,11 +19,8 @@ describe('home splash model', () => {
     ])
   })
 
-  it('splits the name into a roman first line and an italic final accent line', () => {
-    assert.deepEqual(homeSplash.wordmark, [
-      { text: 'Fathul', italic: false },
-      { text: 'Fahmy', italic: true },
-    ])
+  it('splits the name into wordmark lines', () => {
+    assert.deepEqual(homeSplash.wordmark, [{ text: 'Fathul' }, { text: 'Fahmy' }])
   })
 })
 

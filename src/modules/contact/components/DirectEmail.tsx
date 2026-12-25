@@ -82,11 +82,11 @@ export function DirectEmail({ values }: DirectEmailProps) {
   }
 
   return (
-    <div className="rounded-card border border-border bg-surface p-5 sm:p-8 md:p-10">
-      <p className="font-mono text-mono font-semibold text-muted uppercase">Email</p>
+    <div className="rounded-panel border border-border bg-surface p-5 sm:p-8 md:p-10">
+      <p className="text-sm font-semibold text-muted">Email</p>
       <p
         ref={emailRef}
-        className="mt-3 font-serif text-[clamp(1.5rem,4.2vw,2.5rem)] leading-tight break-words text-text select-all"
+        className="mt-3 text-[clamp(1.3rem,3.4vw,2rem)] leading-tight font-semibold tracking-[-0.02em] break-words text-text select-all"
       >
         {site.email}
       </p>
@@ -134,7 +134,7 @@ export function DirectEmail({ values }: DirectEmailProps) {
       </p>
 
       <div className="mt-8 border-t border-border pt-6">
-        <h3 className="font-mono text-mono font-semibold text-muted uppercase">Elsewhere</h3>
+        <h3 className="text-sm font-semibold text-muted">Elsewhere</h3>
         <ul className="mt-2 flex flex-wrap items-center gap-x-8">
           {socialLinks.map((link) => (
             <li key={link.href}>

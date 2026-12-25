@@ -1,6 +1,4 @@
 import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
-import jetbrainsMonoLatinUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
-import instrumentSerifLatinUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url'
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 import { MotionConfig } from 'motion/react'
 import type { ReactNode } from 'react'
@@ -37,24 +35,10 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        // Preload the latin woff2 files of the three self-hosted families.
+        // Preload the latin woff2 file of the self-hosted family.
         {
           rel: 'preload',
           href: geistLatinUrl,
-          as: 'font',
-          type: 'font/woff2',
-          crossOrigin: 'anonymous',
-        },
-        {
-          rel: 'preload',
-          href: instrumentSerifLatinUrl,
-          as: 'font',
-          type: 'font/woff2',
-          crossOrigin: 'anonymous',
-        },
-        {
-          rel: 'preload',
-          href: jetbrainsMonoLatinUrl,
           as: 'font',
           type: 'font/woff2',
           crossOrigin: 'anonymous',

@@ -7,10 +7,8 @@ import { ExperienceTimeline } from './ExperienceTimeline'
 import { SkillsStrip } from './SkillsStrip'
 
 /**
- * About page (`/about`), composed as an "Index" spread:
- * PageHeader (mono eyebrow → serif H1 with italic accent → lede → role line)
- * → 01 Profile (4:5 portrait plate + bio) → 02 Experience (4 real roles)
- * → 03 Skills (7 groups). Header and footer come from the root route.
+ * About page (`/about`): clean header, portrait + bio spread, real experience
+ * timeline, and a compact skills strip. Header and footer come from the root.
  */
 export function AboutPage() {
   const { title, eyebrow, lede } = aboutCopy
@@ -18,25 +16,17 @@ export function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <>
-            <span className="text-accent-text">{eyebrow.lead}</span> / {eyebrow.trail}
-          </>
-        }
+        eyebrow={eyebrow.lead}
         title={
           <>
             {title.lead}
-            <em className="text-accent-text italic">{title.accent}</em>
+            {title.accent}
           </>
         }
         lede={lede}
       >
-        <p className="font-mono text-mono font-semibold text-muted uppercase">
-          {site.role}
-          <span aria-hidden="true" className="mx-2 text-accent-text">
-            /
-          </span>
-          {site.location}
+        <p className="text-sm font-medium text-muted">
+          {site.role} · {site.location}
         </p>
       </PageHeader>
 

@@ -88,7 +88,7 @@ export const siteTitles = {
 export const notFoundMeta = {
   title: siteTitles.page('Page not found'),
   description:
-    "The page you were looking for isn't in the index. Browse Fathul Fahmy's work or head back home.",
+    "The page you were looking for doesn't exist. Browse Fathul Fahmy's work or head back home.",
 } as const
 
 /**

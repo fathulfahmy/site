@@ -3,8 +3,8 @@ import { useSyncExternalStore } from 'react'
 export const THEME_STORAGE_KEY = 'theme'
 
 export const THEME_COLORS = {
-  light: '#eff1f5',
-  dark: '#1e1e2e',
+  light: '#ffffff',
+  dark: '#0a0a0a',
 } as const
 
 export type Theme = keyof typeof THEME_COLORS
