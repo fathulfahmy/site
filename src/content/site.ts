@@ -16,8 +16,7 @@ export const site = {
   github: 'https://github.com/fathulfahmy',
   linkedin: 'https://linkedin.com/in/fathulfahmy',
 
-  positioningLine:
-    'I build web, mobile and AI tools, and share them openly on GitHub for anyone to use.',
+  positioningLine: 'I build web, mobile and AI tools, and share them openly for anyone to use.',
 
   footerLine:
     "I'm Fathul, a Full Stack AI Engineer in Malaysia building practical tools for the web.",
@@ -48,7 +47,7 @@ export const navItems: NavItem[] = site.nav.map((item) => ({ ...item }))
 export const socialLinks: SocialLink[] = site.socials.map((item) => ({ ...item }))
 
 export const seoDescriptions = {
-  home: 'Portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia building web, mobile and AI tools including VS Code extensions, npm packages and open-source tools.',
+  home: 'Portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia building web, mobile and AI tools and sharing them openly.',
   work: 'Browse the complete work of Fathul Fahmy, including web and mobile apps, developer tools, extensions, packages and AI experiments.',
   about:
     'About Fathul Fahmy, a Full Stack AI Engineer in Malaysia with experience at DHL IT Services, AsiaQuest and Webby, plus the tools and technologies he works with.',
