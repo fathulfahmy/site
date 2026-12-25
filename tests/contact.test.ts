@@ -704,40 +704,39 @@ describe('legacy copy fallback', () => {
 })
 
 describe('copyText fallback chain', () => {
-  it('uses the Clipboard API when it succeeds', async () => {
+  it('uses the synchronous legacy copy first and leaves the Clipboard API untouched', async () => {
     const calls: string[] = []
     const outcome = await copyText('contact@fathulfahmy.com', {
       writeClipboard: async (text) => {
         calls.push(`clipboard:${text}`)
       },
-      legacyCopy: () => {
-        calls.push('legacy')
+      legacyCopy: (text) => {
+        calls.push(`legacy:${text}`)
         return true
       },
       selectFallback: () => calls.push('select'),
     })
     assert.equal(outcome, 'copied')
-    assert.deepEqual(calls, ['clipboard:contact@fathulfahmy.com'])
+    assert.deepEqual(calls, ['legacy:contact@fathulfahmy.com'])
   })
 
-  it('falls back to execCommand when the Clipboard API rejects or throws', async () => {
-    for (const writeClipboard of [
-      () => Promise.reject(new DOMException('Denied', 'NotAllowedError')),
+  it('falls back to the Clipboard API when execCommand fails or throws', async () => {
+    for (const legacyCopy of [
+      () => false,
       () => {
-        throw new Error('clipboard unavailable')
+        throw new Error('execCommand exploded')
       },
     ]) {
       const calls: string[] = []
       const outcome = await copyText('contact@fathulfahmy.com', {
-        writeClipboard,
-        legacyCopy: (text) => {
-          calls.push(`legacy:${text}`)
-          return true
+        writeClipboard: async (text) => {
+          calls.push(`clipboard:${text}`)
         },
+        legacyCopy,
         selectFallback: () => calls.push('select'),
       })
       assert.equal(outcome, 'copied')
-      assert.deepEqual(calls, ['legacy:contact@fathulfahmy.com'])
+      assert.deepEqual(calls, ['clipboard:contact@fathulfahmy.com'])
     }
   })
 

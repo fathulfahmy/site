@@ -100,11 +100,14 @@ function tryLegacyCopy(copy: (text: string) => boolean, text: string): boolean {
 }
 
 export async function copyText(text: string, deps: CopyTextDeps = {}): Promise<CopyOutcome> {
-  const writeClipboard = deps.writeClipboard ?? defaultClipboardWriter()
-  if (writeClipboard && (await tryWriteClipboard(writeClipboard, text))) return 'copied'
-
+  // Run the synchronous execCommand path first so it stays inside the click's user gesture.
+  // Awaiting the Clipboard API first can consume that gesture in stricter browsers (notably iOS
+  // Safari), leaving the fallback unable to copy.
   const legacyCopy = deps.legacyCopy ?? defaultLegacyCopy
   if (tryLegacyCopy(legacyCopy, text)) return 'copied'
+
+  const writeClipboard = deps.writeClipboard ?? defaultClipboardWriter()
+  if (writeClipboard && (await tryWriteClipboard(writeClipboard, text))) return 'copied'
 
   deps.selectFallback?.(text)
   return 'manual'
