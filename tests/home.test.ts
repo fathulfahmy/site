@@ -31,7 +31,7 @@ describe('home selected work', () => {
     assert.equal(featured.length, 3)
     assert.deepEqual(
       featured.map((item) => item.work.slug),
-      ['kintool', 'aio-usb-drive', 'lunarkeymap'],
+      ['aio-usb-drive', 'kintool', 'lunarkeymap'],
     )
     assert.deepEqual(Object.keys(featured[0] ?? {}), ['work'])
     assert.equal(homeEntryCount, 25)

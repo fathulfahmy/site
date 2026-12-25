@@ -130,14 +130,20 @@ describe('work detail metadata helpers', () => {
     assert.equal(workOgImagePath('corporate-website-cms'), '/og/work-corporate-website-cms.png')
   })
 
-  it('formats project dates from their start and end months', () => {
+  it('formats project dates and marks actively maintained projects as Present', () => {
     const kintool = getWorkBySlug('kintool')
+    const aio = getWorkBySlug('aio-usb-drive')
+    const lunar = getWorkBySlug('lunarkeymap')
     const barter = getWorkBySlug('the-barter-app')
     const minbar = getWorkBySlug('minbar')
     assert.ok(kintool)
+    assert.ok(aio)
+    assert.ok(lunar)
     assert.ok(barter)
     assert.ok(minbar)
     assert.equal(formatWorkDate(kintool), 'Aug 2025 – Present')
+    assert.equal(formatWorkDate(aio), 'Oct 2025 – Present')
+    assert.equal(formatWorkDate(lunar), 'Jul 2023 – Present')
     assert.equal(formatWorkDate(barter), 'Oct 2024 – Feb 2025')
     assert.equal(formatWorkDate(minbar), 'Feb 2026')
   })

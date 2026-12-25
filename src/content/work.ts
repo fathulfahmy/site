@@ -50,7 +50,6 @@ const workProjects: Work[] = [
   {
     slug: 'aio-usb-drive',
     startDate: '2025-10-06',
-    endDate: '2025-10-06',
     title: 'AIO USB Drive',
     tagline: 'Build one multiboot USB for rescue, repair and installs.',
     summary:
@@ -69,7 +68,6 @@ const workProjects: Work[] = [
   {
     slug: 'lunarkeymap',
     startDate: '2023-07-08',
-    endDate: '2023-07-08',
     title: 'Lunar Keymap',
     tagline: 'LunarVim-inspired keybindings for VS Code.',
     summary:

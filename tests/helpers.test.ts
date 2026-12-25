@@ -151,9 +151,9 @@ describe('two-digit index helper', () => {
 
 describe('catalogue numbering', () => {
   it('derives 1-based numbers from the date-sorted position in workEntries', () => {
-    assert.equal(getWorkNumber('kintool'), 1)
-    assert.equal(getWorkNumber('aio-usb-drive'), 9)
-    assert.equal(getWorkNumber('corporate-website-cms'), 16)
+    assert.equal(getWorkNumber('aio-usb-drive'), 1)
+    assert.equal(getWorkNumber('kintool'), 2)
+    assert.equal(getWorkNumber('corporate-website-cms'), 17)
     assert.equal(getWorkNumber('university-courses'), 25)
     assert.equal(getWorkNumber('not-a-project'), undefined)
   })
@@ -161,7 +161,7 @@ describe('catalogue numbering', () => {
   it('orders work entries newest first, with ongoing projects at the top', () => {
     assert.deepEqual(
       workEntries.slice(0, 4).map((entry) => entry.slug),
-      ['kintool', 'urusmasjid', 'minbar', 'github-template'],
+      ['aio-usb-drive', 'kintool', 'lunarkeymap', 'urusmasjid'],
     )
     assert.equal(workEntries.at(-1)?.slug, 'university-courses')
   })
