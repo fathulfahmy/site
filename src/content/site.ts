@@ -49,7 +49,7 @@ export const socialLinks: SocialLink[] = site.socials.map((item) => ({ ...item }
 
 export const seoDescriptions = {
   home: 'Portfolio of Fathul Fahmy, a Full Stack AI Engineer in Malaysia building web, mobile and AI tools including VS Code extensions, npm packages and open-source tools.',
-  work: 'Browse all work by Fathul Fahmy, including web tools, a VS Code extension, an npm package, AI services, mobile apps and open-source starter kits.',
+  work: 'Browse the complete work of Fathul Fahmy, including web and mobile apps, developer tools, extensions, packages and AI experiments.',
   about:
     'About Fathul Fahmy, a Full Stack AI Engineer in Malaysia with experience at DHL IT Services, AsiaQuest and Webby, plus the tools and technologies he works with.',
   contact:
@@ -57,7 +57,7 @@ export const seoDescriptions = {
 } as const satisfies Record<'home' | 'work' | 'about' | 'contact', string>
 
 export const workIntro =
-  "Here's what I've built and shared, from a rescue USB builder and a VS Code extension to an npm toolkit and full-stack web apps."
+  "A collection of web apps, tools, extensions and packages I've built and shared."
 
 export const contactIntro =
   'Have a role, a question or an idea to discuss? Send a message below or email me directly.'
