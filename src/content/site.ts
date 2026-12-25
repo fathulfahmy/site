@@ -35,7 +35,7 @@ export const site = {
   // REVIEW(copy) TODO(placeholder): 3-paragraph bio for the About page, drafted
   // only from public profile and repository facts. No employer details invented.
   bio: [
-    "Hi, I'm Fathul Fahmy — a Full Stack AI Engineer based in Malaysia. I like working across the whole stack: TypeScript and JavaScript on the front end, Laravel and PHP on the server, Python and FastAPI for data and AI services, and React Native, Android and .NET MAUI for mobile.",
+    "Hi, I'm Fathul Fahmy — a Full Stack AI Engineer based in Malaysia. I like working across the whole stack: TypeScript and JavaScript on the front end; Java and Spring Boot as well as Laravel and PHP on the server; Python and FastAPI for data and AI services; and React Native, Android and .NET MAUI for mobile.",
     "I'm currently an AI Engineer at DHL IT Services, after working as a Full Stack AI Engineer at AsiaQuest. Alongside that, I've been freelancing and building open-source software since 2023 — most of the projects you'll find here started there.",
     'I enjoy small, sharp tools that solve a real problem: a VS Code extension for keyboard-driven editing, an npm toolkit for Kintone customization, firmware for split keyboards, and a growing set of local-first AI experiments. This site is where I share them.',
   ],
