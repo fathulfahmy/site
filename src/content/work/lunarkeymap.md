@@ -8,7 +8,7 @@ Lunar Keymap is a VS Code extension that brings a LunarVim-inspired workflow to 
 
 ## How to use it
 
-Install the extension from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap) or the [Open VSX Registry](https://open-vsx.org/extension/fathulfahmy/lunarkeymap). Press `ctrl+space` and follow the on-screen Which Key menu — for example `ctrl+space+b+b` lists open buffers and `ctrl+space+d+d` starts debugging.
+Install the extension from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap) or the [Open VSX Registry](https://open-vsx.org/extension/fathulfahmy/lunarkeymap). Press `ctrl+space` and follow the on-screen Which Key menu. For example, `ctrl+space+b+b` lists open buffers and `ctrl+space+d+d` starts debugging.
 
 The README includes the full keybinding tables. Both the default settings and the leader shortcut can be changed in configuration, and the extension ships with a changelog and contribution guide.
 

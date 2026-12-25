@@ -8,7 +8,7 @@ Event Management System is a web-based esports event management system built wit
 
 ## How to use it
 
-1. Import `database/schema.sql` into MySQL; it creates the `esportsdb` database and its seed data.
+1. Import `database/schema.sql` into MySQL. It creates the `esportsdb` database and its seed data.
 2. Update the credentials in `php/connect.php` if they differ from the defaults (`root` with an empty password).
 3. From the repository root, start PHP's built-in server and open the home page:
 

@@ -8,7 +8,7 @@ This repository collects compiled QMK and Vial firmware together with keymap fil
 
 ## How to use it
 
-These steps are for the QMK firmware; Linux users can also flash with the QMK CLI via `qmk flash -kb crkbd/rev1 -km default`.
+These steps are for the QMK firmware. Linux users can also flash with the QMK CLI via `qmk flash -kb crkbd/rev1 -km default`.
 
 1. Unplug USB and disconnect the TRRS cable between the halves.
 2. Open [QMK Toolbox](https://qmk.fm/toolbox), click **Open** and pick a `.hex` from `firmware/`, for example `firmware/crkbd_rev1_qmk-default.hex`.
@@ -18,7 +18,7 @@ These steps are for the QMK firmware; Linux users can also flash with the QMK CL
 
 To edit the layout, load the desired JSON from `keymap/` into [config.qmk.fm](https://config.qmk.fm/#/crkbd/rev1/LAYOUT_split_3x6_3) with layout `LAYOUT_split_3x6_3`, compile, download the firmware and flash it with QMK Toolbox. Only QMK Configurator JSON exports can be imported, not KLE JSON.
 
-For Vial, each half has its own firmware file (`crkbd_rev1_vial-default-left.hex` and `-right.hex`); flash the correct side, then remap keys in the [Vial Desktop App](https://get.vial.today/download/) or [Vial Web](https://vial.rocks/). Do not flash the left file to the right half or vice versa.
+For Vial, each half has its own firmware file (`crkbd_rev1_vial-default-left.hex` and `-right.hex`). Flash the correct side, then remap keys in the [Vial Desktop App](https://get.vial.today/download/) or [Vial Web](https://vial.rocks/). Do not flash the left file to the right half or vice versa.
 
 ## How it's built
 

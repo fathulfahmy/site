@@ -15,7 +15,7 @@ uv sync
 uv run python main.py
 ```
 
-The app opens a webcam window; press `q` to close it. Model files live under `models/`, and dependencies are declared in `pyproject.toml` (mediapipe, numpy and opencv-python).
+The app opens a webcam window. Press `q` to close it. Model files live under `models/`, and dependencies are declared in `pyproject.toml` (mediapipe, numpy and opencv-python).
 
 ## How it's built
 

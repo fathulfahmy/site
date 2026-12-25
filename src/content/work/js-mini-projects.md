@@ -15,7 +15,7 @@ npm install
 npm run build-css
 ```
 
-That script runs the Tailwind CLI and writes `public/styles.css`; remove `--watch` if you want a one-off build.
+That script runs the Tailwind CLI and writes `public/styles.css`. Remove `--watch` if you want a one-off build.
 
 ## How it's built
 

@@ -14,7 +14,7 @@ Minbar is a minimal Zebar widget pack for GlazeWM that renders a single compact 
 
 ## How it's built
 
-The widget is plain HTML, CSS and JavaScript served by Zebar as a static zpack. `zpack.json` declares one non-resizable, non-transparent widget named `default` and includes the HTML and CSS files; the bar sizes itself to a single 20px row.
+The widget is plain HTML, CSS and JavaScript served by Zebar as a static zpack. `zpack.json` declares one non-resizable, non-transparent widget named `default` and includes the HTML and CSS files. The bar sizes itself to a single 20px row.
 
 ## Links
 

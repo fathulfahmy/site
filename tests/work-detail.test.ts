@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { getWorkBySlug, workEntries, workLastUpdated } from '../src/content/work.ts'
+import { formatWorkDate, getWorkBySlug, workEntries } from '../src/content/work.ts'
 import { isExternalHref, renderMarkdown } from '../src/lib/markdown.ts'
 import {
   buildWorkJsonLd,
@@ -130,8 +130,16 @@ describe('work detail metadata helpers', () => {
     assert.equal(workOgImagePath('corporate-website-cms'), '/og/work-corporate-website-cms.png')
   })
 
-  it('exposes one shared last-updated date for work detail pages', () => {
-    assert.match(workLastUpdated, /^[A-Z][a-z]+ \d{4}$/)
+  it('formats project dates from their start and end months', () => {
+    const kintool = getWorkBySlug('kintool')
+    const barter = getWorkBySlug('the-barter-app')
+    const minbar = getWorkBySlug('minbar')
+    assert.ok(kintool)
+    assert.ok(barter)
+    assert.ok(minbar)
+    assert.equal(formatWorkDate(kintool), 'Aug 2025 – Present')
+    assert.equal(formatWorkDate(barter), 'Oct 2024 – Feb 2025')
+    assert.equal(formatWorkDate(minbar), 'Feb 2026')
   })
 
   it('adds a quieter "View source on GitHub" link when the repo differs from the primary action', () => {
@@ -191,6 +199,7 @@ describe('work detail metadata helpers', () => {
         slug: 'demo',
         title: 'Demo',
         tagline: 'Demo tagline',
+        startDate: '2025-01',
         summary: 'Demo summary',
         kind: 'website',
         topics: [],

@@ -8,7 +8,7 @@ AIO USB Drive is a curated list of diagnostic, rescue and installer tools that a
 
 ## How to use it
 
-You need a USB drive of at least 32 GB; 64 GB is recommended if you want every program on the list.
+You need a USB drive of at least 32 GB. A 64 GB drive is recommended if you want every program on the list.
 
 1. Format the USB drive.
 2. Download and extract Ventoy.

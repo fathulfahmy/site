@@ -8,6 +8,10 @@ export interface Work {
 
   tagline: string
 
+  startDate: string
+
+  endDate?: string
+
   summary: string
 
   kind: ActionKind
@@ -42,9 +46,11 @@ function repoSource(slug: string): string {
   return `${GITHUB}/${slug}`
 }
 
-export const workEntries: Work[] = [
+const workProjects: Work[] = [
   {
     slug: 'aio-usb-drive',
+    startDate: '2025-10-06',
+    endDate: '2025-10-06',
     title: 'AIO USB Drive',
     tagline: 'Build one multiboot USB for rescue, repair and installs.',
     summary:
@@ -62,6 +68,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'lunarkeymap',
+    startDate: '2023-07-08',
+    endDate: '2023-07-08',
     title: 'Lunar Keymap',
     tagline: 'LunarVim-inspired keybindings for VS Code.',
     summary:
@@ -79,6 +87,7 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'kintool',
+    startDate: '2025-08-29',
     title: 'Kintool',
     tagline: 'One toolkit for Kintone JavaScript customization.',
     summary:
@@ -97,6 +106,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'min-keyboard-tester',
+    startDate: '2023-07-18',
+    endDate: '2023-07-18',
     title: 'Min Keyboard Tester',
     tagline: 'Press a key, see it light up on screen.',
     summary:
@@ -115,6 +126,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'corne-keyboard',
+    startDate: '2023-07-21',
+    endDate: '2023-07-21',
     title: 'Corne Keyboard',
     tagline: 'QMK and Vial firmware for the Corne split keyboard.',
     summary:
@@ -132,6 +145,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'dotfiles-wsl',
+    startDate: '2023-06-09',
+    endDate: '2023-06-09',
     title: 'Dotfiles WSL',
     tagline: 'A keyboard-driven Windows and WSL desktop setup.',
     summary:
@@ -150,6 +165,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'dotfiles-linux',
+    startDate: '2023-06-20',
+    endDate: '2023-06-20',
     title: 'Dotfiles Linux',
     tagline: 'An X11 desktop built around i3, XFCE and Neovim.',
     summary:
@@ -168,6 +185,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'js-mini-projects',
+    startDate: '2023-10-10',
+    endDate: '2023-10-10',
     title: 'JS Mini Projects',
     tagline: 'Nine small vanilla JavaScript UI components.',
     summary:
@@ -186,6 +205,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'roadmapsh-fullstack',
+    startDate: '2025-05-19',
+    endDate: '2025-05-19',
     title: 'Roadmap.sh Full Stack',
     tagline: 'Notes and exercises from the roadmap.sh full stack path.',
     summary:
@@ -204,6 +225,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'university-courses',
+    startDate: '2023-02-10',
+    endDate: '2023-02-10',
     title: 'University Courses',
     tagline: 'Lab exercises, assignments and cheatsheets from CS courses.',
     summary:
@@ -222,6 +245,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'github-template',
+    startDate: '2026-01-05',
+    endDate: '2026-01-05',
     title: 'GitHub Template',
     tagline: 'A ready-made repository template with community health files.',
     summary:
@@ -247,6 +272,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'pose-detection',
+    startDate: '2025-12-29',
+    endDate: '2025-12-29',
     title: 'Pose Detection',
     tagline: 'Real-time pose landmarks from a webcam.',
     summary:
@@ -265,6 +292,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'yaml',
+    startDate: '2025-08-03',
+    endDate: '2025-08-03',
     title: 'YAML',
     tagline: 'Catppuccin colors as reusable YAML anchors.',
     summary:
@@ -283,6 +312,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'urusmasjid',
+    startDate: '2026-03-20',
+    endDate: '2026-03-20',
     title: 'Urus Masjid',
     tagline: 'Mosque management for donations, spending and supplies.',
     summary:
@@ -301,6 +332,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'the-breathing-app',
+    startDate: '2024-06-26',
+    endDate: '2024-06-26',
     title: 'The Breathing App',
     tagline: 'Guided breathing exercises with progress records.',
     summary:
@@ -319,6 +352,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'the-barter-app',
+    startDate: '2024-10',
+    endDate: '2025-02',
     title: 'The Barter App',
     tagline: 'A mobile marketplace for swapping services.',
     summary:
@@ -337,6 +372,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'the-barter-app-backend',
+    startDate: '2024-10-17',
+    endDate: '2024-10-17',
     title: 'The Barter App Backend',
     tagline: 'Laravel REST API and admin panel for The Barter App.',
     summary:
@@ -355,6 +392,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'minbar',
+    startDate: '2026-02-21',
+    endDate: '2026-02-21',
     title: 'Minbar',
     tagline: 'A compact top bar widget pack for GlazeWM and Zebar.',
     summary: 'A minimal Zebar widget pack for GlazeWM that adds a clean, compact top bar.',
@@ -372,6 +411,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'medical-imaging-agent',
+    startDate: '2025-12-06',
+    endDate: '2025-12-06',
     title: 'Medical Imaging Agent',
     tagline: 'Local LLM analysis of medical images into structured findings.',
     summary:
@@ -390,6 +431,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'google-doc-sheet-bypass',
+    startDate: '2025-12-10',
+    endDate: '2025-12-10',
     title: 'Google Doc Sheet Bypass',
     tagline: 'Download public Google Docs and Sheets as files.',
     summary:
@@ -408,6 +451,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'face-recognition',
+    startDate: '2025-10-07',
+    endDate: '2025-10-07',
     title: 'Face Recognition',
     tagline: 'Live webcam face recognition with two interchangeable engines.',
     summary:
@@ -426,6 +471,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'event-management-system',
+    startDate: '2023-12',
+    endDate: '2024-03',
     title: 'Event Management System',
     tagline: 'PHP and MySQL esports event management on the web.',
     summary:
@@ -444,6 +491,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'debt-collector',
+    startDate: '2024-12-27',
+    endDate: '2024-12-27',
     title: 'Debt Collector',
     tagline: 'An Android app for tracking money owed to you.',
     summary:
@@ -462,6 +511,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'css',
+    startDate: '2025-03-29',
+    endDate: '2025-03-29',
     title: 'CSS',
     tagline: 'Catppuccin palettes as ready-to-use CSS stylesheets.',
     summary:
@@ -480,6 +531,8 @@ export const workEntries: Work[] = [
   },
   {
     slug: 'corporate-website-cms',
+    startDate: '2024-07-07',
+    endDate: '2024-07-07',
     title: 'Corporate Website CMS',
     tagline: 'Laravel and Filament CMS for a research corporate site.',
     summary:
@@ -497,6 +550,46 @@ export const workEntries: Work[] = [
     cover: '/images/work/corporate-website-cms.png',
   },
 ]
+
+const WORK_MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const
+
+function formatWorkMonth(value: string): string {
+  const [year, month] = value.split('-')
+  const label = WORK_MONTHS[Number(month) - 1] ?? ''
+  return `${label} ${year}`
+}
+
+export function formatWorkDate(work: Pick<Work, 'startDate' | 'endDate'>): string {
+  const start = formatWorkMonth(work.startDate)
+  if (!work.endDate) return `${start} – Present`
+  if (work.endDate.slice(0, 7) === work.startDate.slice(0, 7)) return start
+  return `${start} – ${formatWorkMonth(work.endDate)}`
+}
+
+function workSortKey(work: Work): string {
+  if (!work.endDate) return '9999-12-31'
+  return work.endDate.length === 7 ? `${work.endDate}-31` : work.endDate
+}
+
+function compareWorkByDateDesc(a: Work, b: Work): number {
+  const byDate = workSortKey(b).localeCompare(workSortKey(a))
+  return byDate !== 0 ? byDate : a.title.localeCompare(b.title)
+}
+
+export const workEntries: Work[] = [...workProjects].sort(compareWorkByDateDesc)
 
 export function getWorkBySlug(slug: string): Work | undefined {
   return workEntries.find((entry) => entry.slug === slug)
@@ -520,5 +613,3 @@ export function workPath(slug: string): string {
 }
 
 export const workCount = workEntries.length
-
-export const workLastUpdated = 'December 2026'

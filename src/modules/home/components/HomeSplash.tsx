@@ -14,13 +14,7 @@ const WORDMARK_LINE = 'pb-[0.1em]'
 const WORDMARK_MASK = '-mb-[0.1em]'
 
 export function HomeSplash() {
-  const lines = homeSplash.wordmark.map((line, index) =>
-    index === homeSplash.wordmark.length - 1 ? (
-      <span className="text-accent">{line.text}</span>
-    ) : (
-      line.text
-    ),
-  )
+  const lines = homeSplash.wordmark.map((line) => line.text)
 
   return (
     <section className="relative overflow-hidden border-b-2 border-border bg-bg">

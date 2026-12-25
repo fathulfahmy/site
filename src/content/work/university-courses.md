@@ -19,7 +19,7 @@ Java exercises live under `oop/src/`, assembly labs and cheatsheets under `assem
 
 ## How it's built
 
-The repository is a straightforward archive of source files by course: C and C++ for the programming and data structures courses, Java for OOP, assembly for the architecture labs, and HTML, CSS and JavaScript for web programming. There is no build system tying the folders together — each lab is opened or compiled on its own.
+The repository is a straightforward archive of source files by course: C and C++ for the programming and data structures courses, Java for OOP, assembly for the architecture labs, and HTML, CSS and JavaScript for web programming. There is no build system tying the folders together. Each lab is opened or compiled on its own.
 
 ## Links
 

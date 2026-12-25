@@ -8,14 +8,14 @@ Face Recognition is a real-time webcam face recognition application built with O
 
 ## How to use it
 
-Add one folder per person to `face_recognition_db/`, with face images inside — the repo includes an example folder for Fathul. Then run:
+Add one folder per person to `face_recognition_db/`, with face images inside. The repo includes an example folder for Fathul. Then run:
 
 ```bash
 uv sync
 uv run python app/main.py
 ```
 
-The app opens a webcam window with the recognition overlay; press `q` to close it.
+The app opens a webcam window with the recognition overlay. Press `q` to close it.
 
 ## How it's built
 

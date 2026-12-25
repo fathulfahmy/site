@@ -4,7 +4,7 @@ Theme colors are often first defined for one target (a terminal, an editor, a st
 
 ## What it is
 
-YAML is the Catppuccin color palette exposed as YAML anchors. All four flavors — Latte, Frappé, Macchiato and Mocha — have every color available as a reusable anchor, so other YAML files can reference them instead of repeating raw hex codes. The repository also includes a Whiskers template (`template.tera`) that generates `catppuccin.yaml`.
+YAML is the Catppuccin color palette exposed as YAML anchors. All four flavors (Latte, Frappé, Macchiato and Mocha) have every color available as a reusable anchor, so other YAML files can reference them instead of repeating raw hex codes. The repository also includes a Whiskers template (`template.tera`) that generates `catppuccin.yaml`.
 
 ## How to use it
 

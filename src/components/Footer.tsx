@@ -7,7 +7,7 @@ import { ArrowRightIcon } from './icons'
 import { Container } from './layout'
 
 const footerLinkClass =
-  'link-underline inline-flex min-h-11 items-center text-left text-sm font-medium text-muted transition-colors duration-150 ease-out-soft hover:text-text data-[status=active]:font-semibold data-[status=active]:text-text'
+  'link-underline inline-flex min-h-11 items-center text-left text-sm font-normal text-text transition-colors duration-150 ease-out-soft hover:text-accent'
 
 const footerHeadingClass = 'text-sm font-semibold text-text'
 
@@ -53,7 +53,7 @@ export function Footer() {
             <ul className="mt-3 flex flex-col items-start">
               {socialLinks.map((link) => (
                 <li key={link.href}>
-                  <ExternalLink href={link.href} className="min-h-11 text-sm text-muted">
+                  <ExternalLink href={link.href} className="min-h-11 text-sm font-normal text-text">
                     {link.label}
                   </ExternalLink>
                 </li>

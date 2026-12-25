@@ -14,7 +14,7 @@ cp .env.example .env.local
 npm start
 ```
 
-Fill in your Stripe and Stream Chat keys in `.env.local` before starting. Use `npm run android` or `npm run ios` for a native build; `npm test` runs the Jest suite.
+Fill in your Stripe and Stream Chat keys in `.env.local` before starting. Use `npm run android` or `npm run ios` for a native build. `npm test` runs the Jest suite.
 
 ## How it's built
 

@@ -1,6 +1,6 @@
 ## The problem
 
-Starting a new repository with issue templates, a pull request template, contributing guide, security policy and code of conduct means copying the same files every time — or forgetting half of them.
+Starting a new repository with issue templates, a pull request template, contributing guide, security policy and code of conduct means copying the same files every time, or forgetting half of them.
 
 ## What it is
 
@@ -8,11 +8,11 @@ GitHub Template is a repository template that ships those community health files
 
 ## How to use it
 
-Click **Use this template on GitHub** to create a new repository, or clone the repo and replace the `changethis_*` tokens. The README opens with a list of those tokens — name, description, repository owner, author details, contact emails, discussion and social links, quick start steps, feature bullets, docs URL and license name. Search and replace each token, then update the README sections and you have a consistent starting point.
+Click **Use this template on GitHub** to create a new repository, or clone the repo and replace the `changethis_*` tokens. The README opens with a list of those tokens: name, description, repository owner, author details, contact emails, discussion and social links, quick start steps, feature bullets, docs URL and license name. Search and replace each token, then update the README sections and you have a consistent starting point.
 
 ## How it's built
 
-Everything is configuration and Markdown: `.github/` holds the issue forms (`ISSUE_TEMPLATE/bug-report.yml`, `feature-request.yml`, `config.yml`), `pull_request_template.md`, `FUNDING.yml` and the `workflows/` definitions. `.editorconfig` sets shared editor rules. The template is intentionally tool-agnostic; the tokens let it fit any language or framework.
+Everything is configuration and Markdown: `.github/` holds the issue forms (`ISSUE_TEMPLATE/bug-report.yml`, `feature-request.yml`, `config.yml`), `pull_request_template.md`, `FUNDING.yml` and the `workflows/` definitions. `.editorconfig` sets shared editor rules. The template is intentionally tool-agnostic. The tokens let it fit any language or framework.
 
 ## Links
 

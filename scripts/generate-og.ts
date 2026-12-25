@@ -13,6 +13,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import satori, { type Font } from 'satori'
 import sharp from 'sharp'
+import { siGithub, siGooglesheets, siLinux } from 'simple-icons'
 
 import { site, staticOgCopy } from '../src/content/site.ts'
 import { type ActionKind, type Work, workEntries } from '../src/content/work.ts'
@@ -127,19 +128,73 @@ const ICON_SVG: Record<ActionKind, string> = {
   source: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${C.accent}"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
 }
 
-const iconPngCache = new Map<ActionKind, string>()
+const LUCIDE_DIR = path.join(ROOT, 'node_modules', 'lucide-static', 'icons')
 
-function iconPngDataUrl(kind: ActionKind): string {
-  const cached = iconPngCache.get(kind)
+function lucideIcon(name: string): string {
+  const raw = readFileSync(path.join(LUCIDE_DIR, `${name}.svg`), 'utf8')
+  return raw
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace('stroke="currentColor"', `stroke="${C.accent}"`)
+    .replace('stroke-width="2"', 'stroke-width="1.5"')
+}
+
+function filledIcon(pathData: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${C.accent}"><g transform="translate(1.5 1.5) scale(0.875)"><path d="${pathData}"/></g></svg>`
+}
+
+const CUSTOM_ICON_ATTRS = `xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${C.accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`
+
+const CUSTOM_ICONS = {
+  kintone: `<svg ${CUSTOM_ICON_ATTRS}><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8.5 7.5v9"/><path d="m15.5 7.5-5 4.5 5 4.5"/></svg>`,
+  splitKeyboard: `<svg ${CUSTOM_ICON_ATTRS}><rect x="1.5" y="7.5" width="9" height="9" rx="2.5"/><rect x="13.5" y="7.5" width="9" height="9" rx="2.5"/><path d="M4 10.5h1M7 10.5h1M4 13.5h1M7 13.5h1"/><path d="M16 10.5h1M19 10.5h1M16 13.5h1M19 13.5h1"/></svg>`,
+  windows: filledIcon(
+    'M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623',
+  ),
+  jackInTheBox: `<svg ${CUSTOM_ICON_ATTRS}><rect x="4" y="14" width="16" height="6.5" rx="1.5"/><path d="M4 14 2.5 10.5l5-1.5L9 14"/><path d="M20 14l1.5-3.5-5-1.5L15 14"/><path d="M12 14v-3.5"/><circle cx="12" cy="7.5" r="3"/><path d="M9.5 5.5 12 3l2.5 2.5"/><circle cx="10.9" cy="7.4" r="0.45" fill="${C.accent}" stroke="none"/><circle cx="13.1" cy="7.4" r="0.45" fill="${C.accent}" stroke="none"/><path d="M10.8 9c.7.6 1.7.6 2.4 0"/><path d="m12 16.2.55 1.25 1.25.55-1.25.55L12 19.8l-.55-1.25-1.25-.55 1.25-.55z"/></svg>`,
+  poseKeypoints: `<svg ${CUSTOM_ICON_ATTRS}><circle cx="12" cy="4.2" r="2"/><path d="M12 6.2v4.3"/><path d="M12 7.5 6.8 9.5 4 14.5"/><path d="M12 7.5l5.2 2L20 14.5"/><path d="M12 10.5 8.5 15 7 20"/><path d="M12 10.5 15.5 15 17 20"/><circle cx="4" cy="14.5" r="1" fill="${C.accent}" stroke="none"/><circle cx="20" cy="14.5" r="1" fill="${C.accent}" stroke="none"/><circle cx="7" cy="20" r="1" fill="${C.accent}" stroke="none"/><circle cx="17" cy="20" r="1" fill="${C.accent}" stroke="none"/><circle cx="12" cy="10.5" r="1.1" fill="${C.accent}" stroke="none"/></svg>`,
+} as const
+
+const PROJECT_ICON_SOURCES: Record<string, () => string> = {
+  'aio-usb-drive': () => lucideIcon('usb'),
+  lunarkeymap: () => lucideIcon('moon'),
+  kintool: () => CUSTOM_ICONS.kintone,
+  'min-keyboard-tester': () => lucideIcon('keyboard'),
+  'corne-keyboard': () => CUSTOM_ICONS.splitKeyboard,
+  'dotfiles-wsl': () => CUSTOM_ICONS.windows,
+  'dotfiles-linux': () => filledIcon(siLinux.path),
+  'js-mini-projects': () => CUSTOM_ICONS.jackInTheBox,
+  'roadmapsh-fullstack': () => lucideIcon('notebook'),
+  'university-courses': () => lucideIcon('graduation-cap'),
+  'github-template': () => filledIcon(siGithub.path),
+  'pose-detection': () => CUSTOM_ICONS.poseKeypoints,
+  yaml: () => lucideIcon('cat'),
+  urusmasjid: () => lucideIcon('mosque'),
+  'the-breathing-app': () => lucideIcon('wind'),
+  'the-barter-app': () => lucideIcon('arrow-left-right'),
+  'the-barter-app-backend': () => lucideIcon('arrow-left-right'),
+  minbar: () => lucideIcon('panel-top'),
+  'medical-imaging-agent': () => lucideIcon('bot-plus'),
+  'google-doc-sheet-bypass': () => filledIcon(siGooglesheets.path),
+  'face-recognition': () => lucideIcon('scan-face'),
+  'event-management-system': () => lucideIcon('users'),
+  'debt-collector': () => lucideIcon('banknote'),
+  css: () => lucideIcon('cat'),
+  'corporate-website-cms': () => lucideIcon('building-2'),
+}
+
+const iconPngCache = new Map<string, string>()
+
+function iconPngDataUrl(key: string, svg: string): string {
+  const cached = iconPngCache.get(key)
   if (cached) return cached
-  const png = new Resvg(ICON_SVG[kind], { fitTo: { mode: 'width', value: 512 } }).render().asPng()
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: 512 } }).render().asPng()
   const dataUrl = `data:image/png;base64,${Buffer.from(png).toString('base64')}`
-  iconPngCache.set(kind, dataUrl)
+  iconPngCache.set(key, dataUrl)
   return dataUrl
 }
 
-function actionIcon(kind: ActionKind, size: number): El {
-  const iconSize = Math.round(size * 0.52)
+function iconTile(svg: string, size: number, key: string, iconRatio = 0.52): El {
+  const iconSize = Math.round(size * iconRatio)
   return h(
     'div',
     {
@@ -153,8 +208,18 @@ function actionIcon(kind: ActionKind, size: number): El {
       backgroundColor: C.soft,
       border: `1px solid ${C.accentBorder}`,
     },
-    image(iconPngDataUrl(kind), iconSize),
+    image(iconPngDataUrl(key, svg), iconSize),
   )
+}
+
+function actionIcon(kind: ActionKind, size: number): El {
+  return iconTile(ICON_SVG[kind], size, `kind:${kind}`)
+}
+
+function projectIcon(slug: string, size: number): El {
+  const source = PROJECT_ICON_SOURCES[slug]
+  if (!source) throw new Error(`Missing project cover icon for ${slug}`)
+  return iconTile(source(), size, `project:${slug}`, 0.58)
 }
 
 interface TitleTier {
@@ -168,14 +233,6 @@ const OG_TITLE_TIERS: readonly TitleTier[] = [
   { maxLength: 22, size: 68 },
   { maxLength: 30, size: 56 },
   { size: 46 },
-]
-
-const COVER_TITLE_TIERS: readonly TitleTier[] = [
-  { maxLength: 8, size: 96 },
-  { maxLength: 12, size: 86 },
-  { maxLength: 18, size: 74 },
-  { maxLength: 24, size: 62 },
-  { size: 54 },
 ]
 
 function titleSize(title: string, tiers: readonly TitleTier[]): number {
@@ -425,53 +482,18 @@ function ogSpecs(): OgSpec[] {
 }
 
 function buildCoverPlate(entry: Work): El {
-  const kind = KIND_LABEL[entry.action.kind]
-  const meta = entry.language ? `${kind} · ${entry.language}` : kind
-  return plateScaffold(
+  return h(
+    'div',
     {
+      position: 'relative',
       width: COVER_WIDTH,
       height: COVER_HEIGHT,
-      padding: '64px 68px',
-      background: C.surface,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: C.surface,
     },
-    plateBody(
-      h(
-        'div',
-        { display: 'flex', flexDirection: 'column', maxWidth: 800 },
-        plateEyebrow(meta, 20),
-        h(
-          'div',
-          {
-            display: 'flex',
-            fontFamily: FONT.sans,
-            fontWeight: 800,
-            fontSize: titleSize(entry.title, COVER_TITLE_TIERS),
-            letterSpacing: -0.035 * titleSize(entry.title, COVER_TITLE_TIERS),
-            lineHeight: 1.06,
-            color: C.ink,
-          },
-          entry.title,
-        ),
-        entry.tagline
-          ? h(
-              'div',
-              {
-                display: 'flex',
-                fontFamily: FONT.sans,
-                fontWeight: 400,
-                fontSize: 23,
-                lineHeight: 1.4,
-                color: C.muted,
-                marginTop: 18,
-                maxWidth: 620,
-              },
-              entry.tagline,
-            )
-          : null,
-      ),
-      actionIcon(entry.action.kind, 240),
-      48,
-    ),
+    projectIcon(entry.slug, 360),
   )
 }
 

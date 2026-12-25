@@ -1,6 +1,12 @@
 import { Link } from '@tanstack/react-router'
 
-import { type ActionKind, type Work, resolveActionLabel, workPath } from '@/content/work'
+import {
+  type ActionKind,
+  type Work,
+  formatWorkDate,
+  resolveActionLabel,
+  workPath,
+} from '@/content/work'
 import { cn } from '@/lib/cn'
 
 import { ExternalLink } from './ExternalLink'
@@ -23,7 +29,9 @@ const KIND_BADGE: Record<ActionKind, string> = {
 export function WorkCard({ work, eager = false, className }: WorkCardProps) {
   const actionLabel = resolveActionLabel(work.action)
   const detailPath = workPath(work.slug)
-  const meta = [KIND_BADGE[work.action.kind], work.language].filter(Boolean).join(' · ')
+  const meta = [KIND_BADGE[work.action.kind], work.language, formatWorkDate(work)]
+    .filter(Boolean)
+    .join(' · ')
 
   return (
     <article className={cn('work-card group relative flex h-full flex-col', className)}>
@@ -41,7 +49,7 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col px-0.5 pt-4">
-        <h3 className="text-h3 font-medium text-text">
+        <h3 className="text-h2 font-medium text-text">
           <Link
             to={detailPath}
             className="work-card-link rounded-md after:absolute after:inset-0 after:content-[''] hover:underline hover:underline-offset-4"
@@ -50,7 +58,7 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
           </Link>
         </h3>
 
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-sm text-muted">
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-sm leading-[1.125rem] text-muted">
           <span>{meta}</span>
           {work.featured ? (
             <>

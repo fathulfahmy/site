@@ -16,13 +16,13 @@
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.03em;
 
-  --text-h1: clamp(2rem, 3vw, 2.875rem);
-  --text-h1--line-height: 1.2;
-  --text-h1--letter-spacing: -0.02em;
+  --text-h1: clamp(2rem, 2.2vw + 1.1rem, 2.5rem);
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: normal;
 
-  --text-h2: clamp(1.375rem, 0.9vw + 1.1rem, 1.75rem);
-  --text-h2--line-height: 1.25;
-  --text-h2--letter-spacing: -0.01em;
+  --text-h2: 1.375rem;
+  --text-h2--line-height: 1.2727;
+  --text-h2--letter-spacing: normal;
 
   --text-h3: clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem);
   --text-h3--line-height: 1.4;
@@ -65,6 +65,12 @@
   --primary: #222222;
   --primary-hover: #000000;
   --on-primary: #ffffff;
+  --brand: #1473e6;
+  --brand-soft: #eff6ff;
+  --brand-soft-2: #dbeafe;
+  --brand-border: #bfdbfe;
+  --brand-gradient: linear-gradient(90deg, #1473e6 0%, #0b5cd5 50%, #0847a6 100%);
+  --on-brand: #ffffff;
   --accent: #0b5cd5;
   --accent-hover: #0847a6;
   --on-accent: #ffffff;
@@ -91,6 +97,12 @@
   --primary: #f7f7f7;
   --primary-hover: #ffffff;
   --on-primary: #121212;
+  --brand: #1473e6;
+  --brand-soft: #10213a;
+  --brand-soft-2: #132b4d;
+  --brand-border: #1e3f6b;
+  --brand-gradient: linear-gradient(90deg, #1473e6 0%, #0b5cd5 50%, #0847a6 100%);
+  --on-brand: #ffffff;
   --accent: #7aa7ff;
   --accent-hover: #a3c4ff;
   --on-accent: #ffffff;
@@ -116,6 +128,11 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-on-primary: var(--on-primary);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-2: var(--brand-soft-2);
+  --color-brand-border: var(--brand-border);
+  --color-on-brand: var(--on-brand);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
@@ -203,6 +220,10 @@
 }
 
 @layer components {
+  .bg-brand-gradient {
+    background-image: var(--brand-gradient);
+  }
+
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;

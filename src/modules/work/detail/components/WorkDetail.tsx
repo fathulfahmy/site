@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { ExternalLink } from '@/components/ExternalLink'
 import { Reveal } from '@/components/motion'
-import { type Work, resolveActionLabel, workLastUpdated } from '@/content/work'
+import { type Work, formatWorkDate, resolveActionLabel } from '@/content/work'
 
 import { getWorkBodyHtml } from '../work-body'
 import { secondarySourceLink } from '../work-meta'
@@ -37,7 +37,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
           {work.title}
         </h1>
         <p className="max-w-[48ch] text-lede text-muted">{work.tagline}</p>
-        <p className="text-sm font-medium text-muted">Last updated {workLastUpdated}</p>
+        <p className="text-sm font-medium text-muted">{formatWorkDate(work)}</p>
       </header>
 
       <aside

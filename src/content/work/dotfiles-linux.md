@@ -1,6 +1,6 @@
 ## The problem
 
-A productive Linux desktop is a pile of small configs — window manager, terminal, shell, status bar, compositor, launcher, notifications — and keeping them consistent across machines takes effort.
+A productive Linux desktop is a pile of small configs, including the window manager, terminal, shell, status bar, compositor, launcher and notifications. Keeping them consistent across machines takes effort.
 
 ## What it is
 
@@ -16,7 +16,7 @@ cp -r ~/dotfiles-linux/.config ~/.config
 cp ~/dotfiles-linux/.zshrc ~/dotfiles-linux/.xinitrc ~/dotfiles-linux/.Xresources ~/
 ```
 
-Review the files and back up your existing configuration first — the `.config` folder contains `alacritty`, `dunst`, `i3`, `lvim`, `nvim`, `rofi`, `picom.conf` and `starship.toml`, while `etc/` holds LightDM, udev and X11 files. The README links to per-topic guide pages for the i3, XFCE and terminal setups.
+Review the files and back up your existing configuration first. The `.config` folder contains `alacritty`, `dunst`, `i3`, `lvim`, `nvim`, `rofi`, `picom.conf` and `starship.toml`, while `etc/` holds LightDM, udev and X11 files. The README links to per-topic guide pages for the i3, XFCE and terminal setups.
 
 ## How it's built
 
