@@ -17,7 +17,7 @@ export function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Contact" lede={contactIntro} />
+      <PageHeader title="Contact" lede={contactIntro} />
 
       <Section aria-labelledby="contact-form-heading" className="pt-10 md:pt-12 lg:pt-14">
         <Container>

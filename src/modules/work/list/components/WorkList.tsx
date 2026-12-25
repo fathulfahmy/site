@@ -16,7 +16,7 @@ const FEATURED = formatWorkNumber(getFeaturedWork().length)
 export function WorkList() {
   return (
     <>
-      <PageHeader eyebrow="Projects" title="Work" lede={workIntro}>
+      <PageHeader title="Work" lede={workIntro}>
         <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-muted">
           <span className="rounded-pill bg-surface-2 px-3 py-1.5 text-text">{TOTAL} projects</span>
           <span className="rounded-pill bg-surface-2 px-3 py-1.5 text-text">

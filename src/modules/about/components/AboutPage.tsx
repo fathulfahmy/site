@@ -11,12 +11,11 @@ import { SkillsStrip } from './SkillsStrip'
  * timeline, and a compact skills strip. Header and footer come from the root.
  */
 export function AboutPage() {
-  const { title, eyebrow, lede } = aboutCopy
+  const { title, lede } = aboutCopy
 
   return (
     <>
       <PageHeader
-        eyebrow={eyebrow.lead}
         title={
           <>
             {title.lead}

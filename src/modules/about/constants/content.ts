@@ -10,7 +10,6 @@ export const aboutMeta = {
 } as const
 
 export const aboutCopy = {
-  eyebrow: { lead: 'A little about me', trail: 'About' },
   // H1 rendered from explicit parts (see AboutPage).
   title: { lead: 'Ab', accent: 'out' },
   // REVIEW(copy) TODO(placeholder): one-line lede under the H1.
