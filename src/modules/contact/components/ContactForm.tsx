@@ -57,7 +57,7 @@ const COUNTER_CLASS = 'text-xs font-medium text-muted tabular-nums'
 
 interface FieldConfig {
   label: string
-  hint: string
+  hint?: string
 
   maxLength?: number
   control: 'input' | 'textarea'
@@ -71,7 +71,6 @@ interface FieldConfig {
 const FIELD_CONFIG: Record<ContactField, FieldConfig> = {
   email: {
     label: CONTACT_FIELD_LABELS.email,
-    hint: 'Only used to reply to you.',
     control: 'input',
     type: 'email',
     autoComplete: 'email',
@@ -280,7 +279,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
           const id = CONTACT_FIELD_IDS[field]
           const hintId = `${id}-hint`
           const errorId = `${id}-error`
-          const describedBy = cn(hintId, error && errorId)
+          const describedBy = cn(config.hint && hintId, error && errorId)
           const count = config.maxLength === undefined ? undefined : contactCharCount(values[field])
           const controlClassName = cn(
             INPUT_BASE,
@@ -314,7 +313,7 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
                   required
                   autoComplete={config.autoComplete}
                   aria-invalid={error ? true : undefined}
-                  aria-describedby={describedBy}
+                  aria-describedby={describedBy || undefined}
                   className={controlClassName}
                 />
               ) : (
@@ -332,14 +331,16 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
                   autoCapitalize={config.autoCapitalize}
                   spellCheck={config.spellCheck}
                   aria-invalid={error ? true : undefined}
-                  aria-describedby={describedBy}
+                  aria-describedby={describedBy || undefined}
                   className={controlClassName}
                 />
               )}
 
-              <p id={hintId} className={HINT_CLASS}>
-                {config.hint}
-              </p>
+              {config.hint ? (
+                <p id={hintId} className={HINT_CLASS}>
+                  {config.hint}
+                </p>
+              ) : null}
               <FieldError field={field} message={error} />
             </div>
           )
