@@ -1,12 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
-import {
-  WORK_CATEGORY_LABELS,
-  type Work,
-  formatWorkDate,
-  resolveActionLabel,
-  workPath,
-} from '@/content/work'
+import { type Work, resolveActionLabel, workPath } from '@/content/work'
 import { cn } from '@/lib/cn'
 import { buttonStyles } from '@/lib/styles'
 
@@ -22,9 +16,6 @@ export interface WorkCardProps {
 export function WorkCard({ work, eager = false, className }: WorkCardProps) {
   const actionLabel = resolveActionLabel(work.action)
   const detailPath = workPath(work.slug)
-  const meta = [WORK_CATEGORY_LABELS[work.category], work.language, formatWorkDate(work)]
-    .filter(Boolean)
-    .join(' · ')
 
   return (
     <article className={cn('work-card group relative flex h-full flex-col', className)}>
@@ -55,8 +46,6 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
             {work.title}
           </Link>
         </h3>
-
-        <p className="mt-1.5 text-sm leading-[1.125rem] text-muted">{meta}</p>
 
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{work.tagline}</p>
 

@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { ExternalLink } from '@/components/ExternalLink'
 import { Reveal } from '@/components/motion'
-import { WORK_CATEGORY_LABELS, type Work, formatWorkDate, resolveActionLabel } from '@/content/work'
+import { type Work, resolveActionLabel } from '@/content/work'
 
 import { getWorkBodyHtml } from '../work-body'
 import { secondarySourceLink } from '../work-meta'
@@ -37,11 +37,10 @@ export function WorkDetail({ work }: WorkDetailProps) {
           {work.title}
         </h1>
         <p className="max-w-[48ch] text-lede text-muted">{work.tagline}</p>
-        <p className="text-sm font-medium text-muted">{formatWorkDate(work)}</p>
       </header>
 
       <aside
-        aria-label="Work details and actions"
+        aria-label="Project actions"
         className="col-span-full row-start-3 mb-8 flex flex-col gap-6 rounded-2xl bg-subtle p-5 sm:p-6 lg:sticky lg:top-8 lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:mb-0 lg:self-start"
       >
         <div className="flex flex-col items-stretch gap-3">
@@ -64,27 +63,6 @@ export function WorkDetail({ work }: WorkDetailProps) {
             </ExternalLink>
           ) : null}
         </div>
-
-        <dl className="flex flex-col gap-5 border-t border-border pt-5">
-          <div className="flex flex-col gap-1">
-            <dt className="text-sm font-medium text-muted">Category</dt>
-            <dd className="text-sm font-medium text-text">{WORK_CATEGORY_LABELS[work.category]}</dd>
-          </div>
-
-          {work.language ? (
-            <div className="flex flex-col gap-1">
-              <dt className="text-sm font-medium text-muted">Language</dt>
-              <dd className="text-sm font-medium text-text">{work.language}</dd>
-            </div>
-          ) : null}
-
-          {work.topics.length > 0 ? (
-            <div className="flex flex-col gap-1">
-              <dt className="text-sm font-medium text-muted">Topics</dt>
-              <dd className="text-sm leading-relaxed text-text">{work.topics.join(', ')}</dd>
-            </div>
-          ) : null}
-        </dl>
       </aside>
 
       <div className="col-span-full row-start-4 lg:col-span-8 lg:col-start-5 lg:row-start-3">
