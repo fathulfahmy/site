@@ -1,10 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
-import { ArrowRightIcon } from '@/components/icons'
 import { Container } from '@/components/layout'
 import { LineMaskReveal, Reveal } from '@/components/motion'
 import { site } from '@/content/site'
-import { cn } from '@/lib/cn'
 import { MOTION } from '@/lib/motion'
 import { buttonStyles } from '@/lib/styles'
 
@@ -51,13 +49,10 @@ export function HomeSplash() {
                     className={buttonStyles({
                       variant: cta.variant,
                       size: 'md',
-                      className: cn('w-full sm:w-auto', cta.variant === 'primary' && 'group'),
+                      className: 'w-full sm:w-auto',
                     })}
                   >
                     {cta.label}
-                    {cta.variant === 'primary' ? (
-                      <ArrowRightIcon className="arrow-nudge text-[0.95em]" />
-                    ) : null}
                   </Link>
                 ))}
               </div>
