@@ -17,10 +17,6 @@ export function HomeSplash() {
   return (
     <section className="relative overflow-hidden border-b-2 border-border bg-bg">
       <Container className="relative flex min-h-[68svh] flex-col pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-14">
-        <Reveal y={MOTION.hero.revealY}>
-          <p className="w-fit text-sm font-medium text-muted">{homeSplash.eyebrow}</p>
-        </Reveal>
-
         <div className="flex flex-1 flex-col justify-center py-9 sm:py-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-8">
           <LineMaskReveal
             as="h1"

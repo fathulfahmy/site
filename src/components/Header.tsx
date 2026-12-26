@@ -123,10 +123,6 @@ function MobileMenu() {
                       ))}
                     </ul>
                   </nav>
-
-                  <p className="pl-4 text-sm font-medium text-muted">
-                    Full Stack AI Engineer · Malaysia
-                  </p>
                 </div>
               </div>
             </>,

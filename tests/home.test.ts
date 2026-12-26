@@ -10,8 +10,7 @@ import {
 } from '../src/modules/home/lib/home-model.ts'
 
 describe('home splash model', () => {
-  it('uses the spec eyebrow, positioning line from content, and the two CTAs', () => {
-    assert.equal(homeSplash.eyebrow, 'Full Stack AI Engineer · Malaysia')
+  it('uses the positioning line from content and the two CTAs', () => {
     assert.equal(homeSplash.positioning, site.positioningLine)
     assert.deepEqual(homeSplash.ctas, [
       { label: 'See my work', to: '/work', variant: 'primary' },

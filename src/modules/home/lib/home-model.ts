@@ -13,8 +13,6 @@ export interface HomeCta {
 }
 
 export interface HomeSplashModel {
-  eyebrow: string
-
   wordmark: WordmarkLine[]
   positioning: string
   ctas: HomeCta[]
@@ -26,7 +24,6 @@ export function wordmarkLines(name: string): WordmarkLine[] {
 }
 
 export const homeSplash: HomeSplashModel = {
-  eyebrow: `${site.role} · ${site.location}`,
   wordmark: wordmarkLines(site.name),
   positioning: site.positioningLine,
   ctas: [
