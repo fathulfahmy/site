@@ -55,8 +55,7 @@ export const seoDescriptions = {
     'Get in touch with Fathul Fahmy for freelance work, roles or collaboration. Email contact@fathulfahmy.com directly or use the contact form.',
 } as const satisfies Record<'home' | 'work' | 'about' | 'contact', string>
 
-export const workIntro =
-  "A collection of web apps, tools, extensions and packages I've built and shared."
+export const workIntro = 'A collection of websites, apps, tools, extensions and packages.'
 
 export const contactIntro =
   'Have a role, a question or an idea to discuss? Send a message below or email me directly.'
