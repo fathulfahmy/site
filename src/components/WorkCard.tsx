@@ -11,7 +11,6 @@ import { cn } from '@/lib/cn'
 import { buttonStyles } from '@/lib/styles'
 
 import { ExternalLink } from './ExternalLink'
-import { ArrowRightIcon } from './icons'
 
 export interface WorkCardProps {
   work: Work
@@ -68,7 +67,6 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
           >
             Read more
             <span className="sr-only">: {work.title}</span>
-            <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>
 
           <ExternalLink
