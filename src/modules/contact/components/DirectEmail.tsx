@@ -142,11 +142,6 @@ export function DirectEmail({ values }: DirectEmailProps) {
         {COPY_MESSAGES[copyState]}
       </p>
 
-      <p className="mt-3 max-w-prose border-t border-border pt-5 text-[0.9rem] leading-relaxed text-muted">
-        Opens your email app with the subject and message from the form filled in. If the link is
-        cut off, copy the address into a new message.
-      </p>
-
       <div className="mt-7 border-t border-border pt-6">
         <h3 className="text-sm font-semibold text-text">Find me online</h3>
         <ul className="mt-2 flex flex-wrap items-center gap-x-8">
