@@ -66,7 +66,7 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
             to={detailPath}
             className={cn(buttonStyles({ variant: 'primary', size: 'sm' }), 'relative z-10')}
           >
-            View details
+            Read more
             <span className="sr-only">: {work.title}</span>
             <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>
