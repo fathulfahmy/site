@@ -19,7 +19,7 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-surface">
       <Container className="pt-12 pb-6 md:pt-16">
-        <div className="flex flex-col gap-5 border-b border-border pb-10 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-5 rounded-2xl border border-border bg-bg p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
           <p className="max-w-xl text-[1.0625rem] leading-[1.55] text-text md:text-[1.125rem]">
             {site.footerLine}
           </p>
