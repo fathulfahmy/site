@@ -20,7 +20,3 @@ The app opens a webcam window with the recognition overlay. Press `q` to close i
 ## How it's built
 
 The app is managed with uv and requires Python 3.12 or newer. `app/main.py` runs the camera loop, `app/services/` holds the `face_recognition` and DeepFace service implementations, and dependencies are declared in `pyproject.toml`. A pre-commit configuration and a screenshot under `docs/` are included.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/face-recognition)

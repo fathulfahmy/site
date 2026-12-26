@@ -39,33 +39,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
         <p className="max-w-[48ch] text-lede text-muted">{work.tagline}</p>
       </header>
 
-      <aside
-        aria-label="Project actions"
-        className="col-span-full row-start-3 mb-8 flex flex-col gap-6 rounded-2xl bg-subtle p-5 sm:p-6 lg:sticky lg:top-8 lg:col-span-4 lg:col-start-1 lg:row-start-3 lg:mb-0 lg:self-start"
-      >
-        <div className="flex flex-col items-stretch gap-3">
-          <ExternalLink
-            href={work.action.href}
-            variant="primary"
-            size="md"
-            className="w-full text-center"
-          >
-            {actionLabel}
-          </ExternalLink>
-
-          {sourceLink ? (
-            <ExternalLink
-              href={sourceLink.href}
-              variant="inline"
-              className="min-h-11 self-start text-sm"
-            >
-              {sourceLink.label}
-            </ExternalLink>
-          ) : null}
-        </div>
-      </aside>
-
-      <div className="col-span-full row-start-4 lg:col-span-8 lg:col-start-5 lg:row-start-3">
+      <div className="col-span-full row-start-3 lg:col-span-8 lg:col-start-5 lg:row-start-3">
         <figure className="mb-8 overflow-hidden rounded-2xl bg-surface-2 lg:mb-10">
           <img
             src={work.cover}
@@ -82,6 +56,30 @@ export function WorkDetail({ work }: WorkDetailProps) {
         <Reveal>
           <div className="prose max-w-[65ch]" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
         </Reveal>
+
+        <div
+          aria-label="Project actions"
+          className="mt-10 flex flex-col items-stretch gap-3 border-t border-border pt-8 sm:flex-row sm:flex-wrap sm:items-center"
+        >
+          <ExternalLink
+            href={work.action.href}
+            variant="primary"
+            size="md"
+            className="w-full sm:w-auto"
+          >
+            {actionLabel}
+          </ExternalLink>
+
+          {sourceLink ? (
+            <ExternalLink
+              href={sourceLink.href}
+              variant="inline"
+              className="min-h-11 self-start text-sm"
+            >
+              {sourceLink.label}
+            </ExternalLink>
+          ) : null}
+        </div>
       </div>
     </article>
   )

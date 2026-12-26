@@ -15,7 +15,3 @@ The Breathing App is a cross-platform .NET MAUI app that guides users through br
 ## How it's built
 
 The app is written in C# with .NET MAUI, with XAML pages under `TheBreathingApp/` and Firebase used for storing breath test records. The solution includes About and exercise pages alongside the main flow.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/the-breathing-app)

@@ -19,7 +19,3 @@ Then open `http://localhost:8000`, pick the conversion mode, paste the document 
 ## How it's built
 
 The server is Python with FastAPI and Jinja templates (`templates/index.html`), with Bootstrap styling under `static/`. The repository ships a `Dockerfile`, `compose.yml`, a `pyproject.toml` with dependencies locked in `uv.lock`, and a pre-commit configuration for code quality.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/google-doc-sheet-bypass)

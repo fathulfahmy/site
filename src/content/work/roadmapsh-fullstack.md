@@ -19,8 +19,3 @@ Later stages build on each other: Express examples live in `3-express-js/`, SQL 
 ## How it's built
 
 The examples are mostly JavaScript and Node.js, with Express for the web server exercises, PostgreSQL for relational queries, and shell/SQL files for the Linux and AWS stages. A few folders carry their own `package.json` and lockfile for the dependencies used in that stage.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/roadmapsh-fullstack/)
-- [View source code](https://github.com/fathulfahmy/roadmapsh-fullstack)

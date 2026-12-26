@@ -20,7 +20,3 @@ The app opens a webcam window. Press `q` to close it. Model files live under `mo
 ## How it's built
 
 `main.py` runs the camera capture loop and combines the MediaPipe person detector with the pose landmarker before drawing the skeleton overlay with OpenCV. Keeping the detector and landmarker separate helps the landmarks stay attached to the right person in the frame.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/pose-detection)

@@ -20,7 +20,3 @@ composer dev
 ## How it's built
 
 The backend is Laravel with Filament 5 for the admin resources and Livewire 4 for the public pages, plus `spatie/laravel-activitylog`, `spatie/laravel-medialibrary` and `spatie/eloquent-sortable`. Tests use Pest/PHPUnit.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/urusmasjid)

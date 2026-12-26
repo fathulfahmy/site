@@ -13,8 +13,3 @@ Click **Use this template on GitHub** to create a new repository, or clone the r
 ## How it's built
 
 Everything is configuration and Markdown: `.github/` holds the issue forms (`ISSUE_TEMPLATE/bug-report.yml`, `feature-request.yml`, `config.yml`), `pull_request_template.md`, `FUNDING.yml` and the `workflows/` definitions. `.editorconfig` sets shared editor rules. The template is intentionally tool-agnostic. The tokens let it fit any language or framework.
-
-## Links
-
-- [Use template](https://github.com/fathulfahmy/github-template)
-- [View source code](https://github.com/fathulfahmy/github-template)

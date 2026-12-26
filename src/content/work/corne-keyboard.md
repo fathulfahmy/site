@@ -23,8 +23,3 @@ For Vial, each half has its own firmware file (`crkbd_rev1_vial-default-left.hex
 ## How it's built
 
 The output is QMK and Vial firmware built for the CRKBD rev1 board, with QMK Configurator JSON keymaps kept alongside the compiled results.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/corne-keyboard/)
-- [View source code](https://github.com/fathulfahmy/corne-keyboard)

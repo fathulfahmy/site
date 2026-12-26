@@ -22,8 +22,3 @@ The API is served under `/api`, and the Filament admin panel is available at `/a
 ## How it's built
 
 It is a Laravel 11 application using Laravel Sanctum for API tokens, Filament 3 with a media library plugin for administration, Stripe's PHP SDK for payments and Stream Chat for messaging integration. User reports, account suspension, activity logging and media uploads cover trust and safety. Feature tests live under `tests/`.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/the-barter-app-backend)
-- [Mobile app](https://github.com/fathulfahmy/the-barter-app)

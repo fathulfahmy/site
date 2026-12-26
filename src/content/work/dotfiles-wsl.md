@@ -20,8 +20,3 @@ The repository's guide pages walk through each piece. Review and back up your ex
 ## How it's built
 
 The configs are plain files in their native formats: YAML for GlazeWM, JSON for VS Code and Windows Terminal, Vim Script and Lua for the editors, and Zsh for the shell. A short workflow demo GIF is included under `assets/`.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/dotfiles-wsl/)
-- [View source code](https://github.com/fathulfahmy/dotfiles-wsl)

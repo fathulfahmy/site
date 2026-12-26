@@ -20,8 +20,3 @@ That script runs the Tailwind CLI and writes `public/styles.css`. Remove `--watc
 ## How it's built
 
 Each mini project is plain HTML, CSS and JavaScript with no framework, kept in its own `public/<project>/` folder alongside its assets. Tailwind CSS is compiled with the Tailwind CLI configured in `tailwind.config.js`. The repo uses `.nojekyll` so GitHub Pages serves the files directly.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/js-mini-projects/)
-- [View source code](https://github.com/fathulfahmy/js-mini-projects)

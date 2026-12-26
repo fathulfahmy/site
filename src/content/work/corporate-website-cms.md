@@ -25,7 +25,3 @@ Sign in to the admin panel at `http://127.0.0.1:8000/admin`.
 ## How it's built
 
 The backend is Laravel with Filament for administration and Livewire for the public pages. The frontend is built with Vite and configured with PostCSS/Tailwind, and the test suite uses Pest/PHPUnit under `tests/`.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/corporate-website-cms)

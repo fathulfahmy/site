@@ -14,7 +14,3 @@ Debt Collector is an Android app for tracking money owed to you. You add debts, 
 ## How it's built
 
 The app is written in Java with Gradle and uses Firebase Realtime Database for cloud sync. The Firebase configuration is wired through `google-services.json` in `app/`, and dependencies are declared in `app/build.gradle` and the version catalog under `gradle/`.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/debt-collector)

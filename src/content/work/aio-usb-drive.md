@@ -21,8 +21,3 @@ The drive still works as an ordinary USB drive, so files can be added or removed
 ## How it's built
 
 The repository is a single curated Markdown guide: `README.md` lists each open-source and closed-source tool with a short description and download link, followed by community picks and alternatives.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/aio-usb-drive/)
-- [View source code](https://github.com/fathulfahmy/aio-usb-drive)

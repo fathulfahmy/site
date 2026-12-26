@@ -21,8 +21,3 @@ Review the files and back up your existing configuration first. The `.config` fo
 ## How it's built
 
 Everything is plain configuration: Lua and Vim Script for Neovim/LunarVim, shell scripts for session startup, and declarative config files for the X11 tools. Screenshots live under `assets/`.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/dotfiles-linux/)
-- [View source code](https://github.com/fathulfahmy/dotfiles-linux)

@@ -15,8 +15,3 @@ Call `await kintool.init()` before using the API. It detects whether Kintone is 
 ## How it's built
 
 The library is written in JavaScript and bundled with Rollup, with a Husky hook and ESLint/Prettier setup for development. The README documents the API, UI components and configuration options.
-
-## Links
-
-- [Install package](https://www.npmjs.com/package/kintool)
-- [View source code](https://github.com/fathulfahmy/kintool)

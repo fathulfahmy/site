@@ -19,8 +19,3 @@ Fill in your Stripe and Stream Chat keys in `.env.local` before starting. Use `n
 ## How it's built
 
 The app uses Expo with Expo Router (`app/` holds the auth and tab routes), React Query for data fetching, React Hook Form with Zod for forms, Stream Chat for messaging and Stripe for payments. Local SQLite storage and network awareness (`@react-native-community/netinfo`) keep the app usable on unreliable connections. Feature code is grouped under `features/` (auth, category, chat, invoice, profile, remark, report, review).
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/the-barter-app)
-- [Backend API](https://github.com/fathulfahmy/the-barter-app-backend)

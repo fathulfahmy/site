@@ -21,8 +21,3 @@ The feature toggles in the interface switch timeout highlighting, key sounds and
 ## How it's built
 
 The app is plain HTML, CSS and JavaScript with jQuery, shipped as a static site (`index.html`, `index.js`, `style.css`) hosted on GitHub Pages with `.nojekyll`. Screenshots live under `docs/`.
-
-## Links
-
-- [Open website](https://fathulfahmy.github.io/min-keyboard-tester/)
-- [View source code](https://github.com/fathulfahmy/min-keyboard-tester)

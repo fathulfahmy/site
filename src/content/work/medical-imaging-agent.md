@@ -20,7 +20,3 @@ Send a `POST` request to `http://localhost:8000/api/v1/medical_imaging` with one
 ## How it's built
 
 The backend lives in `backend/` as a Python app managed with uv, using FastAPI for the API, LangChain with structured output for the model call, and Docker Compose for local runs. The app package is under `backend/app/`.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/medical-imaging-agent)

@@ -17,7 +17,3 @@ just build
 ## How it's built
 
 The repository is mostly one generated YAML file plus the Tera template and a short `justfile`. The `just build` recipe simply calls `whiskers template.tera`, keeping the generated palette reproducible from the upstream Catppuccin source.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/yaml)

@@ -21,7 +21,3 @@ Then visit `http://localhost:8000/php/home/home.php`.
 ## How it's built
 
 The application is plain PHP with MySQL on the server and HTML, CSS and JavaScript on the client. `php/` is split by feature (`event`, `participant`, `registration`, `profile`, `signin`, `signout`, `navbar`, `home`), with styles in `css/`, scripts in `js/`, images in `assets/` and admin/user screenshots in `docs/`.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/event-management-system)

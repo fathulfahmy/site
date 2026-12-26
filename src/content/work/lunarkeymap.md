@@ -15,8 +15,3 @@ The README includes the full keybinding tables. Both the default settings and th
 ## How it's built
 
 It is a VS Code extension: the extension manifest and the full Which Key binding trees live in `package.json`, demo GIFs for each keybinding group sit under `docs/`, and release history is kept in `CHANGELOG.md`.
-
-## Links
-
-- [Install extension](https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap)
-- [View source code](https://github.com/fathulfahmy/lunarkeymap)

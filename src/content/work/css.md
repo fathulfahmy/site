@@ -19,7 +19,3 @@ To preview the included examples locally, run `npx serve .` and open the printed
 ## How it's built
 
 The stylesheets and example pages are generated with Whiskers: Tera templates in `templates/` (`css.tera`, `examples-css.tera`, `examples-html.tera`) are rendered by the `justfile` recipes, keeping all four flavors in sync with the palette. Previews live under `assets/`.
-
-## Links
-
-- [View source code](https://github.com/fathulfahmy/css)
