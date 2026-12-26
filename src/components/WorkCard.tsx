@@ -1,10 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
-import { type Work, resolveActionLabel, workPath } from '@/content/work'
+import { type Work, workPath } from '@/content/work'
 import { cn } from '@/lib/cn'
 import { buttonStyles } from '@/lib/styles'
-
-import { ExternalLink } from './ExternalLink'
 
 export interface WorkCardProps {
   work: Work
@@ -14,7 +12,6 @@ export interface WorkCardProps {
 }
 
 export function WorkCard({ work, eager = false, className }: WorkCardProps) {
-  const actionLabel = resolveActionLabel(work.action)
   const detailPath = workPath(work.slug)
 
   return (
@@ -57,14 +54,6 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
             Read more
             <span className="sr-only">: {work.title}</span>
           </Link>
-
-          <ExternalLink
-            href={work.action.href}
-            variant="inline"
-            className="relative z-10 min-h-11 text-sm"
-          >
-            {actionLabel}
-          </ExternalLink>
         </div>
       </div>
     </article>
