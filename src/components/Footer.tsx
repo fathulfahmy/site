@@ -77,9 +77,6 @@ export function Footer() {
           <p>
             © {year} {site.name}
           </p>
-          <p>
-            {site.role} · {site.location}
-          </p>
         </div>
       </Container>
     </footer>
