@@ -46,6 +46,11 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
           decoding="async"
           className="h-full w-full object-cover"
         />
+        {work.featured ? (
+          <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-bg/95 px-2.5 py-1 text-xs leading-none font-semibold text-text shadow-[0_1px_2px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.04)] backdrop-blur-sm">
+            Featured
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col px-0.5 pt-4">
@@ -58,15 +63,7 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
           </Link>
         </h3>
 
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-sm leading-[1.125rem] text-muted">
-          <span>{meta}</span>
-          {work.featured ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="font-medium text-text">Featured</span>
-            </>
-          ) : null}
-        </p>
+        <p className="mt-1.5 text-sm leading-[1.125rem] text-muted">{meta}</p>
 
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{work.tagline}</p>
 
