@@ -59,7 +59,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
 
         <div
           aria-label="Project actions"
-          className="mt-10 flex flex-col items-stretch gap-3 border-t border-border pt-8 sm:flex-row sm:flex-wrap sm:items-center"
+          className="mt-10 flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-subtle p-5 sm:flex-row sm:flex-wrap sm:items-center sm:p-6"
         >
           <ExternalLink
             href={work.action.href}

@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
 import { navItems, site, socialLinks } from '@/content/site'
+import { cn } from '@/lib/cn'
+import { buttonStyles } from '@/lib/styles'
 
 import { ExternalLink } from './ExternalLink'
 import { ArrowRightIcon } from './icons'
@@ -23,7 +25,10 @@ export function Footer() {
           </p>
           <Link
             to="/contact"
-            className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start rounded-md text-base font-medium text-text underline decoration-1 underline-offset-4 transition-colors duration-150 ease-out-soft hover:text-accent md:self-auto"
+            className={cn(
+              buttonStyles({ variant: 'secondary', size: 'md' }),
+              'group shrink-0 self-start md:self-auto',
+            )}
           >
             {site.hiringAsk}
             <ArrowRightIcon className="arrow-nudge text-[0.95em]" />
