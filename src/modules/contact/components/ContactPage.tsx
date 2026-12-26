@@ -22,9 +22,6 @@ export function ContactPage() {
               <h2 id="contact-form-heading" className="text-h2 font-semibold text-text">
                 Send a message
               </h2>
-              <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                Include a few details so I can reply.
-              </p>
             </div>
             <div className="lg:col-span-8">
               <ContactForm values={values} onValuesChange={setValues} />
@@ -43,9 +40,6 @@ export function ContactPage() {
               <h2 id="direct-email-heading" className="text-h2 font-semibold text-text">
                 Email me directly
               </h2>
-              <p className="mt-3 max-w-[32ch] text-[0.95rem] leading-relaxed text-muted">
-                For direct inquiries, use the address below.
-              </p>
             </div>
             <div className="lg:col-span-8">
               <DirectEmail values={values} />
