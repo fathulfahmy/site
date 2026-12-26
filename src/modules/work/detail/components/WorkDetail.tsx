@@ -28,7 +28,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
           className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium text-text transition-colors duration-150 ease-out-soft hover:bg-subtle"
         >
           <span aria-hidden="true">←</span>
-          All work
+          All projects
         </Link>
       </div>
 
