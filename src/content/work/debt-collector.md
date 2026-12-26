@@ -17,4 +17,4 @@ The app is written in Java with Gradle and uses Firebase Realtime Database for c
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/debt-collector)
+- [View source code](https://github.com/fathulfahmy/debt-collector)

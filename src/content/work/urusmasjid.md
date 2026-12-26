@@ -23,4 +23,4 @@ The backend is Laravel with Filament 5 for the admin resources and Livewire 4 fo
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/urusmasjid)
+- [View source code](https://github.com/fathulfahmy/urusmasjid)

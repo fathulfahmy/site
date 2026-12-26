@@ -24,4 +24,4 @@ The application is plain PHP with MySQL on the server and HTML, CSS and JavaScri
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/event-management-system)
+- [View source code](https://github.com/fathulfahmy/event-management-system)

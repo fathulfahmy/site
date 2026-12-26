@@ -16,5 +16,5 @@ Everything is configuration and Markdown: `.github/` holds the issue forms (`ISS
 
 ## Links
 
-- [Use this template on GitHub](https://github.com/fathulfahmy/github-template)
-- [Source on GitHub](https://github.com/fathulfahmy/github-template)
+- [Use template](https://github.com/fathulfahmy/github-template)
+- [View source code](https://github.com/fathulfahmy/github-template)

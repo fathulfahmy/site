@@ -23,4 +23,4 @@ The app is managed with uv and requires Python 3.12 or newer. `app/main.py` runs
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/face-recognition)
+- [View source code](https://github.com/fathulfahmy/face-recognition)

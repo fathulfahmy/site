@@ -18,5 +18,5 @@ The library is written in JavaScript and bundled with Rollup, with a Husky hook 
 
 ## Links
 
-- [Install from npm](https://www.npmjs.com/package/kintool)
-- [Source on GitHub](https://github.com/fathulfahmy/kintool)
+- [Install package](https://www.npmjs.com/package/kintool)
+- [View source code](https://github.com/fathulfahmy/kintool)

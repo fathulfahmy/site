@@ -24,5 +24,5 @@ The repository is a single curated Markdown guide: `README.md` lists each open-s
 
 ## Links
 
-- [Build your rescue USB](https://fathulfahmy.github.io/aio-usb-drive/)
-- [Source on GitHub](https://github.com/fathulfahmy/aio-usb-drive)
+- [Open website](https://fathulfahmy.github.io/aio-usb-drive/)
+- [View source code](https://github.com/fathulfahmy/aio-usb-drive)

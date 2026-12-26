@@ -18,4 +18,4 @@ The widget is plain HTML, CSS and JavaScript served by Zebar as a static zpack. 
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/minbar)
+- [View source code](https://github.com/fathulfahmy/minbar)

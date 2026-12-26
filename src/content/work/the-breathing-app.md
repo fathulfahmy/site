@@ -18,4 +18,4 @@ The app is written in C# with .NET MAUI, with XAML pages under `TheBreathingApp/
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/the-breathing-app)
+- [View source code](https://github.com/fathulfahmy/the-breathing-app)

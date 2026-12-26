@@ -22,4 +22,4 @@ The server is Python with FastAPI and Jinja templates (`templates/index.html`), 
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/google-doc-sheet-bypass)
+- [View source code](https://github.com/fathulfahmy/google-doc-sheet-bypass)

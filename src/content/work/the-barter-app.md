@@ -22,5 +22,5 @@ The app uses Expo with Expo Router (`app/` holds the auth and tab routes), React
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/the-barter-app)
+- [View source code](https://github.com/fathulfahmy/the-barter-app)
 - [Backend API](https://github.com/fathulfahmy/the-barter-app-backend)

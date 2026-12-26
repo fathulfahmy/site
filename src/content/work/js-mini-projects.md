@@ -23,5 +23,5 @@ Each mini project is plain HTML, CSS and JavaScript with no framework, kept in i
 
 ## Links
 
-- [Browse the mini projects](https://fathulfahmy.github.io/js-mini-projects/)
-- [Source on GitHub](https://github.com/fathulfahmy/js-mini-projects)
+- [Open website](https://fathulfahmy.github.io/js-mini-projects/)
+- [View source code](https://github.com/fathulfahmy/js-mini-projects)

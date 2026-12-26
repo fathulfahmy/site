@@ -28,4 +28,4 @@ The backend is Laravel with Filament for administration and Livewire for the pub
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/corporate-website-cms)
+- [View source code](https://github.com/fathulfahmy/corporate-website-cms)

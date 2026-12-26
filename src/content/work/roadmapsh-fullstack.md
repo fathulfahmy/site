@@ -22,5 +22,5 @@ The examples are mostly JavaScript and Node.js, with Express for the web server 
 
 ## Links
 
-- [Follow the full-stack path](https://fathulfahmy.github.io/roadmapsh-fullstack/)
-- [Source on GitHub](https://github.com/fathulfahmy/roadmapsh-fullstack)
+- [Open website](https://fathulfahmy.github.io/roadmapsh-fullstack/)
+- [View source code](https://github.com/fathulfahmy/roadmapsh-fullstack)

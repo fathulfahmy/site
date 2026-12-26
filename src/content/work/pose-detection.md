@@ -23,4 +23,4 @@ The app opens a webcam window. Press `q` to close it. Model files live under `mo
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/pose-detection)
+- [View source code](https://github.com/fathulfahmy/pose-detection)

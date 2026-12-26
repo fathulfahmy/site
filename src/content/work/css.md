@@ -22,4 +22,4 @@ The stylesheets and example pages are generated with Whiskers: Tera templates in
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/css)
+- [View source code](https://github.com/fathulfahmy/css)

@@ -20,4 +20,4 @@ The repository is mostly one generated YAML file plus the Tera template and a sh
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/yaml)
+- [View source code](https://github.com/fathulfahmy/yaml)

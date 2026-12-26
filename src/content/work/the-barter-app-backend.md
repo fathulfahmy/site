@@ -25,5 +25,5 @@ It is a Laravel 11 application using Laravel Sanctum for API tokens, Filament 3 
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/the-barter-app-backend)
+- [View source code](https://github.com/fathulfahmy/the-barter-app-backend)
 - [Mobile app](https://github.com/fathulfahmy/the-barter-app)

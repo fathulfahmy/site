@@ -23,4 +23,4 @@ The backend lives in `backend/` as a Python app managed with uv, using FastAPI f
 
 ## Links
 
-- [Source on GitHub](https://github.com/fathulfahmy/medical-imaging-agent)
+- [View source code](https://github.com/fathulfahmy/medical-imaging-agent)
