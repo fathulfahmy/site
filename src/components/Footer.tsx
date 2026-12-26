@@ -5,7 +5,6 @@ import { cn } from '@/lib/cn'
 import { buttonStyles } from '@/lib/styles'
 
 import { ExternalLink } from './ExternalLink'
-import { ArrowRightIcon } from './icons'
 import { Container } from './layout'
 
 const footerLinkClass =
@@ -27,11 +26,10 @@ export function Footer() {
             to="/contact"
             className={cn(
               buttonStyles({ variant: 'primary', size: 'md' }),
-              'group shrink-0 self-start md:self-auto',
+              'shrink-0 self-start md:self-auto',
             )}
           >
             {site.hiringAsk}
-            <ArrowRightIcon className="arrow-nudge text-[0.95em]" />
           </Link>
         </div>
 
