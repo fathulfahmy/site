@@ -30,7 +30,7 @@ export function SelectedWork() {
               'group shrink-0 self-start sm:self-auto',
             )}
           >
-            See all work
+            See all projects
             <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>
         </div>
