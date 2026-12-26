@@ -1,7 +1,7 @@
 import { type FormEvent, useRef, useState } from 'react'
 
 import { Button } from '@/components/Button'
-import { AlertIcon, ArrowRightIcon, CheckIcon } from '@/components/icons'
+import { AlertIcon, CheckIcon } from '@/components/icons'
 import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
 
@@ -374,7 +374,6 @@ export function ContactForm({ values, onValuesChange }: ContactFormProps) {
           className="w-full sm:w-auto"
         >
           {isSending ? 'Sending…' : 'Send message'}
-          {isSending ? null : <ArrowRightIcon className="arrow-nudge text-[1.05em]" />}
         </Button>
       </div>
     </form>

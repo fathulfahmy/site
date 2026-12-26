@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/Button'
 import { ExternalLink } from '@/components/ExternalLink'
-import { CheckIcon, CopyIcon, MailIcon } from '@/components/icons'
+import { CheckIcon, CopyIcon } from '@/components/icons'
 import { site, socialLinks } from '@/content/site'
 import { cn } from '@/lib/cn'
 import { buttonStyles } from '@/lib/styles'
@@ -91,7 +91,6 @@ export function DirectEmail({ values }: DirectEmailProps) {
           href={mailtoHref}
           className={buttonStyles({ size: 'md', className: 'w-full sm:w-auto' })}
         >
-          <MailIcon className="text-[1.1em]" />
           Open in your email app
         </a>
         <Button
