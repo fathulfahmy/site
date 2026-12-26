@@ -8,6 +8,7 @@ import {
   workPath,
 } from '@/content/work'
 import { cn } from '@/lib/cn'
+import { buttonStyles } from '@/lib/styles'
 
 import { ExternalLink } from './ExternalLink'
 import { ArrowRightIcon } from './icons'
@@ -60,24 +61,23 @@ export function WorkCard({ work, eager = false, className }: WorkCardProps) {
 
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{work.tagline}</p>
 
-        <div className="mt-auto flex flex-col items-start gap-1 pt-5">
-          <ExternalLink
-            href={work.action.href}
-            variant="primary"
-            size="sm"
-            className="relative z-10"
-          >
-            {actionLabel}
-          </ExternalLink>
-
+        <div className="mt-auto flex flex-col items-start gap-2 pt-5">
           <Link
             to={detailPath}
-            className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-text underline decoration-1 underline-offset-4 transition-colors duration-150 ease-out-soft hover:text-accent"
+            className={cn(buttonStyles({ variant: 'primary', size: 'sm' }), 'relative z-10')}
           >
             View details
             <span className="sr-only">: {work.title}</span>
             <ArrowRightIcon className="arrow-nudge text-[0.9em]" />
           </Link>
+
+          <ExternalLink
+            href={work.action.href}
+            variant="inline"
+            className="relative z-10 min-h-11 text-sm"
+          >
+            {actionLabel}
+          </ExternalLink>
         </div>
       </div>
     </article>
