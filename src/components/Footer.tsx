@@ -19,14 +19,14 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-surface">
       <Container className="pt-12 pb-6 md:pt-16">
-        <div className="flex flex-col gap-5 rounded-2xl border border-border bg-bg p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 rounded-2xl bg-bg p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-8">
           <p className="max-w-xl text-[1.0625rem] leading-[1.55] text-text md:text-[1.125rem]">
             {site.footerLine}
           </p>
           <Link
             to="/contact"
             className={cn(
-              buttonStyles({ variant: 'secondary', size: 'md' }),
+              buttonStyles({ variant: 'primary', size: 'md' }),
               'group shrink-0 self-start md:self-auto',
             )}
           >
