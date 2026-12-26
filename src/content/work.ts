@@ -2,6 +2,29 @@ import { formatNumber } from '../lib/format-index.ts'
 
 export type ActionKind = 'website' | 'npm' | 'marketplace' | 'source'
 
+export type WorkCategory =
+  | 'website'
+  | 'web-app'
+  | 'library'
+  | 'extension'
+  | 'mobile'
+  | 'config'
+  | 'api'
+  | 'template'
+  | 'script'
+
+export const WORK_CATEGORY_LABELS: Record<WorkCategory, string> = {
+  website: 'Website',
+  'web-app': 'Web app',
+  library: 'Library',
+  extension: 'Extension',
+  mobile: 'Mobile app',
+  config: 'Config',
+  api: 'API',
+  template: 'Template',
+  script: 'Script',
+}
+
 export interface Work {
   slug: string
   title: string
@@ -15,6 +38,8 @@ export interface Work {
   summary: string
 
   kind: ActionKind
+
+  category: WorkCategory
 
   language?: string
 
@@ -55,6 +80,7 @@ const workProjects: Work[] = [
     summary:
       'A curated collection of diagnostic, rescue and installer tools for building an all-in-one multiboot USB drive with Ventoy.',
     kind: 'website',
+    category: 'website',
     topics: ['bootable-usb', 'debian', 'multiboot', 'rescue-tools', 'ventoy'],
     featured: true,
     action: {
@@ -73,6 +99,7 @@ const workProjects: Work[] = [
     summary:
       'A VS Code extension that brings a LunarVim-inspired, keyboard-driven workflow with Vim and Which Key keybindings.',
     kind: 'marketplace',
+    category: 'extension',
     topics: ['keybindings', 'keymap', 'lunarvim', 'vim', 'vscode-extension'],
     featured: true,
     action: {
@@ -91,6 +118,7 @@ const workProjects: Work[] = [
     summary:
       'A toolkit for Kintone JavaScript customization that bundles a unified API, UI components and REST API client helpers into one library.',
     kind: 'npm',
+    category: 'library',
     language: 'JavaScript',
     topics: ['javascript', 'kintone', 'library', 'rest-api', 'rollup'],
     featured: true,
@@ -111,6 +139,7 @@ const workProjects: Work[] = [
     summary:
       'A minimal web app for testing keyboard keys, with sound, timeout highlighting, dark mode and a full on-screen keyboard.',
     kind: 'website',
+    category: 'web-app',
     language: 'HTML',
     topics: ['css', 'html', 'javascript', 'jquery', 'keyboard', 'testing-tools'],
     featured: false,
@@ -131,6 +160,7 @@ const workProjects: Work[] = [
     summary:
       'Compiled QMK and Vial firmware plus keymap files for the Corne (CRKBD) rev1 split keyboard.',
     kind: 'website',
+    category: 'config',
     topics: ['corne', 'crkbd', 'qmk', 'vial', 'split-keyboard'],
     featured: false,
     action: {
@@ -150,6 +180,7 @@ const workProjects: Work[] = [
     summary:
       'Personal Windows Subsystem for Linux dotfiles covering GlazeWM, Neovim, Vim, VS Code, Windows Terminal and Zsh.',
     kind: 'website',
+    category: 'config',
     language: 'Vim Script',
     topics: ['dotfiles', 'glazewm', 'neovim', 'windows-terminal', 'wsl', 'zsh'],
     featured: false,
@@ -170,6 +201,7 @@ const workProjects: Work[] = [
     summary:
       'Personal Linux dotfiles for an X11 desktop built around i3, XFCE, Neovim, Rofi, Alacritty, Dunst, Picom and Zsh.',
     kind: 'website',
+    category: 'config',
     language: 'Lua',
     topics: ['alacritty', 'catppuccin', 'dotfiles', 'i3wm', 'neovim', 'zsh'],
     featured: false,
@@ -190,6 +222,7 @@ const workProjects: Work[] = [
     summary:
       'A collection of small vanilla JavaScript UI components styled with Tailwind CSS, from carousels and sidebars to a counter and video backdrop.',
     kind: 'website',
+    category: 'library',
     language: 'CSS',
     topics: ['css', 'html', 'javascript', 'tailwindcss', 'ui-components'],
     featured: false,
@@ -210,6 +243,7 @@ const workProjects: Work[] = [
     summary:
       'Learning notes and code exercises following the roadmap.sh full stack developer path, from static sites and Node.js to PostgreSQL, AWS and Linux.',
     kind: 'website',
+    category: 'website',
     language: 'JavaScript',
     topics: ['aws', 'express', 'fullstack', 'javascript', 'nodejs', 'postgresql', 'roadmapsh'],
     featured: false,
@@ -230,6 +264,7 @@ const workProjects: Work[] = [
     summary:
       'A collection of lab exercises, assignments and cheatsheets from university computer science courses covering assembly, data structures, OOP, C++, Java and web programming.',
     kind: 'website',
+    category: 'website',
     language: 'C++',
     topics: ['assembly', 'computer-science', 'cpp', 'data-structures', 'java', 'web-programming'],
     featured: false,
@@ -250,6 +285,7 @@ const workProjects: Work[] = [
     summary:
       'A GitHub repository template with issue and pull request templates, contributing guide, security policy, code of conduct and EditorConfig.',
     kind: 'source',
+    category: 'template',
     topics: [
       'code-of-conduct',
       'contributing-guide',
@@ -277,6 +313,7 @@ const workProjects: Work[] = [
     summary:
       'Real-time pose detection and landmark tracking on webcam video using MediaPipe and OpenCV.',
     kind: 'source',
+    category: 'script',
     language: 'Python',
     topics: ['computer-vision', 'mediapipe', 'opencv', 'pose-estimation', 'python', 'webcam'],
     featured: false,
@@ -297,6 +334,7 @@ const workProjects: Work[] = [
     summary:
       'The Catppuccin color palette exposed as YAML anchors, with a Whiskers template for regenerating the themed YAML.',
     kind: 'source',
+    category: 'config',
     language: 'Just',
     topics: ['catppuccin', 'color-palette', 'theming', 'whiskers', 'yaml'],
     featured: false,
@@ -317,6 +355,7 @@ const workProjects: Work[] = [
     summary:
       'A mosque management system built with Laravel, Filament and Livewire for tracking donations, spending, supplies, appliances and galleries.',
     kind: 'source',
+    category: 'web-app',
     language: 'PHP',
     topics: ['cms', 'donations', 'filament', 'inventory', 'laravel', 'livewire', 'php'],
     featured: false,
@@ -337,7 +376,8 @@ const workProjects: Work[] = [
     summary:
       'A cross-platform .NET MAUI app that guides users through breathing exercises and tracks their progress.',
     kind: 'source',
-    language: 'LLVM',
+    category: 'mobile',
+    language: 'C#',
     topics: ['android', 'breathing-exercises', 'csharp', 'dotnet-maui', 'firebase', 'ios'],
     featured: false,
     action: {
@@ -357,6 +397,7 @@ const workProjects: Work[] = [
     summary:
       'An Expo React Native app for exchanging services through barter, with chat, payments, reviews and transaction tracking.',
     kind: 'source',
+    category: 'mobile',
     language: 'TypeScript',
     topics: ['barter', 'expo', 'marketplace', 'react-native', 'stripe', 'stream-chat'],
     featured: false,
@@ -377,6 +418,7 @@ const workProjects: Work[] = [
     summary:
       'A Laravel REST API and Filament admin panel that powers The Barter App, with Sanctum auth, Stripe payments and Stream Chat.',
     kind: 'source',
+    category: 'api',
     language: 'PHP',
     topics: ['barter', 'filament', 'laravel', 'php', 'rest-api', 'sanctum', 'stripe'],
     featured: false,
@@ -396,6 +438,7 @@ const workProjects: Work[] = [
     tagline: 'A compact top bar widget pack for GlazeWM and Zebar.',
     summary: 'A minimal Zebar widget pack for GlazeWM that adds a clean, compact top bar.',
     kind: 'source',
+    category: 'config',
     language: 'HTML',
     topics: ['glazewm', 'status-bar', 'topbar', 'widget', 'windows', 'zebar'],
     featured: false,
@@ -416,6 +459,7 @@ const workProjects: Work[] = [
     summary:
       'A FastAPI service that uses a local Ollama model through LangChain to analyze medical images into structured radiology findings.',
     kind: 'source',
+    category: 'api',
     language: 'Python',
     topics: ['ai-agent', 'fastapi', 'langchain', 'llm', 'medical-imaging', 'ollama', 'python'],
     featured: false,
@@ -436,6 +480,7 @@ const workProjects: Work[] = [
     summary:
       'A FastAPI web app that downloads public Google Docs and Sheets as Word and CSV files in a single ZIP archive.',
     kind: 'source',
+    category: 'web-app',
     language: 'Python',
     topics: ['csv', 'docx', 'exporter', 'fastapi', 'google-docs', 'google-sheets', 'python'],
     featured: false,
@@ -456,6 +501,7 @@ const workProjects: Work[] = [
     summary:
       'Real-time face recognition built with OpenCV, YOLO person detection and face_recognition, with a DeepFace alternative.',
     kind: 'source',
+    category: 'script',
     language: 'Python',
     topics: ['computer-vision', 'deepface', 'face-recognition', 'opencv', 'python', 'webcam'],
     featured: false,
@@ -476,6 +522,7 @@ const workProjects: Work[] = [
     summary:
       'A web-based esports event management system in PHP and MySQL for publishing events, handling registrations and managing participants.',
     kind: 'source',
+    category: 'web-app',
     language: 'PHP',
     topics: ['crud', 'esports', 'event-management', 'javascript', 'mysql', 'php'],
     featured: false,
@@ -496,6 +543,7 @@ const workProjects: Work[] = [
     summary:
       'An Android app for tracking money owed to you, with ongoing and collected debt lists backed by Firebase Realtime Database.',
     kind: 'source',
+    category: 'mobile',
     language: 'Java',
     topics: ['android', 'debt-tracker', 'firebase', 'java', 'personal-finance'],
     featured: false,
@@ -516,6 +564,7 @@ const workProjects: Work[] = [
     summary:
       'The Catppuccin color palette as ready-to-use CSS stylesheets and example pages for all four flavors.',
     kind: 'source',
+    category: 'library',
     language: 'CSS',
     topics: ['catppuccin', 'color-palette', 'css', 'frappe', 'latte', 'macchiato', 'mocha'],
     featured: false,
@@ -536,6 +585,7 @@ const workProjects: Work[] = [
     summary:
       'A Laravel and Filament content management system for a corporate research website with blogs, projects, workshops, researchers and sponsors.',
     kind: 'source',
+    category: 'web-app',
     language: 'PHP',
     topics: ['cms', 'corporate-website', 'filament', 'laravel', 'livewire', 'php'],
     featured: false,

@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
 import {
-  type ActionKind,
+  WORK_CATEGORY_LABELS,
   type Work,
   formatWorkDate,
   resolveActionLabel,
@@ -19,17 +19,10 @@ export interface WorkCardProps {
   className?: string
 }
 
-const KIND_BADGE: Record<ActionKind, string> = {
-  website: 'Website',
-  npm: 'npm package',
-  marketplace: 'VS Code extension',
-  source: 'Source',
-}
-
 export function WorkCard({ work, eager = false, className }: WorkCardProps) {
   const actionLabel = resolveActionLabel(work.action)
   const detailPath = workPath(work.slug)
-  const meta = [KIND_BADGE[work.action.kind], work.language, formatWorkDate(work)]
+  const meta = [WORK_CATEGORY_LABELS[work.category], work.language, formatWorkDate(work)]
     .filter(Boolean)
     .join(' · ')
 

@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { ExternalLink } from '@/components/ExternalLink'
 import { Reveal } from '@/components/motion'
-import { type Work, formatWorkDate, resolveActionLabel } from '@/content/work'
+import { WORK_CATEGORY_LABELS, type Work, formatWorkDate, resolveActionLabel } from '@/content/work'
 
 import { getWorkBodyHtml } from '../work-body'
 import { secondarySourceLink } from '../work-meta'
@@ -66,6 +66,11 @@ export function WorkDetail({ work }: WorkDetailProps) {
         </div>
 
         <dl className="flex flex-col gap-5 border-t border-border pt-5">
+          <div className="flex flex-col gap-1">
+            <dt className="text-sm font-medium text-muted">Category</dt>
+            <dd className="text-sm font-medium text-text">{WORK_CATEGORY_LABELS[work.category]}</dd>
+          </div>
+
           {work.language ? (
             <div className="flex flex-col gap-1">
               <dt className="text-sm font-medium text-muted">Language</dt>

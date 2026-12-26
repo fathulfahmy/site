@@ -208,6 +208,7 @@ describe('work detail metadata helpers', () => {
         startDate: '2025-01',
         summary: 'Demo summary',
         kind: 'website',
+        category: 'website',
         topics: [],
         featured: false,
         action: { label: 'Visit demo', href: 'https://example.test/demo', kind: 'website' },
