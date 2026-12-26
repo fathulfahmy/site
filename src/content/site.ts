@@ -16,7 +16,7 @@ export const site = {
   github: 'https://github.com/fathulfahmy',
   linkedin: 'https://linkedin.com/in/fathulfahmy',
 
-  positioningLine: 'I build web, mobile and AI tools, and made it free and open source.',
+  positioningLine: 'I build web, mobile and AI projects, and made it free and open source.',
 
   footerLine:
     "I'm Fathul, a Full Stack AI Engineer in Malaysia building practical tools for the web.",
