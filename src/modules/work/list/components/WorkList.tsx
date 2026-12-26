@@ -19,7 +19,7 @@ export function WorkList() {
       <Section aria-labelledby="work-index-heading" className="pt-10 md:pt-12 lg:pt-14">
         <Container>
           <h2 id="work-index-heading" className="text-h2 font-semibold text-text">
-            Explore all work
+            Explore all projects
           </h2>
 
           <WorkGrid entries={workEntries} />
