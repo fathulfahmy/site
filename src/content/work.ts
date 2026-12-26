@@ -54,10 +54,10 @@ export interface Work {
 }
 
 export const FALLBACK_ACTION_LABELS: Record<ActionKind, string> = {
-  website: 'Visit website',
-  npm: 'Install from npm',
-  marketplace: 'Install VS Code extension',
-  source: 'View source on GitHub',
+  website: 'Open website',
+  npm: 'Install package',
+  marketplace: 'Install extension',
+  source: 'View source code',
 }
 
 export function resolveActionLabel(action: Pick<Work['action'], 'kind' | 'label'>): string {
@@ -84,7 +84,7 @@ const workProjects: Work[] = [
     topics: ['bootable-usb', 'debian', 'multiboot', 'rescue-tools', 'ventoy'],
     featured: true,
     action: {
-      label: 'Build your rescue USB',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/aio-usb-drive/',
       kind: 'website',
     },
@@ -103,7 +103,7 @@ const workProjects: Work[] = [
     topics: ['keybindings', 'keymap', 'lunarvim', 'vim', 'vscode-extension'],
     featured: true,
     action: {
-      label: 'Install VS Code extension',
+      label: 'Install extension',
       href: 'https://marketplace.visualstudio.com/items?itemName=fathulfahmy.lunarkeymap',
       kind: 'marketplace',
     },
@@ -123,7 +123,7 @@ const workProjects: Work[] = [
     topics: ['javascript', 'kintone', 'library', 'rest-api', 'rollup'],
     featured: true,
     action: {
-      label: 'Install from npm',
+      label: 'Install package',
       href: 'https://www.npmjs.com/package/kintool',
       kind: 'npm',
     },
@@ -144,7 +144,7 @@ const workProjects: Work[] = [
     topics: ['css', 'html', 'javascript', 'jquery', 'keyboard', 'testing-tools'],
     featured: false,
     action: {
-      label: 'Test your keyboard',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/min-keyboard-tester/',
       kind: 'website',
     },
@@ -164,7 +164,7 @@ const workProjects: Work[] = [
     topics: ['corne', 'crkbd', 'qmk', 'vial', 'split-keyboard'],
     featured: false,
     action: {
-      label: 'Flash your Corne keyboard',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/corne-keyboard/',
       kind: 'website',
     },
@@ -185,7 +185,7 @@ const workProjects: Work[] = [
     topics: ['dotfiles', 'glazewm', 'neovim', 'windows-terminal', 'wsl', 'zsh'],
     featured: false,
     action: {
-      label: 'Set up your WSL terminal',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/dotfiles-wsl/',
       kind: 'website',
     },
@@ -206,7 +206,7 @@ const workProjects: Work[] = [
     topics: ['alacritty', 'catppuccin', 'dotfiles', 'i3wm', 'neovim', 'zsh'],
     featured: false,
     action: {
-      label: 'Browse the Linux dotfiles',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/dotfiles-linux/',
       kind: 'website',
     },
@@ -227,7 +227,7 @@ const workProjects: Work[] = [
     topics: ['css', 'html', 'javascript', 'tailwindcss', 'ui-components'],
     featured: false,
     action: {
-      label: 'Browse the mini projects',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/js-mini-projects/',
       kind: 'website',
     },
@@ -248,7 +248,7 @@ const workProjects: Work[] = [
     topics: ['aws', 'express', 'fullstack', 'javascript', 'nodejs', 'postgresql', 'roadmapsh'],
     featured: false,
     action: {
-      label: 'Follow the full-stack path',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/roadmapsh-fullstack/',
       kind: 'website',
     },
@@ -269,7 +269,7 @@ const workProjects: Work[] = [
     topics: ['assembly', 'computer-science', 'cpp', 'data-structures', 'java', 'web-programming'],
     featured: false,
     action: {
-      label: 'Browse the coursework',
+      label: 'Open website',
       href: 'https://fathulfahmy.github.io/university-courses/',
       kind: 'website',
     },
@@ -297,7 +297,7 @@ const workProjects: Work[] = [
     ],
     featured: false,
     action: {
-      label: 'Use this template on GitHub',
+      label: 'Use template',
       href: 'https://github.com/fathulfahmy/github-template',
       kind: 'source',
     },
@@ -318,7 +318,7 @@ const workProjects: Work[] = [
     topics: ['computer-vision', 'mediapipe', 'opencv', 'pose-estimation', 'python', 'webcam'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/pose-detection',
       kind: 'source',
     },
@@ -339,7 +339,7 @@ const workProjects: Work[] = [
     topics: ['catppuccin', 'color-palette', 'theming', 'whiskers', 'yaml'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/yaml',
       kind: 'source',
     },
@@ -360,7 +360,7 @@ const workProjects: Work[] = [
     topics: ['cms', 'donations', 'filament', 'inventory', 'laravel', 'livewire', 'php'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/urusmasjid',
       kind: 'source',
     },
@@ -381,7 +381,7 @@ const workProjects: Work[] = [
     topics: ['android', 'breathing-exercises', 'csharp', 'dotnet-maui', 'firebase', 'ios'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/the-breathing-app',
       kind: 'source',
     },
@@ -402,7 +402,7 @@ const workProjects: Work[] = [
     topics: ['barter', 'expo', 'marketplace', 'react-native', 'stripe', 'stream-chat'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/the-barter-app',
       kind: 'source',
     },
@@ -423,7 +423,7 @@ const workProjects: Work[] = [
     topics: ['barter', 'filament', 'laravel', 'php', 'rest-api', 'sanctum', 'stripe'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/the-barter-app-backend',
       kind: 'source',
     },
@@ -443,7 +443,7 @@ const workProjects: Work[] = [
     topics: ['glazewm', 'status-bar', 'topbar', 'widget', 'windows', 'zebar'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/minbar',
       kind: 'source',
     },
@@ -464,7 +464,7 @@ const workProjects: Work[] = [
     topics: ['ai-agent', 'fastapi', 'langchain', 'llm', 'medical-imaging', 'ollama', 'python'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/medical-imaging-agent',
       kind: 'source',
     },
@@ -485,7 +485,7 @@ const workProjects: Work[] = [
     topics: ['csv', 'docx', 'exporter', 'fastapi', 'google-docs', 'google-sheets', 'python'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/google-doc-sheet-bypass',
       kind: 'source',
     },
@@ -506,7 +506,7 @@ const workProjects: Work[] = [
     topics: ['computer-vision', 'deepface', 'face-recognition', 'opencv', 'python', 'webcam'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/face-recognition',
       kind: 'source',
     },
@@ -527,7 +527,7 @@ const workProjects: Work[] = [
     topics: ['crud', 'esports', 'event-management', 'javascript', 'mysql', 'php'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/event-management-system',
       kind: 'source',
     },
@@ -548,7 +548,7 @@ const workProjects: Work[] = [
     topics: ['android', 'debt-tracker', 'firebase', 'java', 'personal-finance'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/debt-collector',
       kind: 'source',
     },
@@ -569,7 +569,7 @@ const workProjects: Work[] = [
     topics: ['catppuccin', 'color-palette', 'css', 'frappe', 'latte', 'macchiato', 'mocha'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/css',
       kind: 'source',
     },
@@ -590,7 +590,7 @@ const workProjects: Work[] = [
     topics: ['cms', 'corporate-website', 'filament', 'laravel', 'livewire', 'php'],
     featured: false,
     action: {
-      label: 'View source on GitHub',
+      label: 'View source code',
       href: 'https://github.com/fathulfahmy/corporate-website-cms',
       kind: 'source',
     },

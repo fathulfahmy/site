@@ -148,12 +148,12 @@ describe('work detail metadata helpers', () => {
     assert.equal(formatWorkDate(minbar), 'Feb 2026')
   })
 
-  it('adds a quieter "View source on GitHub" link when the repo differs from the primary action', () => {
+  it('adds a quieter "View source code" link when the repo differs from the primary action', () => {
     const kintool = getWorkBySlug('kintool')
     assert.ok(kintool)
     assert.deepEqual(secondarySourceLink(kintool), {
       href: 'https://github.com/fathulfahmy/kintool',
-      label: 'View source on GitHub',
+      label: 'View source code',
     })
   })
 

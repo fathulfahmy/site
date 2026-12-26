@@ -18,7 +18,7 @@ export function secondarySourceLink(
   work: Pick<Work, 'action' | 'sourceUrl'>,
 ): SecondarySourceLink | null {
   if (!work.sourceUrl || work.sourceUrl === work.action.href) return null
-  return { href: work.sourceUrl, label: 'View source on GitHub' }
+  return { href: work.sourceUrl, label: 'View source code' }
 }
 
 export function buildWorkJsonLd(work: Work, url: string): Record<string, unknown> {
